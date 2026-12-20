@@ -250,25 +250,22 @@ function secureWebPrefs() {
 
 function createMainWindow() {
   const icon = fs.existsSync(ICON_PATH) ? nativeImage.createFromPath(ICON_PATH) : undefined
-  // Use the usable desktop area, not the full monitor bounds. On Windows 10
-  // the taskbar reduces workArea.height; the old fixed 890px window extended
-  // underneath it and hid the bottom of the launcher.
+  // Start inside the usable desktop area, then maximize to the work area.
+  // This keeps the Windows taskbar visible and removes the old fixed window size.
   const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
   const { x: areaX, y: areaY, width: areaWidth, height: areaHeight } = display.workArea
-  const windowWidth = Math.min(650, areaWidth)
-  const windowHeight = Math.min(890, areaHeight)
+  const windowWidth = Math.min(1080, areaWidth)
+  const windowHeight = Math.min(820, areaHeight)
 
   mainWindow = new BrowserWindow({
     width: windowWidth,
     height: windowHeight,
-    minWidth: windowWidth,
-    minHeight: Math.min(640, windowHeight),
-    maxWidth: windowWidth,
-    maxHeight: windowHeight,
+    minWidth: Math.min(760, areaWidth),
+    minHeight: Math.min(640, areaHeight),
     x: Math.round(areaX + (areaWidth - windowWidth) / 2),
     y: Math.round(areaY + (areaHeight - windowHeight) / 2),
-    resizable: false,
-    maximizable: false,
+    resizable: true,
+    maximizable: true,
     frame: false, transparent: false,
     show: false,
     backgroundColor: '#080808',
@@ -278,8 +275,17 @@ function createMainWindow() {
   })
 
   mainWindow.once('ready-to-show', () => {
+    mainWindow.maximize()
     mainWindow.show()
   })
+
+  const sendWindowState = () => {
+    if (!mainWindow?.isDestroyed()) {
+      mainWindow.webContents.send('window:state', { maximized: mainWindow.isMaximized() })
+    }
+  }
+  mainWindow.on('maximize', sendWindowState)
+  mainWindow.on('unmaximize', sendWindowState)
 
   mainWindow.webContents.on('will-navigate', (e, url) => {
     if (!isTrustedOrigin(url)) {
@@ -595,6 +601,10 @@ function getTrustedWindow(event) {
 }
 
 ipcMain.on('window-minimize', (e) => getTrustedWindow(e)?.minimize())
+ipcMain.handle('window-state', (e) => {
+  const win = getTrustedWindow(e)
+  return { maximized: !!win?.isMaximized() }
+})
 ipcMain.on('window-maximize', (e) => {
   const win = getTrustedWindow(e)
   if (!win) return

@@ -603,8 +603,8 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll px-4 py-3">
         <div className="flex flex-col items-center gap-4 px-2">
           {}
-          <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-5 text-center">
-            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[68px] w-full max-w-[430px] object-contain" draggable={false} />
+          <div className="w-full max-w-[720px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">
+            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[88px] w-full max-w-[620px] object-contain" draggable={false} />
 
             <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"
@@ -648,7 +648,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           </div>
 
           {}
-          <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 px-5 py-4">
+          <div className="w-full max-w-[720px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 px-6 py-5">
             <p className="text-sm text-white/50">Minecraft 1.21.1 · Fabric · Java 21</p>
 
             <div className="h-px bg-white/10 my-3" />
@@ -672,7 +672,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           </div>
 
           {}
-          <div className="w-full max-w-[460px]">
+          <div className="w-full max-w-[720px]">
             <div
               className="flex items-center gap-2 rounded-2xl blur-glass border border-white/15 px-3 py-2"
               style={{ backgroundColor: 'rgba(20,20,28,0.35)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
@@ -715,7 +715,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           <p className="text-sm font-bold text-white bg-red-600 px-3 py-1.5 rounded-lg">{usernameError}</p>
         )}
         {taskStatus && (
-          <div className="w-full max-w-[460px] rounded-xl border border-amber-300/15 bg-[#101a18]/95 px-3 py-2 shadow-lg backdrop-blur-xl">
+          <div className="w-full max-w-[720px] rounded-xl border border-amber-300/15 bg-[#101a18]/95 px-4 py-3 shadow-lg backdrop-blur-xl">
             <div className="flex items-center gap-2 min-w-0">
               <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(231,189,98,.7)] flex-shrink-0 animate-pulse" />
               <span className="text-[11px] font-bold text-white truncate flex-1">{taskStatus.title}</span>

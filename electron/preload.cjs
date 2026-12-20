@@ -49,6 +49,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   minimizeWindow: () => ipcRenderer.send('window-minimize'),
   maximizeWindow: () => ipcRenderer.send('window-maximize'),
+  getWindowState: () => ipcRenderer.invoke('window-state'),
+  onWindowState: (cb) => {
+    const handler = (_e, state) => cb(state)
+    ipcRenderer.on('window:state', handler)
+    return () => ipcRenderer.removeListener('window:state', handler)
+  },
   closeWindow:    () => ipcRenderer.send('window-close'),
   quitApp:        () => ipcRenderer.send('quit-app'),
 

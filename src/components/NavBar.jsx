@@ -19,7 +19,7 @@ export default function NavBar({ activePage, onNavigate, onOpenSettings, hidden 
   const { t } = useLang()
 
   return (
-    <nav className={`relative z-50 flex-shrink-0 w-full h-[76px] flex items-center justify-center px-4 transition-all duration-300 ${
+    <nav className={`relative z-40 flex-shrink-0 w-full h-[76px] flex items-center justify-center px-4 transition-all duration-300 ${
       hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}>
 
@@ -41,7 +41,7 @@ export default function NavBar({ activePage, onNavigate, onOpenSettings, hidden 
       </div>
 
       {}
-      <div className="absolute right-[88px]">
+      <div className="absolute right-[124px]">
         <button
           onClick={onOpenSettings}
           data-tip={t('sidebar.settings')}

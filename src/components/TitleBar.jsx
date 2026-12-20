@@ -152,6 +152,7 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
   const [showModal, setShowModal] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [pending, setPending]     = useState([])
+  const [isMaximized, setIsMaximized] = useState(false)
   const notifRef = useRef(null)
   const { selectedAccount } = useAccounts()
   const myUuid = selectedAccount?.uuid
@@ -164,6 +165,12 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
     if (notifOpen) document.addEventListener('mousedown', handleClick)
     return () => document.removeEventListener('mousedown', handleClick)
   }, [notifOpen])
+
+  useEffect(() => {
+    if (!isElectron) return
+    window.electronAPI.getWindowState?.().then(state => setIsMaximized(!!state?.maximized)).catch(() => {})
+    return window.electronAPI.onWindowState?.(state => setIsMaximized(!!state?.maximized))
+  }, [])
 
   function handleAccept(fromUuid) {
     setPending(p => p.filter(r => r.fromUuid !== fromUuid))
@@ -180,7 +187,7 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
 
   return (
     <>
-      <div className="drag-region flex items-center justify-between h-9 px-4 absolute top-0 left-0 right-0 z-50">
+      <div className="drag-region flex items-center justify-between h-9 px-4 absolute top-0 left-0 right-0 z-[100]">
         {}
         <div className="flex items-center gap-2 no-drag">
         </div>
@@ -215,6 +222,20 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
             data-tip="Minimize"
             className="w-8 h-7 flex items-center justify-center rounded hover:bg-white/10 transition-colors text-white/50 hover:text-white/90">
             <svg width="10" height="1" viewBox="0 0 10 1" fill="currentColor"><rect width="10" height="1"/></svg>
+          </button>
+          <button onClick={handleMaximize}
+            data-tip={isMaximized ? 'Khôi phục' : 'Phóng to'}
+            className="w-8 h-7 flex items-center justify-center rounded hover:bg-white/10 transition-colors text-white/50 hover:text-white/90">
+            {isMaximized ? (
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <rect x="2.5" y="0.8" width="6.5" height="6.5" rx=".5" />
+                <path d="M1 3.2V8.5H6.3" />
+              </svg>
+            ) : (
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2">
+                <rect x=".8" y=".8" width="8.4" height="8.4" rx=".5" />
+              </svg>
+            )}
           </button>
           <button onClick={handleClose}
             data-tip="Close"
