@@ -15,7 +15,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useAccounts } from '../hooks/useAccounts'
 import { useLang } from '../i18n/LangProvider'
-import { Gear, PlayCircle, Check, Sword, Campfire, Mountains, ArrowClockwise, FolderOpen, SlidersHorizontal, Memory, GraphicsCard } from '@phosphor-icons/react'
+import { Gear, PlayCircle, Check, X, Sword, Campfire, Mountains, ArrowClockwise, FolderOpen, SlidersHorizontal, Memory, GraphicsCard } from '@phosphor-icons/react'
 import ProfileSettingsPanel from './home/ProfileSettingsPanel'
 import GamingModalWrapper from './ui/GamingModalWrapper'
 import LogPanel from './LogPanel'
@@ -564,6 +564,23 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     setLogManuallyClosed(false)
   }
 
+  const taskStatus = preDl?.active
+    ? { kind: 'preDl', title: preDl.phase === 'done' ? 'Hoàn tất tải tài nguyên' : 'Đang tải tài nguyên', log: preDl.log, item: preDl.item, percent: preDl.percent, eta: preDl.eta }
+    : dSync?.active
+      ? { kind: 'dSync', title: dSync.phase === 'done' ? 'Hoàn tất đồng bộ dữ liệu' : 'Đồng bộ dữ liệu server', log: dSync.log, item: dSync.item, percent: dSync.percent, downloaded: dSync.downloaded, total: dSync.total, speed: dSync.speed, phase: dSync.phase }
+      : repair?.active
+        ? { kind: 'repair', title: repair.phase === 'done' ? 'Sửa chữa hoàn tất' : 'Đang sửa chữa profile', log: repair.log, item: repair.item, percent: repair.percent, downloaded: repair.downloaded, total: repair.total, speed: repair.speed, phase: repair.phase }
+        : null
+
+  function cancelTaskStatus() {
+    if (!taskStatus) return
+    window.electronAPI.dataControl?.({ op: taskStatus.kind, action: 'cancel' })
+    setPausedOp(null)
+    if (taskStatus.kind === 'preDl') setPreDl(prev => prev ? { ...prev, active: false } : prev)
+    if (taskStatus.kind === 'dSync') setDSync(prev => prev ? { ...prev, active: false } : prev)
+    if (taskStatus.kind === 'repair') setRepair(prev => prev ? { ...prev, active: false } : prev)
+  }
+
   return (
     <div className="home-enter w-full h-full flex flex-col relative overflow-hidden select-none">
       <AppBackground />
@@ -696,6 +713,29 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         )}
         {usernameError && (
           <p className="text-sm font-bold text-white bg-red-600 px-3 py-1.5 rounded-lg">{usernameError}</p>
+        )}
+        {taskStatus && (
+          <div className="w-full max-w-[460px] rounded-xl border border-amber-300/15 bg-[#101a18]/95 px-3 py-2 shadow-lg backdrop-blur-xl">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(231,189,98,.7)] flex-shrink-0 animate-pulse" />
+              <span className="text-[11px] font-bold text-white truncate flex-1">{taskStatus.title}</span>
+              <span className="text-[11px] font-mono font-bold text-amber-200 tabular-nums">{Math.round(taskStatus.percent || 0)}%</span>
+              <button onClick={cancelTaskStatus} className="w-6 h-6 rounded-md flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 flex-shrink-0" data-tip="Hủy tác vụ">
+                <X size={13} weight="bold" />
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-3 mt-1">
+              <span className="text-[10px] text-white/65 truncate">{taskStatus.item || taskStatus.log || 'Đang xử lý...'}</span>
+              {taskStatus.eta && <span className="text-[10px] text-white/45 flex-shrink-0">Còn {taskStatus.eta}</span>}
+              {taskStatus.downloaded != null && taskStatus.total != null && (
+                <span className="text-[10px] text-white/45 font-mono flex-shrink-0">{fmtBytes(taskStatus.downloaded)} / {fmtBytes(taskStatus.total)}</span>
+              )}
+            </div>
+            <div className="h-1 rounded-full bg-white/10 overflow-hidden mt-1.5">
+              <div className="h-full rounded-full transition-all duration-300" style={{ width: `${Math.max(0, Math.min(100, taskStatus.percent || 0))}%`, background: taskStatus.phase === 'done' ? '#42d6b0' : '#e7bd62' }} />
+            </div>
+            {taskStatus.speed > 0 && <p className="text-[9px] text-emerald-300/80 mt-1">{fmtSpeed(taskStatus.speed)}/s</p>}
+          </div>
         )}
         {currentProfile && (
           <div
@@ -854,7 +894,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       )}
 
       {preDl?.active && (
-        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${preDl.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${preDl.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
@@ -906,7 +946,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       )}
 
       {dSync?.active && !(preDl?.active && !preDl.closing) && (
-        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
@@ -976,7 +1016,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       )}
 
       {repair?.active && (
-        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

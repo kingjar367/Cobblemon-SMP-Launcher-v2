@@ -41,7 +41,7 @@ export default function NavBar({ activePage, onNavigate, onOpenSettings, hidden 
       </div>
 
       {}
-      <div className="absolute right-3">
+      <div className="absolute right-[88px]">
         <button
           onClick={onOpenSettings}
           data-tip={t('sidebar.settings')}
