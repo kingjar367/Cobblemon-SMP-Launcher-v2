@@ -1,0 +1,45 @@
+/**
+ * Cobblemon SMP — Minecraft Launcher
+ * Created by FoxStudio. AI-assisted development.
+ *
+ * Based on FoxStudio's MIT-licensed launcher; see LICENSE.
+
+ *
+ * NOTICE:
+ *   - This software is provided as-is without warranty of any kind.
+
+ *   - If you use or reference this code, please credit FoxStudio.
+ *   - Minecraft is a trademark of Mojang Studios / Microsoft. This project is not affiliated with Mojang.
+ */
+
+const crypto = require('crypto')
+const fs     = require('fs')
+const path   = require('path')
+
+const OUT_FILE = path.join(__dirname, '../electron/app-secret.cjs')
+
+if (fs.existsSync(OUT_FILE)) {
+  console.log('[gen-secret] app-secret.cjs đã tồn tại, bỏ qua.')
+  process.exit(0)
+}
+
+const secret = crypto.randomBytes(48).toString('base64url')
+const appId  = 'com.kingjar.cobblemonsmp.launcher'
+
+const mid    = Math.floor(secret.length / 2)
+const part1  = secret.slice(0, mid)
+const part2  = secret.slice(mid)
+const xorKey = 0x5A
+
+const part2Encoded = Array.from(part2).map(c => c.charCodeAt(0) ^ xorKey)
+
+const content = `// AUTO-GENERATED — DO NOT EDIT — DO NOT COMMIT
+'use strict'
+const _a = ${JSON.stringify(part1)}
+const _b = ${JSON.stringify(part2Encoded)}.map(c => String.fromCharCode(c ^ ${xorKey})).join('')
+const _id = ${JSON.stringify(appId)}
+module.exports = { secret: _a + _b, appId: _id }
+`
+
+fs.writeFileSync(OUT_FILE, content, { encoding: 'utf-8', mode: 0o600 })
+console.log('[gen-secret] Đã tạo app-secret.cjs')

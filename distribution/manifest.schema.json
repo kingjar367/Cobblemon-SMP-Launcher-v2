@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cobblemonsmp.example/launcher/manifest.schema.json",
+  "title": "Cobblemon SMP Modpack Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packVersion",
+    "minecraftVersion",
+    "loader",
+    "loaderVersion",
+    "files"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "minecraftVersion": { "const": "1.21.1" },
+    "loader": { "const": "fabric" },
+    "loaderVersion": { "const": "0.20.1" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "size", "sha256", "url"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(mods|config|kubejs|resourcepacks|shaderpacks|defaultconfigs|global_packs)/[^\\\\].+$"
+          },
+          "size": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

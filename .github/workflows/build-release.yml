@@ -1,0 +1,77 @@
+name: Xây dựng Cobblemon SMP Launcher
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Đóng gói Windows 10/11 x64
+    runs-on: windows-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Cài thư viện
+        run: npm ci --legacy-peer-deps
+
+      - name: Tạo biểu tượng Cobblemon SMP
+        run: npm run gen:icon
+
+      - name: Kiểm tra bản dựng giao diện
+        run: npm run build
+
+      - name: Đóng gói ứng dụng Windows
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Lưu bộ cài
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cobblemon-SMP-Launcher-Windows-${{ github.ref_name }}
+          path: |
+            dist-electron/*.exe
+            dist-electron/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  tao-phat-hanh:
+    name: Tạo bản phát hành thử nghiệm
+    needs: build-windows
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - name: Tải bộ cài Windows
+        uses: actions/download-artifact@v4
+        with:
+          name: Cobblemon-SMP-Launcher-Windows-${{ github.ref_name }}
+          path: release-files
+
+      - name: Tạo bản phát hành GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Cobblemon SMP Launcher ${{ github.ref_name }}
+          body: |
+            ## Cobblemon SMP Launcher ${{ github.ref_name }}
+
+            - Launcher tiếng Việt dành riêng cho máy chủ Cobblemon SMP.
+            - Windows 10/11 64-bit.
+            - Minecraft 1.21.1, Fabric và Java 21.
+            - Địa chỉ máy chủ: `vinamc.net`.
+
+            Lưu ý: đây là bản phát hành trên kho mã nguồn riêng tư, chưa phải kênh phân phối công khai cho người chơi.
+          files: release-files/*
+          draft: false
+          prerelease: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

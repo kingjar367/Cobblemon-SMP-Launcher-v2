@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+dist-electron/
+release-files/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+electron/app-secret.cjs
+electron/build-env.cjs
+certs/
+*.pfx
+*.p12
+*.cer
+
+# Logs and local tooling
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+.vs/
+*.suo
+*.sw?
+
+# Local launcher data
+modpack_demo/
+*.mp4
