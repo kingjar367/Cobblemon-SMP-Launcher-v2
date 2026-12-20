@@ -15,8 +15,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { useAccounts } from '../hooks/useAccounts'
 import { useLang } from '../i18n/LangProvider'
-import { Gear, PlayCircle, Check, X, Sword, Campfire, Mountains, ArrowClockwise, FolderOpen, SlidersHorizontal, Memory, GraphicsCard } from '@phosphor-icons/react'
+import { Gear, PlayCircle, Check, X, Sword, Campfire, Mountains, ArrowClockwise, FolderOpen, SlidersHorizontal } from '@phosphor-icons/react'
 import ProfileSettingsPanel from './home/ProfileSettingsPanel'
+import DashboardExtras from './home/DashboardExtras'
 import GamingModalWrapper from './ui/GamingModalWrapper'
 import LogPanel from './LogPanel'
 import DownloadErrorModal from './DownloadErrorModal'
@@ -653,11 +654,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">RAM cấp</p><p className="text-sm font-semibold text-white mt-1">{currentProfile?.ramGb || 4} GB</p></div>
             </div>
             <div className="h-px bg-white/10 my-4" />
-            <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Yêu cầu cấu hình tham khảo</p>
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              <div className="flex items-center gap-2 rounded-xl bg-white/[.035] p-3"><Memory size={19} weight="duotone" className="text-cyan-300" /><div><p className="text-[10px] text-white/40">Tối thiểu</p><p className="text-xs font-semibold text-white/80">4GB RAM</p></div></div>
-              <div className="flex items-center gap-2 rounded-xl bg-white/[.035] p-3"><GraphicsCard size={19} weight="duotone" className="text-emerald-300" /><div><p className="text-[10px] text-white/40">Đề xuất</p><p className="text-xs font-semibold text-white/80">12GB · RTX 2060+</p></div></div>
-            </div>
           </section>
           </div>
 
@@ -691,10 +687,12 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           <section className="w-full rounded-2xl blur-glass bg-black/25 backdrop-blur-md border border-white/10 p-5">
             <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.18em] text-amber-300/70 font-bold">Kết nối máy chủ</p><h2 className="text-lg font-bold text-white mt-1">VinaMC Network</h2></div><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/></div>
             <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">Địa chỉ máy chủ</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">vinamc.net</p></div>
-            <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => window.electronAPI?.openExternal?.('https://discord.gg/RAKkacdaA')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => window.electronAPI?.openExternal?.('https://beacons.ai/kingjar')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Trang VinaMC</button></div>
+            <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => window.electronAPI?.openExternal?.('https://beacons.ai/kingjar')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => window.electronAPI?.openExternal?.('https://www.vinamc.net/')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Trang VinaMC</button></div>
           </section>
-          <section className="w-full rounded-2xl border border-emerald-300/10 bg-emerald-950/20 p-5"><p className="text-[10px] uppercase tracking-[.18em] text-emerald-200/65 font-bold">Trải nghiệm Cobblemon</p><div className="grid grid-cols-3 gap-2 mt-3">{[['Pokémon','Bắt & huấn luyện'],['Sinh tồn','Xây dựng thế giới'],['Khám phá','Tìm vùng đất mới']].map(([title,desc]) => <div key={title} className="rounded-xl bg-black/20 p-3"><p className="text-xs font-bold text-white">{title}</p><p className="text-[10px] leading-relaxed text-white/40 mt-1">{desc}</p></div>)}</div></section>
           </div>
+        </div>
+        <div className="mx-auto w-full max-w-[1240px] mt-5">
+          <DashboardExtras serverStatus={serverStatus} />
         </div>
       </div>
 

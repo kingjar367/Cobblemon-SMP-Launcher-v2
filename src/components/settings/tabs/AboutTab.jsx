@@ -144,7 +144,7 @@ export default function AboutTab() {
         <p className="text-xs uppercase tracking-widest text-white/40 mb-2 px-1">{t('settings.about.links')}</p>
         <div className="flex flex-col gap-2">
           <LinkButton
-            href="https://github.com/kingjar367/Cobblemon-SMP-Launcher"
+            href="https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2"
             label="GitHub"
             icon={
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -153,7 +153,7 @@ export default function AboutTab() {
             }
           />
           <LinkButton
-            href="https://discord.gg/RAkKacdaA"
+            href="https://beacons.ai/kingjar"
             label="Discord"
             icon={
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -162,7 +162,7 @@ export default function AboutTab() {
             }
           />
           <LinkButton
-            href="https://beacons.ai/kingjar"
+            href="https://www.vinamc.net/"
             label="Website"
             icon={
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
