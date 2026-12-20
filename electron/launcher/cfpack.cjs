@@ -17,26 +17,39 @@
 const fs = require('fs')
 const path = require('path')
 const https = require('https')
-const http = require('http')
 const crypto = require('crypto')
 
 const AdmZip = require('adm-zip')
 
 const { downloadFile } = require('./dataSync.cjs')
-const { PACK_CURSEFORGE_PROJECT_ID } = require('./launcherConfig.cjs')
-
+const { PACK_GITHUB_REPOSITORY, PACK_GITHUB_ASSET_PREFIX } = require('./launcherConfig.cjs')
+const GITHUB_API = 'https://api.github.com'
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
+const USER_AGENT = 'VinaMC-Launcher'
 const CF_API_BASE = 'https://api.curseforge.com/v1'
 const CF_PROXY_BASE = 'https://api.curse.tools/v1/cf'
-// Set only after Cobblemon SMP's own modpack has been published on CurseForge.
-// Never point this at an unrelated public pack just because it shares the name.
-const CF_MOD_ID = Number.parseInt(process.env.COBBLEMON_PACK_CURSEFORGE_PROJECT_ID || String(PACK_CURSEFORGE_PROJECT_ID || 0), 10) || 0
-const CF_GAME_VERSION = '1.21.1'
-const CF_USER_AGENT = 'Cobblemon-SMP-Launcher/0.2.20'
-
 const CF_API_KEY = process.env.CF_API_KEY || ''
 
 function packVersionFilePath(instancePath) {
-  return path.join(instancePath, '.cfpack-version')
+  return path.join(instancePath, '.cobblemon-smp-pack-version')
+}
+
+function githubJson(url) {
+  return new Promise((resolve, reject) => {
+    const headers = { 'User-Agent': USER_AGENT, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+    if (GITHUB_TOKEN) headers.Authorization = `Bearer ${GITHUB_TOKEN}`
+    const req = https.get(url, { headers }, res => {
+      let body = ''
+      res.on('data', chunk => { body += chunk })
+      res.on('end', () => {
+        if (res.statusCode === 404) return reject(new Error('Không tìm thấy GitHub Release công khai. Hãy kiểm tra repository có public hay không và đã có ít nhất một Release được Publish chưa.'))
+        if (res.statusCode !== 200) return reject(new Error(`GitHub API HTTP ${res.statusCode}: ${body.slice(0, 240)}`))
+        try { resolve(JSON.parse(body)) } catch (error) { reject(error) }
+      })
+    })
+    req.on('error', reject)
+    req.setTimeout(20000, () => req.destroy(new Error('GitHub API timeout')))
+  })
 }
 
 function managedFilesPath(instancePath) {
@@ -161,120 +174,86 @@ function applyManagedFiles(instancePath, stageDir, stagedPaths, packVersion) {
   }
 }
 
-function apiFetch(urlPath, retries = 6) {
+async function getLatestPackFile() {
+  if (!PACK_GITHUB_REPOSITORY || !/^[\w.-]+\/[\w.-]+$/.test(PACK_GITHUB_REPOSITORY)) {
+    throw new Error('Chưa cấu hình GitHub repository phân phối modpack hợp lệ.')
+  }
+  const release = await githubJson(`${GITHUB_API}/repos/${PACK_GITHUB_REPOSITORY}/releases/latest`)
+  if (release.draft || release.prerelease) throw new Error('GitHub Release mới nhất đang là bản nháp hoặc prerelease; không dùng để cập nhật tự động.')
+  const prefix = PACK_GITHUB_ASSET_PREFIX || 'Cobblemon-SMP-VinaMC-'
+  const asset = (release.assets || []).find(item => item.name.startsWith(prefix) && item.name.toLowerCase().endsWith('.zip'))
+  if (!asset) throw new Error(`Release ${release.tag_name} không có ZIP modpack bắt đầu bằng ${prefix}`)
+  const digest = String(asset.digest || '')
+  if (!/^sha256:[a-f0-9]{64}$/i.test(digest)) throw new Error('GitHub Release asset chưa có SHA-256 hợp lệ. Hãy tạo lại release asset hoặc cập nhật launcher sau khi có checksum.')
+  return { fileId: String(asset.id), fileName: asset.name, tag: release.tag_name, downloadUrl: asset.browser_download_url, sha256: digest.slice(7).toLowerCase(), size: asset.size }
+}
+
+// CurseForge is still used only to resolve dependencies listed in manifest.json.
+function apiFetch(urlPath, retries = 5) {
   return new Promise((resolve, reject) => {
-    if (!CF_API_KEY) {
-      return reject(new Error('Thiếu CurseForge API key — vào https://console.curseforge.com/ tạo key rồi điền vào build-env.cjs (CF_API_KEY)'))
-    }
-    const req = https.get(CF_API_BASE + urlPath, {
-      headers: {
-        'x-api-key': CF_API_KEY,
-        Accept: 'application/json',
-        'User-Agent': CF_USER_AGENT,
-      },
-    }, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        res.resume()
-        return apiFetch(res.headers.location, retries).then(resolve).catch(reject)
-      }
-      let data = ''
-      res.on('data', c => { data += c })
+    if (!CF_API_KEY) return reject(new Error('Thiếu CurseForge API key'))
+    const req = https.get(CF_API_BASE + urlPath, { headers: { 'x-api-key': CF_API_KEY, Accept: 'application/json', 'User-Agent': USER_AGENT } }, res => {
+      let body = ''
+      res.on('data', chunk => { body += chunk })
       res.on('end', () => {
-        if (res.statusCode === 200) {
-          try {
-            const j = JSON.parse(data)
-            return resolve(j.data)
-          } catch (e) { return reject(e) }
+        if ([403, 429].includes(res.statusCode) || res.statusCode >= 500) {
+          if (retries > 0) return setTimeout(() => apiFetch(urlPath, retries - 1).then(resolve).catch(reject), Math.min(10000, 500 * (2 ** (5 - retries))))
         }
-        if ((res.statusCode === 403 || res.statusCode === 429 || res.statusCode >= 500) && retries > 0) {
-          const delay = Math.min(10000, 1000 * Math.pow(2, 6 - retries))
-          setTimeout(() => apiFetch(urlPath, retries - 1).then(resolve).catch(reject), delay)
-          return
-        }
-        const hint = res.statusCode === 403
-          ? ' — CurseForge đang tạm thời chặn (giới hạn tần suất hoặc sự cố CloudFront), chờ 1-2 phút rồi thử lại'
-          : ''
-        reject(new Error(`CurseForge API HTTP ${res.statusCode} (${urlPath})${hint}`))
+        if (res.statusCode !== 200) return reject(new Error(`CurseForge API HTTP ${res.statusCode}`))
+        try { resolve(JSON.parse(body).data) } catch (error) { reject(error) }
       })
     })
-    req.on('error', reject)
+    req.on('error', error => {
+      if (retries > 0) return setTimeout(() => apiFetch(urlPath, retries - 1).then(resolve).catch(reject), 1000)
+      reject(error)
+    })
   })
 }
 
-function httpGetFollow(url, headers = {}, retries = 3) {
+function httpGetFollow(url, retries = 3) {
   return new Promise((resolve, reject) => {
-    const attempt = (u, left) => {
-      const client = u.startsWith('https') ? https : http
-      const req = client.get(u, { headers: { 'User-Agent': CF_USER_AGENT, ...headers } }, (res) => {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          res.resume()
-          return attempt(new URL(res.headers.location, u).toString(), left)
+    https.get(url, { headers: { 'User-Agent': USER_AGENT } }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume()
+        return httpGetFollow(new URL(res.headers.location, url).toString(), retries).then(resolve).catch(reject)
+      }
+      let body = ''
+      res.on('data', chunk => { body += chunk })
+      res.on('end', () => {
+        if ([403, 429].includes(res.statusCode) || res.statusCode >= 500) {
+          if (retries > 0) return setTimeout(() => httpGetFollow(url, retries - 1).then(resolve).catch(reject), 500 * (2 ** (3 - retries)))
         }
-        let data = ''
-        res.on('data', c => { data += c })
-        res.on('end', () => {
-          if (res.statusCode === 200) return resolve(data)
-          if ((res.statusCode === 403 || res.statusCode === 429 || res.statusCode >= 500) && left > 0) {
-            setTimeout(() => attempt(u, left - 1), 1000 * Math.pow(2, 3 - left))
-            return
-          }
-          reject(new Error(`HTTP ${res.statusCode}: ${u}`))
-        })
+        res.statusCode === 200 ? resolve(body) : reject(new Error(`HTTP ${res.statusCode}: ${url}`))
       })
-      req.on('error', () => {
-        if (left > 0) setTimeout(() => attempt(u, left - 1), 1000)
-        else reject(new Error(`Request failed: ${u}`))
-      })
-    }
-    attempt(url, retries)
+    }).on('error', error => {
+      if (retries > 0) return setTimeout(() => httpGetFollow(url, retries - 1).then(resolve).catch(reject), 1000)
+      reject(error)
+    })
   })
 }
 
-async function proxyFetch(urlPath) {
-  const data = await httpGetFollow(CF_PROXY_BASE + urlPath, {}, 3)
-  return JSON.parse(data).data
-}
-
-async function apiFetchEither(urlPath) {
-  try { return await proxyFetch(urlPath) } catch {}
-  if (CF_API_KEY) {
-    try { return await apiFetch(urlPath) } catch {}
-  }
-  throw new Error(`CurseForge API HTTP — proxy và API chính đều lỗi (${urlPath})`)
-}
-
-async function getLatestPackFile() {
-  if (!CF_MOD_ID) throw new Error('Modpack Cobblemon SMP chưa được xuất bản lên CurseForge. Cần cấu hình Project ID của chính modpack này trước khi bật tải tự động.')
-  const files = await apiFetchEither(`/mods/${CF_MOD_ID}/files?gameVersion=${encodeURIComponent(CF_GAME_VERSION)}&pageSize=1&sortField=dateCreated&sortOrder=desc`)
-  const f = files?.[0]
-  if (!f) throw new Error('Không tìm thấy file modpack mới nhất trên CurseForge')
-  return { fileId: f.id, fileName: f.fileName, fileDate: f.fileDate }
-}
-
-async function getDownloadUrl(modId, fileId, retries = 6) {
+async function getDownloadUrl(modId, fileId) {
   const urlPath = `/mods/${modId}/files/${fileId}/download-url`
-  try { return await proxyFetch(urlPath) } catch {}
-  if (CF_API_KEY) {
-    try { return await apiFetch(urlPath, retries) } catch {}
-  }
-  throw new Error(`Không lấy được link tải file ${fileId} (proxy và API chính đều lỗi)`)
+  try { return JSON.parse(await httpGetFollow(CF_PROXY_BASE + urlPath)).data } catch {}
+  if (CF_API_KEY) return apiFetch(urlPath)
+  throw new Error(`Không lấy được link dependency CurseForge ${modId}/${fileId}`)
 }
 
 function httpHead(url, retries = 3) {
   return new Promise((resolve, reject) => {
-    const req = https.request(url, { method: 'HEAD', headers: { 'User-Agent': CF_USER_AGENT } }, (res) => {
+    const req = https.request(url, { method: 'HEAD', headers: { 'User-Agent': USER_AGENT } }, res => {
       res.resume()
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        return resolve(httpHead(res.headers.location, retries))
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) return resolve(httpHead(new URL(res.headers.location, url).toString(), retries))
+      if ([403, 429].includes(res.statusCode) || res.statusCode >= 500) {
+        if (retries > 0) return setTimeout(() => httpHead(url, retries - 1).then(resolve).catch(reject), 500 * (2 ** (3 - retries)))
       }
-      const len = parseInt(res.headers['content-length'] || '0', 10) || 0
-      if (len === 0 && retries > 0) {
-        setTimeout(() => httpHead(url, retries - 1).then(resolve).catch(reject), 500)
-        return
-      }
-      resolve(len)
+      if (res.statusCode !== 200) return reject(new Error(`HTTP ${res.statusCode}: ${url}`))
+      resolve(Number.parseInt(res.headers['content-length'] || '0', 10) || 0)
     })
-    req.on('error', reject)
+    req.on('error', error => {
+      if (retries > 0) return setTimeout(() => httpHead(url, retries - 1).then(resolve).catch(reject), 1000)
+      reject(error)
+    })
     req.end()
   })
 }
@@ -322,9 +301,11 @@ async function checkCfPack(profile) {
   if (!profile?.instancePath) return { ok: false, error: 'no_instance' }
   try {
     const latest = await getLatestPackFile()
-    const local = fs.existsSync(packVersionFilePath(profile.instancePath))
-      ? fs.readFileSync(packVersionFilePath(profile.instancePath), 'utf8').trim()
-      : null
+    const versionPath = packVersionFilePath(profile.instancePath)
+    const legacyVersionPath = path.join(profile.instancePath, '.cfpack-version')
+    const local = fs.existsSync(versionPath)
+      ? fs.readFileSync(versionPath, 'utf8').trim()
+      : fs.existsSync(legacyVersionPath) ? fs.readFileSync(legacyVersionPath, 'utf8').trim() : null
     const managed = readManagedFiles(profile.instancePath)
     if (local && Object.keys(managed).length === 0) {
       return { ok: false, error: 'Không tìm thấy danh sách tệp modpack đã xác minh. Cần cài đặt lại modpack an toàn.' }
@@ -338,13 +319,12 @@ async function checkCfPack(profile) {
         return { ok: false, error: `Tệp modpack đã bị thiếu hoặc thay đổi: ${safe}. Launcher không tự ghi đè dữ liệu này.` }
       }
     }
-    const localId = parseInt(local, 10) || 0
     return {
       ok: true,
       installed: !!local,
-      hasUpdate: localId !== latest.fileId,
+      hasUpdate: local !== latest.fileId && local !== latest.tag,
       local: local || null,
-      latest: latest.fileName,
+      latest: `${latest.tag} — ${latest.fileName}`,
       fileId: latest.fileId,
     }
   } catch (e) {
@@ -363,10 +343,10 @@ async function runCfPackInstall(profile, onProgress) {
   let cacheDir = null
   let synced = false
   try {
-    onProgress({ phase: 'check', item: 'Kiểm tra cập nhật', percent: 0, log: 'Đang kiểm tra modpack trên CurseForge...' })
+    onProgress({ phase: 'check', item: 'Kiểm tra cập nhật', percent: 0, log: 'Đang kiểm tra GitHub Releases...' })
     const latest = await getLatestPackFile()
-    const packUrl = await getDownloadUrl(CF_MOD_ID, latest.fileId)
-    onProgress({ phase: 'check', item: 'Kiểm tra cập nhật', percent: 100, log: `Có bản modpack mới: ${latest.fileName}` })
+    const packUrl = latest.downloadUrl
+    onProgress({ phase: 'check', item: 'Kiểm tra cập nhật', percent: 100, log: `Có bản modpack mới: ${latest.tag} (${latest.fileName})` })
     checkAbort()
 
     cacheDir = packCacheDir(instancePath, latest.fileId)
@@ -379,6 +359,9 @@ async function runCfPackInstall(profile, onProgress) {
       onProgress({ phase: 'download', item: 'Tải modpack', percent: pc, downloaded: p.downloaded, total: p.total, speed: p.speed })
     }, getSignal('cfpack'))
     checkAbort()
+    const downloadedHash = sha256File(zipPath)
+    if (downloadedHash !== latest.sha256) throw new Error('SHA-256 của ZIP tải từ GitHub không khớp checksum Release. Đã từ chối cài đặt.')
+    if (latest.size > 0 && fs.statSync(zipPath).size !== latest.size) throw new Error('Dung lượng ZIP tải về không khớp GitHub Release.')
     onProgress({ phase: 'download', item: 'Tải modpack', percent: 100, log: 'Đã tải xong modpack' })
 
     const { manifest, files, overridesDir, hasOverrides } = await readPackManifest(zipPath)
@@ -459,14 +442,14 @@ async function runCfPackInstall(profile, onProgress) {
     const uniquePaths = [...new Set(stagedPaths)]
     if (uniquePaths.length !== stagedPaths.length) throw new Error('Modpack chứa nhiều tệp trùng đường dẫn; từ chối cài đặt để tránh ghi đè ngoài ý muốn.')
     onProgress({ phase: 'apply', item: 'Áp dụng modpack', percent: 0, log: 'Đang xác minh và áp dụng các tệp modpack...' })
-    applyManagedFiles(instancePath, stageDir, uniquePaths, String(latest.fileId))
+    applyManagedFiles(instancePath, stageDir, uniquePaths, latest.tag)
     onProgress({ phase: 'apply', item: 'Áp dụng modpack', percent: 100, log: 'Đã áp dụng các tệp an toàn; dữ liệu người chơi được giữ nguyên.' })
     checkAbort()
 
-    fs.writeFileSync(packVersionFilePath(instancePath), String(latest.fileId), 'utf8')
+    fs.writeFileSync(packVersionFilePath(instancePath), latest.tag, 'utf8')
     synced = true
     onProgress({ phase: 'done', item: 'Hoàn tất', percent: 100, log: `Đã cài modpack ${latest.fileName}` })
-    return { ok: true, version: latest.fileName, fileId: latest.fileId, modsCount: okMods.length }
+    return { ok: true, version: latest.tag, fileId: latest.fileId, modsCount: okMods.length }
   } catch (err) {
     if (err?.aborted) {
       const action = getAction('cfpack')

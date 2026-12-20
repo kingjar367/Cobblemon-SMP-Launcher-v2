@@ -50,6 +50,8 @@ npm run electron:build
 
 Launcher sẽ nhận một manifest có phiên bản, danh sách đường dẫn được quản lý, kích thước, URL tải và SHA-256 của từng tệp. Tệp tải về được kiểm tra trong thư mục tạm trước khi áp dụng. Các tệp cá nhân và thư mục không nằm trong danh sách quản lý không bị sửa hoặc xóa.
 
+Phiên bản modpack được công bố qua [GitHub Releases](https://github.com/kingjar367/Cobblemon-SMP-Launcher/releases). Mỗi release ổn định cần có một ZIP mang tên `Cobblemon-SMP-VinaMC-X.Y.Z.zip`; launcher lấy release mới nhất đã publish và xác minh SHA-256 do GitHub cung cấp trước khi cài đặt. Các dependency được khai báo trong `manifest.json` vẫn được tải từ CurseForge.
+
 Không đưa dữ liệu tài khoản, token, khóa API, `.env`, `node_modules`, `saves`, `servers.dat`, `options.txt` cá nhân hoặc thư mục cache vào gói phát hành.
 
 ## Ghi công và giấy phép
