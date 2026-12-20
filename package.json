@@ -59,6 +59,7 @@
       "en-US"
     ],
     "compression": "maximum",
+    "npmRebuild": false,
     "files": [
       "dist/**/*",
       "electron/**/*",
