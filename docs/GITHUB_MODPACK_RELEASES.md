@@ -1,7 +1,7 @@
 # VinaMC Modpack Distribution via GitHub Releases
 
 The launcher checks the latest **published, non-prerelease** release in
-`kingjar367/Cobblemon-SMP-Launcher` and selects the first ZIP asset whose name
+`kingjar367/Cobblemon-SMP-Launcher-v2` and selects the first ZIP asset whose name
 starts with `Cobblemon-SMP-VinaMC-`.
 
 ## Release asset contract
