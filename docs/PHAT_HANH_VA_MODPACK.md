@@ -46,7 +46,7 @@ Ví dụ một mục tệp:
 - `Cobblemon SMP VinaMC (FULL FILE).zip` có 219 JAR trong `mods/`.
 - `Cobblemon SMP VinaMC (IMPORT).zip` chứa thư mục `_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE`, `options.txt` và `servers.dat`. Tuyệt đối không phát hành các mục này.
 - Bản IMPORT có một Fabric Loader JAR cũ `0.19.5`; launcher phải tự cài đúng Fabric Loader `0.20.1`, không chép thư mục `libraries/` từ gói cũ.
-- JAR `ATM x MSD [v5.0].jar` không có trong danh sách CurseForge của manifest IMPORT. Metadata của JAR ghi giấy phép `ALLTHEMONS LICENSE v3.2`; phải kiểm tra điều kiện phân phối trước khi đưa vào gói phát hành.
+- JAR `ATM x MSD [v5.0].jar` không có trong danh sách CurseForge của manifest IMPORT. Metadata ghi `ALLTHEMONS LICENSE v3.2`. Điều khoản công bố trên trang chính thức nêu việc đưa bản gốc vào modpack công khai chỉ được phép qua nền tảng modpack được ủy quyền; phát hành độc lập/mirror cần văn bản cho phép. Điều khoản cũng yêu cầu văn bản cho phép trước khi vận hành public server. Vì vậy không tự upload JAR này lên CDN/GitHub Releases của launcher; cần dùng cơ chế dependency chính thức trên CurseForge/Modrinth và xác nhận quyền vận hành server.
 - Chưa có URL HTTPS công khai cho gói phát hành. Không dùng repository mã nguồn Private làm CDN và không bật tải modpack cho đến khi nguồn phân phối được cấu hình.
 
 ## Trạng thái hiện tại
