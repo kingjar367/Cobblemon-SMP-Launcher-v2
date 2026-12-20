@@ -346,6 +346,7 @@ function AppInner() {
       <TitleBar instances={instanceList} onKillInstance={handleKillInstance} onCloseRequest={handleCloseRequest} onOpenSettings={() => setSettingsOpen(true)} />
       <div className="flex flex-1 overflow-hidden relative">
         <main className="flex-1 flex flex-col overflow-hidden min-h-0 relative">
+          <div className="h-[48px] flex-shrink-0" aria-hidden="true" />
           {renderPage()}
         </main>
       </div>
