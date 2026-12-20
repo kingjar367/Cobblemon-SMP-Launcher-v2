@@ -604,7 +604,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 xl:grid-cols-[minmax(0,1.55fr)_minmax(340px,0.9fr)] gap-5 items-stretch">
           <div className="min-w-0 flex flex-col gap-5">
           <section className="w-full rounded-2xl blur-glass bg-black/15 backdrop-blur-md border border-white/10 p-6 lg:p-8 text-center shadow-[0_18px_60px_rgba(0,0,0,.18)]">
-            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[104px] w-full max-w-[680px] object-contain" draggable={false} />
+            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[116px] w-full max-w-[720px] object-contain" draggable={false} />
 
             <div className="flex items-center justify-center gap-2 mt-5 flex-wrap">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"

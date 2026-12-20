@@ -67,10 +67,5 @@
     <path d="M9 119H260" stroke="#4de0b4" stroke-width="2" opacity=".7"/>
     <text x="9" y="191" font-family="Impact,'Arial Black',sans-serif" font-size="66" font-weight="900" letter-spacing="14" fill="#07131c" stroke="#07131c" stroke-width="12" paint-order="stroke">SMP</text>
     <text x="9" y="185" font-family="Impact,'Arial Black',sans-serif" font-size="66" font-weight="900" letter-spacing="14" fill="url(#redText)" stroke="#5b1428" stroke-width="2.4" paint-order="stroke">SMP</text>
-    <g transform="translate(345 142)">
-      <path d="M0 16H230" stroke="#e4b75c" stroke-width="1.5" opacity=".7"/>
-      <path d="M0 23H172" stroke="#43c6a1" stroke-width="1" opacity=".55"/>
-      <text x="0" y="47" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#b8d5d1">ADVENTURE • EXPLORE • SURVIVE</text>
-    </g>
   </g>
 </svg>
