@@ -98,7 +98,7 @@ export default function PlayerHead({ uuid, username, size = 32, customSkinUrl = 
         alignItems: 'center', justifyContent: 'center',
         fontSize: size * 0.42, fontWeight: 700,
         userSelect: 'none',
-        background: 'linear-gradient(135deg, #a78bfa, #7c3aed)',
+        background: 'linear-gradient(135deg, #e7bd62, #9a6428)',
         color: '#fff',
       }}
       className={className}

@@ -39,9 +39,9 @@ const LOADER_ICONS = {
 }
 
 const LOADER_COLORS = {
-  vanilla:  { primary: '#a78bfa', secondary: '#7c3aed' },
-  fabric:   { primary: '#a78bfa', secondary: '#7c3aed' },
-  forge:    { primary: '#a78bfa', secondary: '#7c3aed' },
+  vanilla:  { primary: '#e7bd62', secondary: '#9a6428' },
+  fabric:   { primary: '#e7bd62', secondary: '#9a6428' },
+  forge:    { primary: '#e7bd62', secondary: '#9a6428' },
   neoforge: { primary: '#fb7185', secondary: '#e11d48' },
 }
 
@@ -583,7 +583,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       <SystemInfo />
 
       {}
-      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll pb-16">
+      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll pt-24 pb-24">
         <div className="flex flex-col items-center gap-5 px-6">
           {}
           <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">
@@ -645,7 +645,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                 <span className="text-[11px] text-white/70">Intel HD Graphics 500+</span>
               </div>
               <div className="flex items-center justify-center gap-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 flex-shrink-0">Đề xuất</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 flex-shrink-0">Đề xuất</span>
                 <Memory size={14} weight="duotone" className="text-cyan-400 flex-shrink-0" />
                 <span className="text-[11px] text-white/70">12GB RAM</span>
                 <GraphicsCard size={14} weight="duotone" className="text-emerald-400 ml-1 flex-shrink-0" />
@@ -679,7 +679,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               />
               <button
                 onClick={() => { playClickSound(); saveAccountAndLaunch() }}
-                className="w-11 h-11 rounded-xl bg-violet-400 text-black flex items-center justify-center hover:bg-violet-300 transition-all active:scale-95 flex-shrink-0"
+                className="w-11 h-11 rounded-xl bg-amber-400 text-black flex items-center justify-center hover:bg-amber-300 transition-all active:scale-95 flex-shrink-0"
                 data-tip="Xác nhận"
               >
                 <Check size={22} weight="bold" />
@@ -715,7 +715,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             <button
               onClick={() => { logPanelVisible ? handleCloseLogPanel() : handleReopenLog(); playClickSound(); setProfileMenuOpen(false) }}
               className={`w-14 h-14 blur-glass rounded-2xl border flex items-center justify-center transition-all hover:-translate-y-1 hover:scale-110 ${
-                logPanelVisible ? 'border-violet-400/30 text-violet-300 bg-violet-500/15' : 'border-white/15 text-white/60 hover:text-white hover:bg-white/10'
+                logPanelVisible ? 'border-amber-400/30 text-amber-300 bg-amber-500/15' : 'border-white/15 text-white/60 hover:text-white hover:bg-white/10'
               }`}
               style={{ backgroundColor: logPanelVisible ? undefined : 'rgba(10,10,16,0.85)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
               data-tip="Mở log"
@@ -727,7 +727,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             </button>
             <button
               onClick={() => { setProfileSettingsOpen(true); setProfileMenuOpen(false); playClickSound() }}
-              className="w-14 h-14 blur-glass rounded-2xl border border-white/15 flex items-center justify-center transition-all text-violet-400 hover:text-white hover:bg-white/10 hover:-translate-y-1 hover:scale-110"
+              className="w-14 h-14 blur-glass rounded-2xl border border-white/15 flex items-center justify-center transition-all text-amber-400 hover:text-white hover:bg-white/10 hover:-translate-y-1 hover:scale-110"
               style={{ backgroundColor: 'rgba(10,10,16,0.85)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
               data-tip="Mở profile settings"
             >
@@ -778,7 +778,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               {currentProgress?.percent != null ? `${currentProgress.percent}%` : '...'}
             </button>
           ) : (
-            <div className="glow-play" style={{ '--gc': isPaused ? '#f59e0b' : (dataUpdate ? '#a78bfa' : colors.primary) }}>
+            <div className="glow-play" style={{ '--gc': isPaused ? '#f59e0b' : (dataUpdate ? '#e7bd62' : colors.primary) }}>
               <span className="glow-edge" />
               <div className="glow-inner">
 <button
@@ -796,7 +796,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                         <div className="relative w-9 h-9 flex-shrink-0">
                           <svg viewBox="0 0 36 36" className="w-9 h-9 -rotate-90">
                             <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="4" />
-                            <circle cx="18" cy="18" r="15" fill="none" stroke="#a78bfa" strokeWidth="4" strokeLinecap="round"
+                            <circle cx="18" cy="18" r="15" fill="none" stroke="#e7bd62" strokeWidth="4" strokeLinecap="round"
                               strokeDasharray={`${2 * Math.PI * 15}`}
                               strokeDashoffset={`${2 * Math.PI * 15 * (1 - (overallPct || 0) / 100)}`}
                               style={{ transition: 'stroke-dashoffset .3s ease' }} />
@@ -813,12 +813,12 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                     )
                   ) : dataUpdate ? (
                     <>
-                      <ArrowClockwise size={26} weight="duotone" className="text-violet-400 spin-pulse" />
-                      <span className="text-violet-200">Cập nhật {dataUpdateVer}</span>
+                      <ArrowClockwise size={26} weight="duotone" className="text-amber-400 spin-pulse" />
+                      <span className="text-amber-200">Cập nhật {dataUpdateVer}</span>
                     </>
                   ) : (
                     <>
-                      <PlayCircle size={26} weight="fill" className="text-violet-400" />
+                      <PlayCircle size={26} weight="fill" className="text-amber-400" />
                       <span>{t('gaming.play')}</span>
                     </>
                   )}
@@ -855,11 +855,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
       {preDl?.active && (
         <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${preDl.closing ? 'preDl-down' : 'preDl-modal'}`}>
-          <div className="rounded-2xl bg-[#12101c] border border-white/10 p-4">
+          <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <svg className={`animate-spin w-3.5 h-3.5 ${preDl.phase === 'done' ? 'text-green-400' : 'text-violet-400'}`} viewBox="0 0 24 24" fill="none">
+                <svg className={`animate-spin w-3.5 h-3.5 ${preDl.phase === 'done' ? 'text-green-400' : 'text-amber-400'}`} viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
                 </svg>
@@ -894,7 +894,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               </div>
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
                 <div className="h-full rounded-full transition-all duration-300 relative overflow-hidden"
-                  style={{ width: `${Math.max(0, Math.min(100, preDl.percent || 0))}%`, background: preDl.phase === 'done' ? '#34d399' : '#a78bfa' }}>
+                  style={{ width: `${Math.max(0, Math.min(100, preDl.percent || 0))}%`, background: preDl.phase === 'done' ? '#34d399' : '#e7bd62' }}>
                   {preDl.phase !== 'done' && preDl.phase !== 'paused' && (
                     <span className="progress-shine absolute inset-0" />
                   )}
@@ -907,11 +907,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
       {dSync?.active && !(preDl?.active && !preDl.closing) && (
         <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
-          <div className="rounded-2xl bg-[#12101c] border border-white/10 p-4">
+          <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <svg className={`animate-spin w-3.5 h-3.5 ${dSync.phase === 'done' ? 'text-green-400' : 'text-violet-400'}`} viewBox="0 0 24 24" fill="none">
+                <svg className={`animate-spin w-3.5 h-3.5 ${dSync.phase === 'done' ? 'text-green-400' : 'text-amber-400'}`} viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
                 </svg>
@@ -937,7 +937,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             <div className="mt-3">
               {dSync.phase === 'extract' ? (
                 <div className="flex items-center gap-2 text-xs">
-                  <svg className="animate-spin w-3.5 h-3.5 text-violet-400 flex-shrink-0" viewBox="0 0 24 24" fill="none">
+                  <svg className="animate-spin w-3.5 h-3.5 text-amber-400 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
                   </svg>
@@ -954,7 +954,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               </div>
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
                 <div className="h-full rounded-full transition-all duration-300 relative overflow-hidden"
-                  style={{ width: `${Math.max(0, Math.min(100, dSync.percent || 0))}%`, background: dSync.phase === 'done' ? '#34d399' : '#a78bfa' }}>
+                  style={{ width: `${Math.max(0, Math.min(100, dSync.percent || 0))}%`, background: dSync.phase === 'done' ? '#34d399' : '#e7bd62' }}>
                   {dSync.phase !== 'done' && dSync.phase !== 'paused' && (
                     <span className="progress-shine absolute inset-0" />
                   )}
@@ -977,7 +977,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
       {repair?.active && (
         <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
-          <div className="rounded-2xl bg-[#12101c] border border-white/10 p-4">
+          <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <svg className={`animate-spin w-3.5 h-3.5 ${repair.phase === 'done' ? 'text-green-400' : 'text-red-400'}`} viewBox="0 0 24 24" fill="none">

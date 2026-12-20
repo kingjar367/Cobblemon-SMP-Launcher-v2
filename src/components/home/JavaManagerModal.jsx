@@ -55,9 +55,9 @@ const DISTROS = {
     name:  'Eclipse Temurin',
     short: 'Adoptium',
     icon:  adoptiumIcon,
-    color: '#8b5cf6',
+    color: '#e7bd62',
     badge: 'Recommended',
-    badgeColor: 'bg-violet-500/20 text-violet-400',
+    badgeColor: 'bg-amber-500/20 text-amber-400',
     desc:  'OpenJDK chính thống, ổn định, được dùng rộng rãi nhất. Phù hợp cho mọi phiên bản Minecraft.',
     tags:  ['Ổn định', 'Phổ biến', 'OpenJDK'],
   },
@@ -77,9 +77,9 @@ const DISTROS = {
     name:  'GraalVM Community',
     short: 'GraalVM',
     icon:  null,
-    color: '#a855f7',
+    color: '#42d6b0',
     badge: 'Best Performance',
-    badgeColor: 'bg-purple-500/20 text-purple-400',
+    badgeColor: 'bg-emerald-500/20 text-emerald-400',
     desc:  'JIT compiler tiên tiến nhất, giảm lag spike đáng kể. Tối ưu nhất cho Minecraft modded nặng.',
     tags:  ['Hiệu năng cao', 'Giảm lag', 'JIT tiên tiến'],
   },
@@ -102,10 +102,10 @@ function formatBytes(b) {
 function GraalIcon({ size = 20 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-      <rect width="32" height="32" rx="8" fill="#7c3aed" fillOpacity="0.2"/>
-      <path d="M8 24L16 8l8 16H8z" fill="#a855f7" fillOpacity="0.8"/>
-      <path d="M11 20l5-10 5 10" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <circle cx="16" cy="16" r="2" fill="#e9d5ff"/>
+      <rect width="32" height="32" rx="8" fill="#9a6428" fillOpacity="0.2"/>
+      <path d="M8 24L16 8l8 16H8z" fill="#42d6b0" fillOpacity="0.8"/>
+      <path d="M11 20l5-10 5 10" stroke="#b8ffea" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <circle cx="16" cy="16" r="2" fill="#eafff7"/>
     </svg>
   )
 }
@@ -274,12 +274,12 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
 
         {}
         {successMsg && (
-          <div className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 bg-violet-500/10 border-b border-violet-500/20">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-violet-400 flex-shrink-0">
+          <div className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-amber-400 flex-shrink-0">
               <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
             </svg>
-            <p className="text-xs text-violet-400">{successMsg}</p>
-            <button onClick={() => setSuccessMsg(null)} className="ml-auto text-violet-400/50 hover:text-violet-400 transition-colors">
+            <p className="text-xs text-amber-400">{successMsg}</p>
+            <button onClick={() => setSuccessMsg(null)} className="ml-auto text-amber-400/50 hover:text-amber-400 transition-colors">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
               </svg>
@@ -291,7 +291,7 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
         <div className="flex-1 overflow-y-auto" style={{ scrollbarColor: 'rgba(255,255,255,0.1) transparent' }}>
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3">
-              <svg className="animate-spin w-6 h-6 text-violet-400/50" viewBox="0 0 24 24" fill="none">
+              <svg className="animate-spin w-6 h-6 text-amber-400/50" viewBox="0 0 24 24" fill="none">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
               </svg>
@@ -332,7 +332,7 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
                         <span className="text-sm font-bold text-white/90">{d.name}</span>
                         <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${d.badgeColor}`}>{d.badge}</span>
                         {installedCount > 0 && (
-                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-400">
+                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">
                             {installedCount} đã cài
                           </span>
                         )}
@@ -399,14 +399,14 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
                             </div>
                             <div className="flex flex-col items-end gap-1 flex-shrink-0 mt-0.5">
                               {alreadyInstalled && (
-                                <div className="w-5 h-5 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-                                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-violet-400">
+                                <div className="w-5 h-5 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center justify-center">
+                                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-amber-400">
                                     <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
                                   </svg>
                                 </div>
                               )}
                               {isCurrentlyUsed && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-violet-500/20 text-violet-400 border border-violet-500/30 whitespace-nowrap">
+                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 whitespace-nowrap">
                                   Đang dùng
                                 </span>
                               )}
@@ -416,10 +416,10 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
                           {}
                           {mcNote && (
                             <div className="flex items-center gap-1.5 mb-3">
-                              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-violet-400/60 flex-shrink-0">
+                              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-amber-400/60 flex-shrink-0">
                                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                               </svg>
-                              <span className="text-[10px] text-violet-400/70">{mcNote}</span>
+                              <span className="text-[10px] text-amber-400/70">{mcNote}</span>
                             </div>
                           )}
 
@@ -444,7 +444,7 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
                                   className="h-full rounded-full transition-all duration-300"
                                   style={{
                                     width: `${installProgress.percent ?? 0}%`,
-                                    background: installProgress.phase === 'done' ? '#8b5cf6' : d.color,
+                                    background: installProgress.phase === 'done' ? '#e7bd62' : d.color,
                                   }}
                                 />
                               </div>
@@ -487,7 +487,7 @@ export default function JavaManagerModal({ profile, onClose, onJavaSelected, ser
                               <button
                                 onClick={() => handleSelect(pkg.distro, pkg.javaVersion)}
                                 className="flex-1 py-2 rounded-xl text-xs font-bold transition-all text-white flex items-center justify-center gap-1.5"
-                                style={{ background: '#8b5cf6', boxShadow: '0 4px 12px rgba(249,115,22,0.25)' }}>
+                                style={{ background: '#e7bd62', boxShadow: '0 4px 12px rgba(231,189,98,0.25)' }}>
                                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
                                   <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
                                 </svg>

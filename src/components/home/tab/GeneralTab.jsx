@@ -106,13 +106,13 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
           <span className="text-[10px] text-white/25 font-mono">{profile?.gameVersion}</span>
         </div>
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/3 border border-white/6">
-          <span className="text-violet-400">
+          <span className="text-amber-400">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
               <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
             </svg>
           </span>
           <span className="text-xs text-white/40">
-            <span className="text-violet-400">Forge</span>
+            <span className="text-amber-400">Forge</span>
             {' · '}{profile?.loaderVersion || '47.2.0'}
             {' — '}Cố định ({profile?.gameVersion})
           </span>
@@ -123,7 +123,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-medium text-white/50">{t('profileSettings.general.ramLabel')}</label>
-          <span className="text-xs font-bold text-violet-400">{ram} GB</span>
+          <span className="text-xs font-bold text-amber-400">{ram} GB</span>
         </div>
         <div className="relative flex items-center gap-0 h-6">
           {ramMarks.map((m, i) => {
@@ -139,9 +139,9 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
               >
                 <div className={`w-full h-1.5 transition-all ${
                   isLast ? 'rounded-r-full' : i === 0 ? 'rounded-l-full' : ''
-                } ${isActive ? 'bg-violet-500' : 'bg-white/10 group-hover:bg-white/20'}`} />
+                } ${isActive ? 'bg-amber-500' : 'bg-white/10 group-hover:bg-white/20'}`} />
                 {isCurrent && (
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-violet-400 shadow-lg shadow-violet-500/40 ring-2 ring-violet-400/30 z-10" />
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-400 shadow-lg shadow-amber-500/40 ring-2 ring-amber-400/30 z-10" />
                 )}
               </button>
             )
@@ -153,7 +153,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
               key={m}
               onClick={() => setRam(m)}
               className={`flex-1 text-center text-[9px] py-0.5 rounded transition-all ${
-                m === ram ? 'text-violet-400 font-bold' : 'text-white/20 hover:text-white/50'
+                m === ram ? 'text-amber-400 font-bold' : 'text-white/20 hover:text-white/50'
               }`}
             >
               {m}G
@@ -187,7 +187,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
             <button
               key={label}
               onClick={() => { setWinWidth(w); setWinHeight(h) }}
-              className={`text-[10px] px-2 py-1 rounded-lg border transition-all ${winWidth === w && winHeight === h ? 'border-violet-500/40 bg-violet-500/10 text-violet-400' : 'border-white/8 bg-white/3 text-white/30 hover:text-white/60 hover:border-white/15'}`}
+              className={`text-[10px] px-2 py-1 rounded-lg border transition-all ${winWidth === w && winHeight === h ? 'border-amber-500/40 bg-amber-500/10 text-amber-400' : 'border-white/8 bg-white/3 text-white/30 hover:text-white/60 hover:border-white/15'}`}
             >
               {label}
             </button>
@@ -237,11 +237,11 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
               <button
                 key={i}
                 onClick={() => setJavaRuntime(j.path)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left transition-all ${javaRuntime === j.path ? 'bg-violet-500/10 border border-violet-500/20 text-violet-400' : 'bg-white/3 border border-white/5 text-white/50 hover:bg-white/6 hover:text-white/70'}`}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left transition-all ${javaRuntime === j.path ? 'bg-amber-500/10 border border-amber-500/20 text-amber-400' : 'bg-white/3 border border-white/5 text-white/50 hover:bg-white/6 hover:text-white/70'}`}
               >
                 <span className="text-[10px] font-mono truncate flex-1">{j.path}</span>
                 {j.version && <span className="text-[9px] text-white/25 flex-shrink-0">Java {j.version}</span>}
-                {javaRuntime === j.path && <span className="flex-shrink-0 text-violet-400">{Icons.check}</span>}
+                {javaRuntime === j.path && <span className="flex-shrink-0 text-amber-400">{Icons.check}</span>}
               </button>
             ))}
           </div>
@@ -289,7 +289,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
       <button
         onClick={handleSave}
         disabled={saving}
-        className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${saved ? 'bg-violet-500/20 border border-violet-500/30 text-violet-400' : 'bg-white/8 border border-white/10 text-white/70 hover:bg-white/12 hover:text-white/90'} disabled:opacity-50`}
+        className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${saved ? 'bg-amber-500/20 border border-amber-500/30 text-amber-400' : 'bg-white/8 border border-white/10 text-white/70 hover:bg-white/12 hover:text-white/90'} disabled:opacity-50`}
       >
         {saving ? Icons.spin : saved ? Icons.check : null}
         {saving ? t('profileSettings.general.saving') : saved ? t('profileSettings.general.saved') : t('profileSettings.general.save')}

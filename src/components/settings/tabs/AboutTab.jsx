@@ -57,7 +57,7 @@ function InfoRow({ label, value, mono = false }) {
   return (
     <div className="flex items-center justify-between py-2.5 border-b border-white/5 last:border-0">
       <span className="text-xs text-white/40">{label}</span>
-      <span className={`text-xs ${mono ? 'font-mono text-violet-400' : 'text-white/70'}`}>{value}</span>
+      <span className={`text-xs ${mono ? 'font-mono text-amber-400' : 'text-white/70'}`}>{value}</span>
     </div>
   )
 }
@@ -102,23 +102,23 @@ export default function AboutTab() {
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(167,139,250,0.4) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(167,139,250,0.4) 1px, transparent 1px)
+              linear-gradient(rgba(231,184,98,0.4) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(231,184,98,0.4) 1px, transparent 1px)
             `,
             backgroundSize: '20px 20px',
           }}
         />
-        <div className="absolute bottom-0 right-0 w-32 h-32 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-5">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-400/20 to-violet-600/20 border border-violet-500/20 flex items-center justify-center flex-shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-600/20 border border-amber-500/20 flex items-center justify-center flex-shrink-0">
             <CobblemonLogo size={32} />
           </div>
 
           <div>
             <h1 className="text-xl font-bold text-white tracking-tight">Cobblemon SMP Launcher</h1>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-xs font-mono text-violet-400 bg-violet-500/15 px-2 py-0.5 rounded-md border border-violet-500/20">
+              <span className="text-xs font-mono text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-md border border-amber-500/20">
                 v{version || '...'}
               </span>
               <span className="text-xs text-white/30">Phát triển bởi Cobblemon SMP</span>

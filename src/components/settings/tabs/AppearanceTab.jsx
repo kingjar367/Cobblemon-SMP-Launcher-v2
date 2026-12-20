@@ -34,9 +34,8 @@ export default function AppearanceTab({ settings, onChange }) {
 
   const BORDER_PRESETS = [
     { labelKey: 'default', value: 'rgba(255,255,255,0.08)' },
-    { labelKey: 'green',   value: 'rgba(167,139,250,0.25)'  },
+    { labelKey: 'green',   value: 'rgba(52,211,153,0.25)'  },
     { labelKey: 'blue',    value: 'rgba(96,165,250,0.25)'  },
-    { labelKey: 'purple',  value: 'rgba(167,139,250,0.25)' },
     { labelKey: 'red',     value: 'rgba(248,113,113,0.25)' },
     { labelKey: 'yellow',  value: 'rgba(251,191,36,0.25)'  },
     { labelKey: 'white',   value: 'rgba(255,255,255,0.20)' },
@@ -62,18 +61,18 @@ export default function AppearanceTab({ settings, onChange }) {
             <button key={th.id}
               onClick={() => onChange({ theme: th.id })}
               className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all duration-150 text-left
-                ${theme === th.id ? 'border-violet-500/40 bg-violet-500/8' : 'border-white/5 bg-white/3 hover:bg-white/6 hover:border-white/12'}`}>
+                ${theme === th.id ? 'border-amber-500/40 bg-amber-500/8' : 'border-white/5 bg-white/3 hover:bg-white/6 hover:border-white/12'}`}>
               <div className="w-12 h-12 rounded-lg border-2 flex-shrink-0"
-                style={{ background: th.preview, borderColor: theme === th.id ? '#a78bfa' : 'rgba(255,255,255,0.12)' }}>
+                style={{ background: th.preview, borderColor: theme === th.id ? '#e7bd62' : 'rgba(255,255,255,0.12)' }}>
                 <span className="block w-full h-full" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className={`text-sm font-semibold ${theme === th.id ? 'text-violet-400' : 'text-white/80'}`}>{t(th.labelKey)}</p>
+                <p className={`text-sm font-semibold ${theme === th.id ? 'text-amber-400' : 'text-white/80'}`}>{t(th.labelKey)}</p>
                 <p className="text-xs text-white/30 mt-0.5 leading-relaxed">{t(th.descKey)}</p>
               </div>
               {theme === th.id && (
-                <span className="w-5 h-5 rounded-full bg-violet-500/25 flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-3 h-3 text-violet-300">
+                <span className="w-5 h-5 rounded-full bg-amber-500/25 flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-3 h-3 text-amber-300">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </span>
@@ -88,7 +87,7 @@ export default function AppearanceTab({ settings, onChange }) {
           <div>
             <div className="flex items-center justify-between mb-2">
               <p className="text-xs text-white/40 uppercase tracking-widest">{t('settings.launcher.borderRadius')}</p>
-              <span className="text-xs font-mono text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md">
+              <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
                 {radius}px
               </span>
             </div>
@@ -97,7 +96,7 @@ export default function AppearanceTab({ settings, onChange }) {
               className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-white/10
                 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4
                 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full
-                [&::-webkit-slider-thumb]:bg-violet-400 [&::-webkit-slider-thumb]:cursor-pointer" />
+                [&::-webkit-slider-thumb]:bg-amber-400 [&::-webkit-slider-thumb]:cursor-pointer" />
           </div>
           <div>
             <p className="text-xs text-white/40 uppercase tracking-widest mb-2">{t('settings.launcher.borderColor')}</p>
@@ -106,10 +105,10 @@ export default function AppearanceTab({ settings, onChange }) {
                 <button key={p.labelKey}
                   onClick={() => handleColor(p.value)}
                   className={`flex flex-col items-center gap-1.5 p-2 rounded-lg border transition-all duration-150
-                    ${borderColor === p.value ? 'border-violet-500/40 bg-violet-500/8' : 'border-white/5 bg-white/3 hover:bg-white/6 hover:border-white/12'}`}>
+                    ${borderColor === p.value ? 'border-amber-500/40 bg-amber-500/8' : 'border-white/5 bg-white/3 hover:bg-white/6 hover:border-white/12'}`}>
                   <div className="w-8 h-8 rounded-lg border-2"
                     style={{ borderColor: p.value === 'transparent' ? 'rgba(255,255,255,0.05)' : p.value, background: 'rgba(255,255,255,0.03)', borderStyle: p.value === 'transparent' ? 'dashed' : 'solid' }} />
-                  <span className={`text-[9px] font-medium ${borderColor === p.value ? 'text-violet-400' : 'text-white/35'}`}>{t(`settings.launcher.borderPresets.${p.labelKey}`)}</span>
+                  <span className={`text-[9px] font-medium ${borderColor === p.value ? 'text-amber-400' : 'text-white/35'}`}>{t(`settings.launcher.borderPresets.${p.labelKey}`)}</span>
                 </button>
               ))}
             </div>
@@ -122,8 +121,8 @@ export default function AppearanceTab({ settings, onChange }) {
           onClick={() => onChange({ starTrail: !starTrail })}
           className="w-full flex items-center justify-between py-3 transition-all"
         >
-          <span className="text-sm text-white/70">Sao bay theo chuột (tím huyền bí)</span>
-          <span className={`w-11 h-6 rounded-full relative transition-colors ${starTrail ? 'bg-violet-500' : 'bg-white/15'}`}>
+          <span className="text-sm text-white/70">Mảnh tinh thể phát sáng theo chuột</span>
+          <span className={`w-11 h-6 rounded-full relative transition-colors ${starTrail ? 'bg-amber-500' : 'bg-white/15'}`}>
             <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all ${starTrail ? 'left-[22px]' : 'left-0.5'}`} />
           </span>
         </button>

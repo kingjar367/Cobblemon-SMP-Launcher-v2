@@ -88,7 +88,7 @@ export default function TooltipProvider() {
     <div className="fixed z-[2147483000] pointer-events-none" style={pos}>
       <div
         className="px-3 py-1.5 rounded-lg border border-white/10 text-[11px] font-semibold text-white/95 whitespace-nowrap"
-        style={{ background: ARROW, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', boxShadow: '0 10px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(167,139,250,0.08)' }}
+        style={{ background: ARROW, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', boxShadow: '0 10px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(231,184,98,0.08)' }}
       >
         {tip.text}
         {arrowEl}

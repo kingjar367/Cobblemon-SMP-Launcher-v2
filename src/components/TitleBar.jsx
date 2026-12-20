@@ -65,7 +65,7 @@ function InstanceModal({ instances, onKill, onClose }) {
         {}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <h3 className="text-sm font-bold text-white">Running Instances</h3>
             <span className="text-xs text-white/30 bg-white/8 px-1.5 py-0.5 rounded-md font-mono">
               {runningInstances.length}
@@ -95,7 +95,7 @@ function InstanceModal({ instances, onKill, onClose }) {
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/4 border border-white/5">
                   {}
                   <div className="flex-shrink-0">
-                    {isRunning && <span className="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse block" />}
+                    {isRunning && <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse block" />}
                     {isLoading && (
                       <svg className="animate-spin w-2.5 h-2.5 text-yellow-400" viewBox="0 0 24 24" fill="none">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
@@ -113,7 +113,7 @@ function InstanceModal({ instances, onKill, onClose }) {
                       <span className="text-[10px] text-white/35">@{inst.accountName}</span>
                       <span className="text-[10px] text-white/20">·</span>
                       <span className={`text-[10px] font-semibold ${
-                        isRunning ? 'text-violet-400' :
+                        isRunning ? 'text-amber-400' :
                         isLoading ? 'text-yellow-400' :
                         isStopped ? 'text-white/30' : 'text-red-400'
                       }`}>
@@ -190,11 +190,11 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
           {runningCount > 0 ? (
             <button
               onClick={() => setShowModal(v => !v)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/25 text-violet-400 text-xs font-semibold hover:bg-violet-500/22 transition-all active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/25 text-amber-400 text-xs font-semibold hover:bg-amber-500/22 transition-all active:scale-95"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
               {runningCount} instance{runningCount > 1 ? 's' : ''} running
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-violet-400/60">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-amber-400/60">
                 <path d="M7 10l5 5 5-5z"/>
               </svg>
             </button>

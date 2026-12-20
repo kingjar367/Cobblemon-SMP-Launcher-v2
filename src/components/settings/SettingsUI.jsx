@@ -23,7 +23,7 @@ export function Toggle({ checked, onChange, id }) {
         relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full
         border-2 border-transparent transition-colors duration-200
         focus:outline-none
-        ${checked ? 'bg-violet-500' : 'bg-white/15'}
+        ${checked ? 'bg-amber-500' : 'bg-white/15'}
       `}
     >
       <span

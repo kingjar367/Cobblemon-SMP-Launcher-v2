@@ -111,7 +111,7 @@ function LogViewer({ logs }) {
     if (/FATAL|FormattedException/i.test(line)) return 'text-red-400'
     if (/\bERROR\b/i.test(line)) return 'text-red-400/80'
     if (/\bWARN\b/i.test(line)) return 'text-yellow-400/70'
-    if (/Incompatible|missing|OutOfMemoryError/i.test(line)) return 'text-violet-400/80'
+    if (/Incompatible|missing|OutOfMemoryError/i.test(line)) return 'text-amber-400/80'
     if (/Caused by:|Exception in thread/i.test(line)) return 'text-red-300/90'
     return 'text-white/35'
   }
@@ -132,7 +132,7 @@ function LogViewer({ logs }) {
           onClick={handleCopy}
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-all border ${
             copied
-              ? 'bg-violet-500/15 border-violet-500/25 text-violet-400'
+              ? 'bg-amber-500/15 border-amber-500/25 text-amber-400'
               : 'bg-white/5 border-white/8 text-white/40 hover:text-white/70 hover:bg-white/8'
           }`}
         >
@@ -143,7 +143,7 @@ function LogViewer({ logs }) {
         </button>
       </div>
       <div
-        className="rounded-xl bg-[#14101f]/80 border border-violet-500/10 p-3 font-mono text-[11px] leading-relaxed overflow-y-auto"
+        className="rounded-xl bg-[#111a18]/80 border border-amber-500/10 p-3 font-mono text-[11px] leading-relaxed overflow-y-auto"
         style={{ maxHeight: 340, scrollbarColor: 'rgba(255,255,255,0.06) transparent' }}
       >
         {logs.length === 0
@@ -208,12 +208,12 @@ function CrashSummary({ crashType, fabricInfo, rootCause, exitCode, loader }) {
   )
 
   if (isOOM) return (
-    <div className="rounded-xl border border-violet-500/25 bg-violet-500/6 px-4 py-3.5">
+    <div className="rounded-xl border border-amber-500/25 bg-amber-500/6 px-4 py-3.5">
       <div className="flex items-center gap-2 mb-1.5">
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-violet-400 flex-shrink-0">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-amber-400 flex-shrink-0">
           <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
         </svg>
-        <p className="text-sm font-bold text-violet-400">Hết bộ nhớ RAM (OutOfMemoryError)</p>
+        <p className="text-sm font-bold text-amber-400">Hết bộ nhớ RAM (OutOfMemoryError)</p>
       </div>
       <p className="text-xs text-white/55 leading-relaxed">
         Game bị tắt vì không đủ RAM. Hãy tăng RAM trong Profile Settings → General → RAM slider.
@@ -222,12 +222,12 @@ function CrashSummary({ crashType, fabricInfo, rootCause, exitCode, loader }) {
   )
 
   if (isForgeDep) return (
-    <div className="rounded-xl border border-violet-500/25 bg-violet-500/6 px-4 py-3.5">
+    <div className="rounded-xl border border-amber-500/25 bg-amber-500/6 px-4 py-3.5">
       <div className="flex items-center gap-2 mb-1.5">
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-violet-400 flex-shrink-0">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-amber-400 flex-shrink-0">
           <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
         </svg>
-        <p className="text-sm font-bold text-violet-400">Mod thiếu dependency ({loader})</p>
+        <p className="text-sm font-bold text-amber-400">Mod thiếu dependency ({loader})</p>
       </div>
       <p className="text-xs text-white/55 leading-relaxed">
         Có mod yêu cầu mod khác chưa được cài đặt. Kiểm tra danh sách mod trong thư mục profile.
@@ -305,7 +305,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999] p-4">
       <div
-        className="border border-violet-500/15 rounded-2xl w-full max-w-2xl flex flex-col"
+        className="border border-amber-500/15 rounded-2xl w-full max-w-2xl flex flex-col"
         style={{ background: 'rgba(23,16,36,0.98)', maxHeight: '90vh' }}
       >
         {}
@@ -323,7 +323,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
               {loader && loader !== 'vanilla' && (
                 <><span className="text-white/20">·</span>
                 <span className={{
-                  fabric: 'text-purple-400', forge: 'text-violet-400', neoforge: 'text-rose-400'
+                  fabric: 'text-emerald-400', forge: 'text-amber-400', neoforge: 'text-rose-400'
                 }[loader] || 'text-white/50'}>
                   {loader.charAt(0).toUpperCase() + loader.slice(1)}
                 </span></>
@@ -351,7 +351,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-all -mb-px ${
                 activeTab === tab.id
-                  ? 'border-violet-500 text-violet-400'
+                  ? 'border-amber-500 text-amber-400'
                   : 'border-transparent text-white/30 hover:text-white/60'
               }`}
             >
@@ -391,13 +391,13 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
                     </h3>
                     <button
                       onClick={() => setActiveTab('log')}
-                      className="text-[10px] text-violet-400/70 hover:text-violet-400 transition-colors"
+                      className="text-[10px] text-amber-400/70 hover:text-amber-400 transition-colors"
                     >
                       Xem toàn bộ →
                     </button>
                   </div>
                   <div
-                    className="rounded-xl bg-[#14101f]/80 border border-violet-500/10 p-3 font-mono text-[11px] leading-relaxed overflow-y-auto"
+                    className="rounded-xl bg-[#111a18]/80 border border-amber-500/10 p-3 font-mono text-[11px] leading-relaxed overflow-y-auto"
                     style={{ maxHeight: 160, scrollbarColor: 'rgba(255,255,255,0.06) transparent' }}
                   >
                     {relevantLines.map((line, i) => (
@@ -405,7 +405,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
                         /FATAL|FormattedException/i.test(line) ? 'text-red-400' :
                         /\bERROR\b/i.test(line)   ? 'text-red-400/75' :
                         /\bWARN\b/i.test(line)    ? 'text-yellow-400/70' :
-                        /Incompatible|missing|OutOfMemoryError/i.test(line) ? 'text-violet-400/70' :
+                        /Incompatible|missing|OutOfMemoryError/i.test(line) ? 'text-amber-400/70' :
                         /Caused by:|Exception in thread/i.test(line) ? 'text-red-300/80' :
                         'text-white/35'
                       }`}>
@@ -426,7 +426,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
         {}
         <div className="flex-shrink-0 flex items-center justify-between px-6 py-3.5 border-t border-white/5 bg-black/20">
           {crashType === 'out_of_memory' ? (
-            <p className="text-xs text-violet-400/60">Tăng RAM trong Profile Settings → General</p>
+            <p className="text-xs text-amber-400/60">Tăng RAM trong Profile Settings → General</p>
           ) : (
             <p className="text-xs text-white/25">{t('crash.viewLog')}</p>
           )}

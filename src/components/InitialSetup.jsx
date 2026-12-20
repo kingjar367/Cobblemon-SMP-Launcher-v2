@@ -52,7 +52,7 @@ function ToggleChoice({ enabled, onClick, onLabel, offLabel, icon: Icon }) {
         <p className="text-sm font-semibold text-white/85">{enabled ? onLabel : offLabel}</p>
         <p className="text-[11px] mt-1 text-white/30">{enabled ? 'Đang bật' : 'Đang tắt'}</p>
       </div>
-      <div className={`w-9 h-5 rounded-full p-0.5 transition-colors ${enabled ? 'bg-violet-400/90' : 'bg-white/15'}`}>
+      <div className={`w-9 h-5 rounded-full p-0.5 transition-colors ${enabled ? 'bg-amber-400/90' : 'bg-white/15'}`}>
         <div className={`w-4 h-4 rounded-full bg-white shadow-sm transition-transform ${enabled ? 'translate-x-4' : 'translate-x-0'}`} />
       </div>
     </button>
@@ -91,7 +91,7 @@ export default function InitialSetup({ initialSettings, onComplete }) {
     <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#090a0c]/96 p-5">
       <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.06), transparent 48%)' }} />
       <div className="relative w-full max-w-[720px] rounded-2xl border border-white/[0.09] bg-[#111216] overflow-hidden">
-        <div className="px-7 sm:px-9 pt-6"><div className="h-px bg-white/[0.08]"><div className="h-px bg-violet-400 transition-all duration-500" style={{ width: `${(step / (stepNames.length - 1)) * 100}%` }} /></div></div>
+        <div className="px-7 sm:px-9 pt-6"><div className="h-px bg-white/[0.08]"><div className="h-px bg-amber-400 transition-all duration-500" style={{ width: `${(step / (stepNames.length - 1)) * 100}%` }} /></div></div>
         <div className="px-7 pb-7 pt-5 sm:px-9 sm:pb-9">
           <div className="flex items-center justify-between mb-9">
             <div className="flex items-center gap-2.5"><img src={cobblemonIcon} alt="" className="w-8 h-8 object-contain opacity-90" /><span className="text-xs font-bold tracking-[0.18em] text-white/65">COBBLEMON SMP</span></div>
@@ -102,18 +102,18 @@ export default function InitialSetup({ initialSettings, onComplete }) {
             <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight">{title}</h1>
             <p className="text-sm text-white/40 mt-2 mb-8">{description}</p>
 
-            {current === 'welcome' && <div className="border-l-2 border-violet-400 pl-5 py-2"><p className="text-sm leading-7 text-white/55">Minecraft launcher hiện đại, nhẹ và sẵn sàng cho những thế giới mới.</p></div>}
+            {current === 'welcome' && <div className="border-l-2 border-amber-400 pl-5 py-2"><p className="text-sm leading-7 text-white/55">Minecraft launcher hiện đại, nhẹ và sẵn sàng cho những thế giới mới.</p></div>}
 
-            {current === 'language' && <div className="grid grid-cols-2 gap-3">{langs.map(item => <button key={item.code} type="button" onClick={() => selectLanguage(item.code)} className={`rounded-xl border p-4 text-left transition-all ${settings.language === item.code ? 'border-violet-400/70 bg-violet-400/[0.07]' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'}`}><div className="text-xl grayscale-[.15]">{item.flag}</div><p className="text-sm font-semibold text-white/80 mt-3">{item.name}</p>{settings.language === item.code && <Check size={15} weight="bold" className="text-violet-400 mt-2" />}</button>)}</div>}
+            {current === 'language' && <div className="grid grid-cols-2 gap-3">{langs.map(item => <button key={item.code} type="button" onClick={() => selectLanguage(item.code)} className={`rounded-xl border p-4 text-left transition-all ${settings.language === item.code ? 'border-amber-400/70 bg-amber-400/[0.07]' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'}`}><div className="text-xl grayscale-[.15]">{item.flag}</div><p className="text-sm font-semibold text-white/80 mt-3">{item.name}</p>{settings.language === item.code && <Check size={15} weight="bold" className="text-amber-400 mt-2" />}</button>)}</div>}
 
             {current === 'discord' && <ToggleChoice enabled={settings.discordRPC} onClick={() => setSettings(value => ({ ...value, discordRPC: !value.discordRPC }))} onLabel={`${copy.enabled} Discord Rich Presence`} offLabel={`${copy.disabled} Discord Rich Presence`} icon={DiscordLogo} />}
             {current === 'updates' && <ToggleChoice enabled={settings.autoCheckUpdate} onClick={() => setSettings(value => ({ ...value, autoCheckUpdate: !value.autoCheckUpdate }))} onLabel={`${copy.enabled} auto update`} offLabel={`${copy.disabled} auto update`} icon={DownloadSimple} />}
 
-            {current === 'done' && <div className="rounded-xl border border-white/[0.1] bg-white/[0.025] p-7 text-center"><div className="w-11 h-11 mx-auto rounded-full border border-violet-400/70 text-violet-400 flex items-center justify-center"><Check size={22} weight="bold" /></div><p className="text-sm text-white/50 mt-5">Các lựa chọn của bạn đã sẵn sàng để lưu.</p></div>}
+            {current === 'done' && <div className="rounded-xl border border-white/[0.1] bg-white/[0.025] p-7 text-center"><div className="w-11 h-11 mx-auto rounded-full border border-amber-400/70 text-amber-400 flex items-center justify-center"><Check size={22} weight="bold" /></div><p className="text-sm text-white/50 mt-5">Các lựa chọn của bạn đã sẵn sàng để lưu.</p></div>}
           </div>
 
           <div className="flex justify-end mt-9">
-            {current === 'done' ? <button type="button" disabled={saving} onClick={finish} className="px-5 py-2.5 rounded-lg bg-violet-400 text-black text-sm font-bold hover:bg-violet-300 disabled:opacity-60 transition-all">{saving ? '...' : copy.finish}</button> : <button type="button" onClick={() => setStep(value => Math.min(value + 1, stepNames.length - 1))} className="px-5 py-2.5 rounded-lg bg-violet-400 text-black text-sm font-bold hover:bg-violet-300 transition-all">{copy.continue}</button>}
+            {current === 'done' ? <button type="button" disabled={saving} onClick={finish} className="px-5 py-2.5 rounded-lg bg-amber-400 text-black text-sm font-bold hover:bg-amber-300 disabled:opacity-60 transition-all">{saving ? '...' : copy.finish}</button> : <button type="button" onClick={() => setStep(value => Math.min(value + 1, stepNames.length - 1))} className="px-5 py-2.5 rounded-lg bg-amber-400 text-black text-sm font-bold hover:bg-amber-300 transition-all">{copy.continue}</button>}
           </div>
         </div>
       </div>

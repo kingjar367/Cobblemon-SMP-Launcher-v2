@@ -76,7 +76,7 @@ export const Icons = {
 export function LoadingState({ text = 'Đang tải...' }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <SpinnerGap size={24} weight="duotone" className="animate-spin text-violet-400/40" />
+      <SpinnerGap size={24} weight="duotone" className="animate-spin text-amber-400/40" />
       <p className="text-xs text-white/30">{text}</p>
     </div>
   )
@@ -150,9 +150,9 @@ export function DropZoneWrapper({ children, onDrop, accept, color = 'green' }) {
   const dragCounter = useRef(0)
 
   const colorMap = {
-    green:  { border: 'border-violet-500/50',  bg: 'bg-violet-500/5',  text: 'text-violet-400',  ring: 'ring-violet-500/20'  },
+    green:  { border: 'border-amber-500/50',  bg: 'bg-amber-500/5',  text: 'text-amber-400',  ring: 'ring-amber-500/20'  },
     yellow: { border: 'border-yellow-500/50', bg: 'bg-yellow-500/5', text: 'text-yellow-400', ring: 'ring-yellow-500/20' },
-    purple: { border: 'border-purple-500/50', bg: 'bg-purple-500/5', text: 'text-purple-400', ring: 'ring-purple-500/20' },
+    emerald: { border: 'border-emerald-500/50', bg: 'bg-emerald-500/5', text: 'text-emerald-400', ring: 'ring-emerald-500/20' },
   }
   const c = colorMap[color] || colorMap.green
 

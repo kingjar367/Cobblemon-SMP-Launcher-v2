@@ -56,7 +56,7 @@ function Toggle({ checked, onChange, id }) {
         relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full
         border-2 border-transparent transition-colors duration-200
         focus:outline-none
-        ${checked ? 'bg-violet-500' : 'bg-white/15'}
+        ${checked ? 'bg-amber-500' : 'bg-white/15'}
       `}
     >
       <span
@@ -111,14 +111,14 @@ export default function LauncherTab({ settings, onChange }) {
                 onClick={() => setLang(l.code)}
                 className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all ${
                   lang === l.code
-                    ? 'border-violet-500/40 bg-violet-500/10 text-white'
+                    ? 'border-amber-500/40 bg-amber-500/10 text-white'
                     : 'border-white/8 bg-white/3 text-white/50 hover:border-white/15 hover:text-white/70'
                 }`}
               >
                 <span className="text-lg">{l.flag}</span>
                 <span className="text-xs font-medium">{l.name}</span>
                 {lang === l.code && (
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-violet-400 ml-auto">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 text-amber-400 ml-auto">
                     <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
                   </svg>
                 )}

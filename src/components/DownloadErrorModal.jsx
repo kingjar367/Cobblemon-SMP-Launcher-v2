@@ -46,7 +46,7 @@ export default function DownloadErrorModal({ error, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999] p-4">
       <div
-        className="border border-violet-500/15 rounded-2xl shadow-2xl w-full max-w-xl flex flex-col"
+        className="border border-amber-500/15 rounded-2xl shadow-2xl w-full max-w-xl flex flex-col"
         style={{ background: 'rgba(23,16,36,0.98)' }}
       >
         {}
@@ -80,7 +80,7 @@ export default function DownloadErrorModal({ error, onClose }) {
           <p className="text-sm text-white/75 leading-relaxed">
             Không thể {isResource ? 'tải tài nguyên' : 'tải dữ liệu'}. Vui lòng kiểm tra kết nối mạng và thử lại.
           </p>
-          <div className="rounded-xl bg-[#14101f] border border-violet-500/10 p-3 font-mono text-[11px] leading-relaxed text-red-300 overflow-y-auto max-h-64 whitespace-pre-wrap break-all select-text">
+          <div className="rounded-xl bg-[#111a18] border border-amber-500/10 p-3 font-mono text-[11px] leading-relaxed text-red-300 overflow-y-auto max-h-64 whitespace-pre-wrap break-all select-text">
             {fullText}
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function DownloadErrorModal({ error, onClose }) {
           </button>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-violet-500 text-white text-sm font-bold hover:bg-violet-400 transition-all"
+            className="px-5 py-2 rounded-lg bg-amber-500 text-white text-sm font-bold hover:bg-amber-400 transition-all"
           >
             <Check size={16} weight="bold" className="inline-block mr-1 -mt-0.5" />
             Đã hiểu

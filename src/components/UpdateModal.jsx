@@ -81,7 +81,7 @@ export default function UpdateModal() {
         {}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <svg className={`animate-spin w-3.5 h-3.5 ${state.phase === 'ready' ? 'text-green-400' : 'text-violet-400'}`} viewBox="0 0 24 24" fill="none">
+            <svg className={`animate-spin w-3.5 h-3.5 ${state.phase === 'ready' ? 'text-green-400' : 'text-amber-400'}`} viewBox="0 0 24 24" fill="none">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
             </svg>
@@ -112,7 +112,7 @@ export default function UpdateModal() {
             </div>
             <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
               <div className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${Math.max(0, Math.min(100, state.percent || 0))}%`, background: '#a78bfa' }} />
+                style={{ width: `${Math.max(0, Math.min(100, state.percent || 0))}%`, background: '#e7bd62' }} />
             </div>
             <p className="text-[11px] font-medium text-white/80 mt-1.5 font-mono">
               Đã tải: {fmtBytes(state.downloaded)} / {fmtBytes(state.total)}
@@ -127,7 +127,7 @@ export default function UpdateModal() {
             disabled={state.phase === 'error'}
             className={`mt-3 w-full py-2 rounded-lg text-xs font-bold transition-all ${
               state.phase === 'ready'
-                ? 'bg-violet-500 text-white hover:bg-violet-400'
+                ? 'bg-amber-500 text-white hover:bg-amber-400'
                 : 'bg-white/10 text-white/40 cursor-not-allowed'
             }`}
           >
