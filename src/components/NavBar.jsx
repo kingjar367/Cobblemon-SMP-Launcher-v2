@@ -18,7 +18,7 @@ export default function NavBar({ onOpenSettings, hidden }) {
   const { t } = useLang()
 
   return (
-    <nav className={`relative z-40 flex-shrink-0 w-full h-[48px] flex items-center justify-end px-6 transition-all duration-300 ${
+    <nav className={`relative z-40 flex-shrink-0 w-full h-[48px] flex items-center justify-end pl-6 pr-[112px] transition-all duration-300 ${
       hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}>
 
