@@ -86,8 +86,9 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
   const ramMarks = [1, 2, 4, 6, 8, 12, 16, 24, 32]
 
   return (
-    <div className="p-4 flex flex-col gap-4">
+    <div className="p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
       {}
+      <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-medium text-white/50">{t('profileSettings.general.nameLabel')}</label>
         <input
@@ -112,14 +113,16 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
             </svg>
           </span>
           <span className="text-xs text-white/40">
-            <span className="text-amber-400">Forge</span>
-            {' · '}{profile?.loaderVersion || '47.2.0'}
-            {' — '}Cố định ({profile?.gameVersion})
+            <span className="text-amber-300">{profile?.loader ? profile.loader.charAt(0).toUpperCase() + profile.loader.slice(1) : 'Không rõ loader'}</span>
+            {profile?.loaderVersion ? ` · ${profile.loaderVersion}` : ''}
+            {' — '}Minecraft {profile?.gameVersion || 'không rõ phiên bản'}
           </span>
         </div>
       </div>
+      </section>
 
       {}
+      <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-medium text-white/50">{t('profileSettings.general.ramLabel')}</label>
@@ -161,10 +164,12 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
           ))}
         </div>
       </div>
+      </section>
 
       {}
+      <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-medium text-white/50">{t('profileSettings.general.windowSize')}</label>
+        <label className="text-xs font-medium text-white/50">Kích thước cửa sổ Minecraft</label>
         <div className="flex items-center gap-2">
           <input
             type="number"
@@ -194,8 +199,10 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
           ))}
         </div>
       </div>
+      </section>
 
       {}
+      <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-medium text-white/50">{t('profileSettings.general.jvmArgs')}</label>
         <textarea
@@ -206,8 +213,10 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
           className="w-full bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-xs text-white/85 placeholder-white/20 outline-none focus:border-white/20 focus:bg-white/8 transition-all font-mono resize-none"
         />
       </div>
+      </section>
 
       {}
+      <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3 lg:col-span-2">
       <div className="flex flex-col gap-1.5">
         <label className="text-xs font-medium text-white/50">{t('profileSettings.general.javaRuntime')}</label>
         <div className="flex items-center gap-2">
@@ -247,10 +256,11 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
           </div>
         )}
       </div>
+      </section>
 
       {}
       {onRepair && (
-      <div className="flex flex-col gap-2 rounded-xl border border-red-500/20 bg-red-500/5 p-3">
+      <div className="flex flex-col gap-2 rounded-2xl border border-red-500/20 bg-red-500/5 p-5 lg:col-span-2">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-red-300">{t('profileSettings.general.repair')}</p>
@@ -289,7 +299,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
       <button
         onClick={handleSave}
         disabled={saving}
-        className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${saved ? 'bg-amber-500/20 border border-amber-500/30 text-amber-400' : 'bg-white/8 border border-white/10 text-white/70 hover:bg-white/12 hover:text-white/90'} disabled:opacity-50`}
+        className={`w-full py-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 lg:col-span-2 ${saved ? 'bg-amber-500/20 border border-amber-500/30 text-amber-400' : 'bg-amber-400 text-[#111]'} disabled:opacity-50`}
       >
         {saving ? Icons.spin : saved ? Icons.check : null}
         {saving ? t('profileSettings.general.saving') : saved ? t('profileSettings.general.saved') : t('profileSettings.general.save')}

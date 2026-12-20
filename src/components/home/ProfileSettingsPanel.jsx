@@ -75,16 +75,16 @@ export default function ProfileSettingsPanel({ profile, onClose: onCloseProp, on
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {}
-      <div className="flex-shrink-0 flex items-center gap-2 px-4 py-3 border-b border-white/5">
+      <div className="flex-shrink-0 flex items-center gap-3 px-6 py-4 border-b border-white/8 bg-white/[.025]">
         <button
           onClick={onClose}
-          className="w-7 h-7 flex items-center justify-center rounded-lg text-white/30 hover:text-white hover:bg-white/8 transition-all flex-shrink-0"
+          className="w-9 h-9 flex items-center justify-center rounded-xl text-white/45 hover:text-amber-300 hover:bg-white/8 transition-all flex-shrink-0"
           title={t('profileSettings.back')}
         >
           {Icons.back}
         </button>
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold text-white/90 truncate">{profile.name}</h3>
+          <h3 className="text-base font-bold text-white truncate">{profile.name}</h3>
           <p className="text-[10px] text-white/30 mt-0.5">
             {profile.loader
               ? `${profile.loader.charAt(0).toUpperCase() + profile.loader.slice(1)} ${profile.gameVersion}`
@@ -95,10 +95,10 @@ export default function ProfileSettingsPanel({ profile, onClose: onCloseProp, on
       </div>
 
       {}
-      <div className="flex-shrink-0 flex gap-1 px-4 border-b border-white/5">
+      <div className="flex-shrink-0 flex gap-2 px-6 border-b border-white/8 bg-black/10">
         {tabs.map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-all duration-150 -mb-px ${
+            className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all duration-150 -mb-px ${
               activeTab === tab.id
                 ? 'border-amber-500 text-amber-400'
                 : 'border-transparent text-white/35 hover:text-white/60 hover:border-white/15'

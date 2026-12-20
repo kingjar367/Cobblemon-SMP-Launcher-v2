@@ -22,7 +22,6 @@ import LogPanel from './LogPanel'
 import DownloadErrorModal from './DownloadErrorModal'
 import ProfileFilesModal from './ProfileFilesModal'
 import AppBackground from './AppBackground'
-import SystemInfo from './SystemInfo'
 import PlayerHead from './ui/PlayerHead'
 import { offlineUUID } from '../utils/offlineUUID'
 import vanillaIcon from '../assets/loader/vanilla.png'
@@ -597,16 +596,16 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         '@keyframes home-slide-in{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}',
       ].join('')}} />
 
-      <SystemInfo />
+      {/* System details are shown in the dashboard; remove the floating hardware dropdown. */}
 
       {}
-      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll px-4 py-3">
-        <div className="flex flex-col items-center gap-4 px-2">
-          {}
-          <div className="w-full max-w-[720px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">
-            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[88px] w-full max-w-[620px] object-contain" draggable={false} />
+      <div className="flex-1 min-h-0 overflow-y-auto home-content-scroll px-5 py-4 xl:px-8">
+        <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 xl:grid-cols-[minmax(0,1.55fr)_minmax(340px,0.9fr)] gap-5 items-stretch">
+          <div className="min-w-0 flex flex-col gap-5">
+          <section className="w-full rounded-2xl blur-glass bg-black/15 backdrop-blur-md border border-white/10 p-6 lg:p-8 text-center shadow-[0_18px_60px_rgba(0,0,0,.18)]">
+            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[104px] w-full max-w-[680px] object-contain" draggable={false} />
 
-            <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
+            <div className="flex items-center justify-center gap-2 mt-5 flex-wrap">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"
                 style={{ color: '#facc15', borderColor: '#facc1555', background: '#facc151a' }}>
                 Fabric 1.21.1
@@ -625,7 +624,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             </div>
 
             {}
-            <div className="flex items-center justify-center gap-3 mt-4 flex-wrap">
+            <div className="flex items-center justify-center gap-3 mt-6 flex-wrap">
               {!serverStatus ? (
                 <>
                   <span className="w-3 h-3 rounded-full bg-white/25 animate-pulse" />
@@ -645,45 +644,30 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                 </>
               )}
             </div>
-          </div>
-
-          {}
-          <div className="w-full max-w-[720px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 px-6 py-5">
-            <p className="text-sm text-white/50">Minecraft 1.21.1 · Fabric · Java 21</p>
-
-            <div className="h-px bg-white/10 my-3" />
-            <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Yêu cầu cấu hình</p>
-            <div className="mt-2 space-y-2">
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-white/60 flex-shrink-0">Tối thiểu</span>
-                <Memory size={14} weight="duotone" className="text-cyan-400 flex-shrink-0" />
-                <span className="text-[11px] text-white/70">4GB RAM</span>
-                <GraphicsCard size={14} weight="duotone" className="text-emerald-400 ml-1 flex-shrink-0" />
-                <span className="text-[11px] text-white/70">Intel HD Graphics 500+</span>
-              </div>
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 flex-shrink-0">Đề xuất</span>
-                <Memory size={14} weight="duotone" className="text-cyan-400 flex-shrink-0" />
-                <span className="text-[11px] text-white/70">12GB RAM</span>
-                <GraphicsCard size={14} weight="duotone" className="text-emerald-400 ml-1 flex-shrink-0" />
-                <span className="text-[11px] text-white/70">RTX 2060+</span>
-              </div>
+          </section>
+          <section className="w-full rounded-2xl blur-glass bg-black/20 backdrop-blur-md border border-white/10 p-5">
+            <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.2em] text-amber-300/75 font-bold">Game profile</p><h2 className="text-lg font-bold text-white mt-1">{currentProfile?.name || 'Cobblemon SMP'}</h2></div><span className="rounded-lg border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-xs font-bold text-amber-200">{currentProfile?.gameVersion || '1.21.1'}</span></div>
+            <div className="grid grid-cols-3 gap-3 mt-5">
+              <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">Loader</p><p className="text-sm font-semibold text-white mt-1 capitalize">{currentProfile?.loader || 'Fabric'}</p></div>
+              <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">Java</p><p className="text-sm font-semibold text-white mt-1">21</p></div>
+              <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">RAM cấp</p><p className="text-sm font-semibold text-white mt-1">{currentProfile?.ramGb || 4} GB</p></div>
             </div>
+            <div className="h-px bg-white/10 my-4" />
+            <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Yêu cầu cấu hình tham khảo</p>
+            <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="flex items-center gap-2 rounded-xl bg-white/[.035] p-3"><Memory size={19} weight="duotone" className="text-cyan-300" /><div><p className="text-[10px] text-white/40">Tối thiểu</p><p className="text-xs font-semibold text-white/80">4GB RAM</p></div></div>
+              <div className="flex items-center gap-2 rounded-xl bg-white/[.035] p-3"><GraphicsCard size={19} weight="duotone" className="text-emerald-300" /><div><p className="text-[10px] text-white/40">Đề xuất</p><p className="text-xs font-semibold text-white/80">12GB · RTX 2060+</p></div></div>
+            </div>
+          </section>
           </div>
 
-          {}
-          <div className="w-full max-w-[720px]">
+          <div className="min-w-0 flex flex-col gap-5">
+          <section className="w-full rounded-2xl blur-glass bg-black/25 backdrop-blur-md border border-white/10 p-5 lg:p-6">
+            <div className="flex items-center gap-3 mb-4"><div className="w-11 h-11 rounded-xl overflow-hidden border border-amber-300/15"><PlayerHead uuid={usernameInput.trim().length >= 3 ? offlineUUID(usernameInput.trim()) : null} username={usernameInput.trim() || 'Player'} size={44}/></div><div><p className="text-[10px] uppercase tracking-[.18em] text-white/40">Tài khoản chơi</p><h2 className="text-base font-bold text-white">Thiết lập nhân vật</h2></div></div>
             <div
-              className="flex items-center gap-2 rounded-2xl blur-glass border border-white/15 px-3 py-2"
+              className="flex items-center gap-2 rounded-xl blur-glass border border-white/15 px-3 py-2"
               style={{ backgroundColor: 'rgba(20,20,28,0.35)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
             >
-              <div className="w-11 h-11 rounded-xl overflow-hidden bg-white/5 flex-shrink-0">
-                <PlayerHead
-                  uuid={usernameInput.trim().length >= 3 ? offlineUUID(usernameInput.trim()) : null}
-                  username={usernameInput.trim() || 'Player'}
-                  size={44}
-                />
-              </div>
               <input
                 ref={usernameRef}
                 type="text"
@@ -692,16 +676,24 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                 onKeyDown={e => { if (e.key === 'Enter') saveAccountAndLaunch() }}
                 placeholder="Tên người chơi..."
                 maxLength={16}
-                className="flex-1 min-w-0 bg-transparent px-1 py-2.5 text-base text-white placeholder-white/25 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent px-1 py-3 text-sm text-white placeholder-white/25 focus:outline-none"
               />
               <button
                 onClick={() => { playClickSound(); saveAccountAndLaunch() }}
-                className="w-11 h-11 rounded-xl bg-amber-400 text-black flex items-center justify-center hover:bg-amber-300 transition-all active:scale-95 flex-shrink-0"
+                className="w-10 h-10 rounded-xl bg-amber-400 text-black flex items-center justify-center hover:bg-amber-300 transition-all active:scale-95 flex-shrink-0"
                 data-tip="Xác nhận"
               >
                 <Check size={22} weight="bold" />
               </button>
             </div>
+            <p className="text-[10px] text-white/35 mt-2">Tên Minecraft từ 3–16 ký tự, chỉ gồm chữ, số và dấu gạch dưới.</p>
+          </section>
+          <section className="w-full rounded-2xl blur-glass bg-black/25 backdrop-blur-md border border-white/10 p-5">
+            <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.18em] text-amber-300/70 font-bold">Kết nối máy chủ</p><h2 className="text-lg font-bold text-white mt-1">VinaMC Network</h2></div><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/></div>
+            <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">Địa chỉ máy chủ</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">vinamc.net</p></div>
+            <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => window.electronAPI?.openExternal?.('https://discord.gg/RAKkacdaA')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => window.electronAPI?.openExternal?.('https://beacons.ai/kingjar')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Trang VinaMC</button></div>
+          </section>
+          <section className="w-full rounded-2xl border border-emerald-300/10 bg-emerald-950/20 p-5"><p className="text-[10px] uppercase tracking-[.18em] text-emerald-200/65 font-bold">Trải nghiệm Cobblemon</p><div className="grid grid-cols-3 gap-2 mt-3">{[['Pokémon','Bắt & huấn luyện'],['Sinh tồn','Xây dựng thế giới'],['Khám phá','Tìm vùng đất mới']].map(([title,desc]) => <div key={title} className="rounded-xl bg-black/20 p-3"><p className="text-xs font-bold text-white">{title}</p><p className="text-[10px] leading-relaxed text-white/40 mt-1">{desc}</p></div>)}</div></section>
           </div>
         </div>
       </div>
@@ -715,7 +707,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           <p className="text-sm font-bold text-white bg-red-600 px-3 py-1.5 rounded-lg">{usernameError}</p>
         )}
         {taskStatus && (
-          <div className="w-full max-w-[720px] rounded-xl border border-amber-300/15 bg-[#101a18]/95 px-4 py-3 shadow-lg backdrop-blur-xl">
+          <div className="w-full max-w-[1240px] rounded-xl border border-amber-300/15 bg-[#101a18]/95 px-4 py-3 shadow-lg backdrop-blur-xl">
             <div className="flex items-center gap-2 min-w-0">
               <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(231,189,98,.7)] flex-shrink-0 animate-pulse" />
               <span className="text-[11px] font-bold text-white truncate flex-1">{taskStatus.title}</span>
@@ -1071,13 +1063,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
       {profileSettingsOpen && currentProfile && (
         <div
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[150] p-4"
+            className="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-[150] p-5"
           onClick={(e) => { if (e.target === e.currentTarget) setProfileSettingsOpen(false) }}
         >
           <GamingModalWrapper
             onClose={() => setProfileSettingsOpen(false)}
-            className="border border-blue-500/15 rounded-2xl w-full max-w-2xl flex flex-col overflow-hidden max-h-[65vh]"
-            style={{ background: 'linear-gradient(165deg, #0c1526 0%, #05070d 55%, #03040a 100%)', marginTop: '80px', marginBottom: '80px' }}
+            className="border border-amber-300/15 rounded-2xl w-full max-w-5xl flex flex-col overflow-hidden max-h-[88vh] shadow-[0_30px_100px_rgba(0,0,0,.65)]"
+            style={{ background: 'linear-gradient(145deg, #111b25 0%, #080d13 58%, #05080c 100%)' }}
           >
             <ProfileSettingsPanel
               profile={currentProfile}
