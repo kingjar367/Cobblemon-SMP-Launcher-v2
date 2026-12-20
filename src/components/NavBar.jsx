@@ -12,7 +12,7 @@
  *   - Minecraft is a trademark of Mojang Studios / Microsoft. This project is not affiliated with Mojang.
  */
 import { Gear } from '@phosphor-icons/react'
-import cobblemonIcon from '../assets/cobblemon-smp-logo.svg'
+import cobblemonIcon from '../assets/cobblemon-smp-mark.svg'
 import { useLang } from '../i18n/LangProvider'
 
 export default function NavBar({ activePage, onNavigate, onOpenSettings, hidden }) {

@@ -426,3 +426,20 @@
   12% { transform: rotate(360deg); }
   100% { transform: rotate(360deg); }
 }
+
+.brand-wordmark {
+  transform-origin: center;
+  filter: drop-shadow(0 5px 16px rgba(0,0,0,.58)) drop-shadow(0 0 14px rgba(42,207,164,.14));
+  animation: brand-arrive .8s cubic-bezier(.2,.8,.2,1) both, brand-breathe 5.5s ease-in-out 1s infinite;
+}
+@keyframes brand-arrive {
+  from { opacity: 0; transform: translateY(9px) scale(.96); filter: blur(5px) drop-shadow(0 0 0 transparent); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 5px 16px rgba(0,0,0,.58)) drop-shadow(0 0 14px rgba(42,207,164,.14)); }
+}
+@keyframes brand-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-wordmark { animation: none; }
+}

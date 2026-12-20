@@ -1,26 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" role="img" aria-labelledby="title desc">
   <title id="title">Cobblemon SMP</title>
-  <desc id="desc">Biểu trưng Cobblemon SMP với khối cỏ và chữ pixel.</desc>
+  <desc id="desc">Huy hiệu rồng voxel và wordmark Cobblemon SMP phong cách fantasy cao cấp.</desc>
   <defs>
-    <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a3e635"/>
-      <stop offset="1" stop-color="#16a34a"/>
+    <linearGradient id="crest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8df9a"/>
+      <stop offset=".32" stop-color="#b8792e"/>
+      <stop offset=".68" stop-color="#5b321e"/>
+      <stop offset="1" stop-color="#f2b94f"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fde68a"/>
-      <stop offset="1" stop-color="#f59e0b"/>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5364"/>
+      <stop offset=".5" stop-color="#bd1736"/>
+      <stop offset="1" stop-color="#591126"/>
     </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf2"/>
+      <stop offset=".42" stop-color="#c8d6df"/>
+      <stop offset="1" stop-color="#647786"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f36c"/>
+      <stop offset=".5" stop-color="#29965a"/>
+      <stop offset="1" stop-color="#124b45"/>
+    </linearGradient>
+    <linearGradient id="redText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a83"/>
+      <stop offset=".4" stop-color="#f04450"/>
+      <stop offset="1" stop-color="#9b1534"/>
+    </linearGradient>
+    <linearGradient id="whiteText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffef8"/>
+      <stop offset=".55" stop-color="#d9e1e6"/>
+      <stop offset="1" stop-color="#8495a3"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dy="5" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <g shape-rendering="crispEdges" transform="translate(12 16)">
-    <path d="M8 30h92v92H8z" fill="#713f12" stroke="#fcd34d" stroke-width="5"/>
-    <path d="M8 30h92v24H8z" fill="url(#grass)"/>
-    <path d="M18 54h14v12H18zm26 0h12v18H44zm28 0h12v12H72zM18 86h12v12H18zm52-8h12v14H70z" fill="#365314" opacity=".9"/>
-    <path d="M40 70h28v28H40z" fill="#f8fafc" stroke="#1f2937" stroke-width="5"/>
-    <path d="M40 80h28v8H40z" fill="#ef4444"/>
-    <circle cx="54" cy="84" r="7" fill="#f8fafc" stroke="#1f2937" stroke-width="4"/>
+  <g transform="translate(10 7)" filter="url(#shadow)">
+    <path d="M105 5 190 42 205 118 158 197 105 211 52 197 5 118 20 42Z" fill="#07131c" stroke="url(#crest)" stroke-width="7"/>
+    <path d="M105 16 178 49 190 113 150 181 105 195 60 181 20 113 32 49Z" fill="#102c32" stroke="#1b8a71" stroke-width="3"/>
+    <path d="M22 92 5 54 51 69 68 42 91 67 105 25 119 67 142 42 159 69 205 54 188 92 170 111 40 111Z" fill="url(#blade)" stroke="#ffcf7c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M48 106 35 83 70 91 88 72 105 87 122 72 140 91 175 83 162 106 146 151 105 179 64 151Z" fill="#111c2a" stroke="url(#crest)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M57 117 80 101 96 109 105 126 114 109 130 101 153 117 136 143 105 161 74 143Z" fill="url(#steel)" stroke="#07131c" stroke-width="3"/>
+    <path d="M75 119 94 112 99 124 85 132Z" fill="#f04450"/>
+    <path d="M135 119 116 112 111 124 125 132Z" fill="#f04450"/>
+    <path d="M98 138 112 138 105 150Z" fill="#152533"/>
+    <path d="M46 146 18 165 56 169 72 190 88 168 105 181 122 168 138 190 154 169 192 165 164 146 146 158 105 184 64 158Z" fill="url(#green)" stroke="#e6bd69" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M88 181 105 194 122 181 116 207 105 214 94 207Z" fill="url(#blade)" stroke="#f8d48a" stroke-width="2"/>
+    <path d="M105 50 116 69 105 83 94 69Z" fill="#ff5364" stroke="#ffe0a1" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="105" cy="117" r="8" fill="#ffd36b" stroke="#fff0bd" stroke-width="2" filter="url(#glow)"/>
+    <path d="M22 119 37 130 28 142 14 132ZM188 119 173 130 182 142 196 132Z" fill="#32d4bf"/>
+    <path d="M13 44 27 29 39 45 27 57ZM197 44 183 29 171 45 183 57Z" fill="#f8bd58"/>
   </g>
-  <g font-family="Arial, sans-serif" font-weight="900">
-    <text x="132" y="83" fill="#f8fafc" font-size="54" letter-spacing="1">COBBLEMON</text>
-    <text x="136" y="126" fill="url(#gold)" font-size="30" letter-spacing="12">S M P</text>
+  <g transform="translate(238 0)">
+    <text x="4" y="101" font-family="Impact,'Arial Black',sans-serif" font-size="83" font-weight="900" letter-spacing="1.2" fill="#07131c" stroke="#07131c" stroke-width="13" paint-order="stroke" filter="url(#shadow)">COBBLEMON</text>
+    <text x="4" y="96" font-family="Impact,'Arial Black',sans-serif" font-size="83" font-weight="900" letter-spacing="1.2" fill="url(#whiteText)" stroke="#314b5a" stroke-width="2.4" paint-order="stroke">COBBLEMON</text>
+    <path d="M9 111H585" stroke="url(#crest)" stroke-width="2.5" opacity=".9"/>
+    <path d="M9 119H260" stroke="#4de0b4" stroke-width="2" opacity=".7"/>
+    <text x="9" y="191" font-family="Impact,'Arial Black',sans-serif" font-size="66" font-weight="900" letter-spacing="14" fill="#07131c" stroke="#07131c" stroke-width="12" paint-order="stroke">SMP</text>
+    <text x="9" y="185" font-family="Impact,'Arial Black',sans-serif" font-size="66" font-weight="900" letter-spacing="14" fill="url(#redText)" stroke="#5b1428" stroke-width="2.4" paint-order="stroke">SMP</text>
+    <g transform="translate(345 142)">
+      <path d="M0 16H230" stroke="#e4b75c" stroke-width="1.5" opacity=".7"/>
+      <path d="M0 23H172" stroke="#43c6a1" stroke-width="1" opacity=".55"/>
+      <text x="0" y="47" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#b8d5d1">ADVENTURE • EXPLORE • SURVIVE</text>
+    </g>
   </g>
 </svg>

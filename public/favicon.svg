@@ -1,9 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="40" fill="#0c1218"/>
-  <path d="M48 42h160v172H48z" fill="#784420" stroke="#f59e0b" stroke-width="8"/>
-  <path d="M48 42h160v40H48z" fill="#65be34"/>
-  <path d="M62 82h18v18H62zm48 0h16v28h-16zm66 0h18v18h-18z" fill="#315f22"/>
-  <path d="M80 104h96v72H80z" fill="#f8fafc" stroke="#141c22" stroke-width="10"/>
-  <path d="M80 104h96v34H80z" fill="#ef4444"/>
-  <circle cx="128" cy="142" r="17" fill="#f8fafc" stroke="#141c22" stroke-width="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe8a3"/><stop offset=".5" stop-color="#b8792e"/><stop offset="1" stop-color="#f4c36a"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6575"/><stop offset=".55" stop-color="#c51f42"/><stop offset="1" stop-color="#5a1028"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#b9cbd6"/><stop offset="1" stop-color="#536a7a"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5f36c"/><stop offset=".5" stop-color="#29965a"/><stop offset="1" stop-color="#124b45"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M110 5 190 40 211 110 166 190 110 215 54 190 9 110 30 40Z" fill="#07131c" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M110 18 179 50 193 109 153 176 110 197 67 176 27 109 41 50Z" fill="#102c32" stroke="#1b8a71" stroke-width="3"/>
+  <path d="M20 94 8 54 52 68 70 40 92 65 110 21 128 65 150 40 168 68 212 54 200 94 178 111 42 111Z" fill="url(#red)" stroke="#ffcf7c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M47 111 70 92 91 103 110 123 129 103 150 92 173 111 154 151 110 181 66 151Z" fill="#111c2a" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M64 117 88 105 101 119 91 140 70 139ZM156 117 132 105 119 119 129 140 150 139Z" fill="url(#steel)" stroke="#07131c" stroke-width="3"/>
+  <path d="M76 119 94 113 98 126 84 132ZM144 119 126 113 122 126 136 132Z" fill="#f04450"/>
+  <path d="M102 143H118L110 156Z" fill="#101d29"/>
+  <path d="M46 148 18 165 57 171 74 193 91 170 110 185 129 170 146 193 163 171 202 165 174 148 150 161 110 187 70 161Z" fill="url(#green)" stroke="#e6bd69" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M94 184 110 198 126 184 119 211 110 218 101 211Z" fill="url(#red)" stroke="#f8d48a" stroke-width="2"/>
+  <path d="M110 48 121 68 110 83 99 68Z" fill="#ff5364" stroke="#ffe0a1" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="110" cy="117" r="8" fill="#ffd36b" stroke="#fff0bd" stroke-width="2" filter="url(#glow)"/>
+  <path d="M17 43 31 28 43 45 31 58ZM203 43 189 28 177 45 189 58Z" fill="#f8bd58"/>
 </svg>

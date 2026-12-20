@@ -587,7 +587,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         <div className="flex flex-col items-center gap-5 px-6">
           {}
           <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">
-            <img src={cobblemonLogo} alt="Cobblemon SMP" className="mx-auto h-16 object-contain drop-shadow-xl" draggable={false} />
+            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[76px] w-full max-w-[430px] object-contain" draggable={false} />
 
             <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"
