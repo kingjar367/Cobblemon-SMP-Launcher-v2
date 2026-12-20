@@ -49,7 +49,7 @@ export default function SystemInfo() {
   if (!info) return null
 
   return (
-    <div className="absolute top-[108px] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+    <div className="relative z-30 flex-shrink-0 w-full flex flex-col items-center px-4 pt-1 pb-2">
       <button
         onClick={() => setOpen(v => !v)}
         className="blur-glass flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 transition-colors hover:border-white/25"
@@ -63,7 +63,7 @@ export default function SystemInfo() {
 
       {open && (
         <div
-          className="mt-2 w-[400px] max-w-[80vw] blur-glass rounded-2xl border border-white/15 p-4 dropdown-drop"
+          className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[400px] max-w-[80vw] blur-glass rounded-2xl border border-white/15 p-4 dropdown-drop"
           style={{ backgroundColor: 'rgba(14,14,20,0.9)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
         >
           <p className="text-[10px] uppercase tracking-widest text-white/40 font-bold mb-3">Thông tin cấu hình máy</p>
