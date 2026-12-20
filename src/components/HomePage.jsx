@@ -814,7 +814,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                   ) : dataUpdate ? (
                     <>
                       <ArrowClockwise size={26} weight="duotone" className="text-violet-400 spin-pulse" />
-                      <span className="text-violet-200">Update {dataUpdateVer}</span>
+                      <span className="text-violet-200">Cập nhật {dataUpdateVer}</span>
                     </>
                   ) : (
                     <>

@@ -10,4 +10,6 @@ module.exports = Object.freeze({
   LOADER_VERSION: '0.20.1',
   JAVA_MAJOR_VERSION: 21,
   SERVER_ADDRESS: 'vinamc.net:25565',
+  // Set after the Cobblemon SMP modpack has its own public CurseForge project.
+  PACK_CURSEFORGE_PROJECT_ID: 0,
 })
