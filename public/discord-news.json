@@ -1,0 +1,1901 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T13:51:16.186Z",
+  "source": "Discord",
+  "channels": [
+    {
+      "id": "1529468998482264115",
+      "category": "Thông báo"
+    },
+    {
+      "id": "1554114432701833246",
+      "category": "Cập nhật máy chủ"
+    },
+    {
+      "id": "1530221890147192842",
+      "category": "Cập nhật cửa hàng"
+    },
+    {
+      "id": "1537046771442786355",
+      "category": "Sự kiện"
+    }
+  ],
+  "posts": [
+    {
+      "id": "1583704542174773351",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "@everyone \n### Có nhận làm rank theo yêu cầu nhé trong server nhé  🌲\n**Màu và hiệu ứng của Rank sẽ được đồng bộ với tên của Member trong Tab, Scoreboard và Chat server ✨**\n### 20k/1 Rank 💰",
+      "timestamp": "2026-12-19T04:36:26.662000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "image.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1583704541789163611/image.png?ex=6b28acca&is=6b275b4a&hm=24105a743d17e845f4cd799fcc0a9ce2c0b7752a128b48502b9235bc3faaae91&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1583699378055413862",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nĐã trao 5 suất Rank MVPPLUS cho 5 bé",
+      "timestamp": "2026-12-19T04:15:55.440000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_2026-12-19-00-11-37-371_com.discord-edit.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583699377761947658/Screenshot_2026-12-19-00-11-37-371_com.discord-edit.jpg?ex=6b28a7fb&is=6b27567b&hm=a6c3d4e627341499b04bdf1ef008c2dbf2409624aea86ccfbf3dd2ccfe107fe1&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1583542830230409291",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n## SERVER ĐÃ MỞ LẠI ⚡🙀",
+      "timestamp": "2026-12-18T17:53:51.530000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1583538161101967554",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n## 00:50 sẽ mở lại nếu như các chức năng hoạt động ổn định",
+      "timestamp": "2026-12-18T17:35:18.323000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1583531841988857878",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n# Xin phép đóng cửa thêm một lúc để sửa một số lỗi",
+      "timestamp": "2026-12-18T17:10:11.729000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1583529499801424005",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "# SERVER ĐÃ MỞ 🙀‼️‼️\n## 5 suất rank MVP Plus cho 5 bé vào đầu tiên 👀\n\n@everyone",
+      "timestamp": "2026-12-18T17:00:53.308000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1583527501043335310",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "tặng ngay 5 suất rank MVP Plus cho 5 bé vào đầu tien @everyone",
+      "timestamp": "2026-12-18T16:52:56.767000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "image.png",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583527500649205770/image.png?ex=6b28b0a8&is=6b275f28&hm=5d9e89de86e4cc3a8770a936d437cc27f9b0b62bc1be719ad55a041126f70141&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1583352747065876481",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n## LƯU Ý ⚠️⚡\n### 00:00 server sẽ mở lại sau 3 tuần đóng cửa 👀🌲\n### Modpack mới đã được cập nhật tại <#1558445823778619513> 🙀 \n### Season 7 sắp bắt đầu ⁉️\n\n**IP: play.vinamc.net**",
+      "timestamp": "2026-12-18T05:18:32.172000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1582349885691134115",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "# 🔴 VINAMC NETWORK | COBBLEMON SMP\n\n## 🚀 THÔNG BÁO MỞ CỬA TRỞ LẠI!\n\nSau một thời gian dài tạm đóng cửa để bảo trì và nâng cấp, Cobblemon SMP chính thức xác nhận ngày trở lại!\n### 19/12/2026 — THỨ BẢY\n\nChúng tôi đã dành khoảng thời gian vừa qua để đầu tư và hoàn thiện nhiều hạng mục quan trọng, nhằm mang đến một trải nghiệm tốt hơn cho cộng đồng.\n\n### ⚙️ NHỮNG NÂNG CẤP ĐÁNG CHÚ Ý\n\n🌍 Spawn mới: Hoàn thiện không gian, khu vực chức năng, NPC và hệ thống hướng dẫn.\n\n💰 Kinh tế: Phát triển hệ thống tiền tệ, giao dịch và đấu giá giữa người chơi.\n\n🎁 Premium Crates: Hệ thống 5 cấp độ phần thưởng từ Basic đến Mythical.\n\n🛠️ Hạ tầng: Nâng cấp, tối ưu hiệu suất và kiểm thử các hệ thống nhằm đảm bảo sự ổn định lâu dài.\n\n### 📅 THÔNG TIN MỞ CỬA\n\n- Ngày: Thứ Bảy, 19/12/2026.\n- IP: \"vinamc.net\"\n- Phiên bản: Minecraft 1.21.1.\n- Giờ mở cửa: Sẽ được thông báo bổ sung.\n\n### ❤️ LỜI CẢM ƠN\n\nCảm ơn tất cả những người chơi đã kiên nhẫn chờ đợi trong suốt thời gian server tạm ngừng hoạt động.\n\nLần trở lại này không chỉ là việc mở lại một máy chủ, mà còn là khởi đầu cho một hành trình mới với nhiều thay đổi và trải nghiệm đáng mong đợi.\n\nHẹn gặp lại mọi người vào ngày 19/12!\n\n━━━━━━━━━━━━━━━━━━━━\n\n**VINAMC NETWORK\nCOBBLEMON SMP — THE ADVENTURE WILL CONTINUE.**\n\n@everyone",
+      "timestamp": "2026-12-15T10:53:31.388000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1578800458107977749",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n# 📢 THÔNG BÁO CHÍNH THỨC \n### Hiện server không hoạt động vì lý do cập nhật \n**HẾT**",
+      "timestamp": "2026-12-05T15:49:21.907000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1575405638123655249",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nHm\nHiện khá ít người vào trong khoảng thời gian này nên sẽ đóng server để cập nhật luôn nhé\nLeak sẽ được cập nhật ở <#1537451165179052143> \n**Lưu ý là sang thẳng season 7**",
+      "timestamp": "2026-11-26T06:59:33.750000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1575372089420939275",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n# End Season 6 vào chủ nhật tuần này \n# Đóng server vài ngày cho đến khi có thông báo mở lại",
+      "timestamp": "2026-11-26T04:46:15.116000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1573920012261924938",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "### Hiện server sẽ ngừng phát triển theo hướng Modpack và bắt đầu phát triển theo hướng một Minecraft Multiplayer Network thực thụ.\n### Season 6 hiện tại sẽ ngừng cập nhật và nâng cấp ❤️\n@everyone",
+      "timestamp": "2026-11-22T04:36:12.943000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1573690904043196518",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nTình hình là server đang bị mất ổn định sau khi mở rộng world \nNguyên nhân là nhiều member tải chunk cùng lúc gây áp lực lên main thread",
+      "timestamp": "2026-11-21T13:25:49.287000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1573650051027312795",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "# 🌍 MỞ RỘNG THẾ GIỚI – COBBLEMON SMP\n\n### 🎉 THẾ GIỚI ĐÃ ĐƯỢC MỞ RỘNG!\n\n**Nhằm mang đến không gian khám phá rộng lớn hơn, chúng tôi đã chính thức nâng giới hạn World Border của server từ 25.000 × 25.000 lên 50.000 × 50.000 BLOCK!**\n\n## 🗺️ THÔNG TIN CẬP NHẬT\n\n**- 📏 Kích thước cũ: 25.000 × 25.000 block**\n**- 🚀 Kích thước mới: 50.000 × 50.000 block**\n**- 📈 Diện tích thế giới tăng gấp 4 lần so với trước đây.**\n**- 🌲 Thêm nhiều không gian để khám phá, xây dựng căn cứ và tìm kiếm Pokémon.**\n\n**🔥 Hãy chuẩn bị hành trang, lên đường khám phá những vùng đất mới và tìm kiếm những điều thú vị đang chờ đón bạn!**\n\n**Chúc mọi người có những chuyến phiêu lưu thật tuyệt vời tại COBBLEMON SMP! 🐉**\n@everyone",
+      "timestamp": "2026-11-21T10:43:29.169000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572931982688780329",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "# 🎉 COBBLEMON SMP ĐÃ CHÍNH THỨC KHẮC PHỤC TOÀN BỘ LỖI! 🎉\n\n@everyone\n\n**🔥 SAU THỜI GIAN KIỂM TRA, SỬA CHỮA VÀ TỐI ƯU HỆ THỐNG, TOÀN BỘ CÁC LỖI TRONG SERVER ĐÃ CHÍNH THỨC ĐƯỢC XỬ LÝ!**\n\n# ✅ SERVER ĐÃ HOẠT ĐỘNG ỔN ĐỊNH TRỞ LẠI!\n\n━━━━━━━━━━━━━━━━━━━━\n\n## ⚡ KHÔI PHỤC HỆ THỐNG LỆNH FTB ESSENTIALS\n\n**Một tin vui dành cho tất cả người chơi! Hệ thống lệnh tiện ích và dịch chuyển đã được khôi phục hoàn toàn.**\n\n## MỌI NGƯỜI ĐÃ CÓ THỂ SỬ DỤNG LẠI CÁC LỆNH:\n\n### 🏠 /home – Trở về nhà\n### 📍 /sethome – Đặt điểm nhà\n### 🌎 /rtp – Dịch chuyển ngẫu nhiên\n### ↩️ /back – Quay lại vị trí trước đó\n### 🤝 /tpa – Gửi yêu cầu dịch chuyển\n### ✅ /tpaccept – Chấp nhận yêu cầu dịch chuyển\n\n**Và toàn bộ các lệnh tiện ích, dịch chuyển khác của FTB Essentials cũng đã hoạt động bình thường!**\n\n━━━━━━━━━━━━━━━━━━━━\n\n## 🐉 COBBLEMON SMP ĐÃ SẴN SÀNG!\n\nCảm ơn tất cả mọi người đã kiên nhẫn chờ đợi và đồng hành cùng server trong thời gian vừa qua.\n\n**GIỜ ĐÂY, MỌI NGƯỜI CÓ THỂ TIẾP TỤC CUỘC PHIÊU LƯU, KHÁM PHÁ VÀ CHINH PHỤC THẾ GIỚI POKÉMON MÀ KHÔNG CÒN BỊ GIÁN ĐOẠN BỞI NHỮNG LỖI TRƯỚC ĐÓ!**\n\n## 🔥 HẸN GẶP MỌI NGƯỜI TRONG COBBLEMON SMP!",
+      "timestamp": "2026-11-19T11:10:08.336000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572927099377819689",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nHủy bảo trì \n\nLý do :\nĐã fix hết lỗi trên máy chủ phụ và áp dụng lên máy chủ chính nên không cần đóng 1 tiếng để bảo trì nữa",
+      "timestamp": "2026-11-19T10:50:44.064000+00:00",
+      "editedTimestamp": "2026-11-19T10:50:58.270000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572919722209443933",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n20:00 tối nay sẽ bảo trì cụm Cobblemon SMP \n\nDự kiến trong khoảng 1 tiếng sẽ hoàn thành!",
+      "timestamp": "2026-11-19T10:21:25.210000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572291165695381639",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "Đã fix Cobblemon Battle Tower về lỗi Crash server",
+      "timestamp": "2026-11-17T16:43:45.659000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572261741222428901",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nXin lỗi vì sự thiếu chính xác này \nHiện tại không ai dùng được các lệnh /back /home /rtp (nói chung là lệnh dịch chuyển)\nNguyên nhân nằm file .jar của server đã khiến lệnh của người chơi không được xử lý",
+      "timestamp": "2026-11-17T14:46:50.318000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572191852545966153",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nHệ thống phân quyền đang gặp vấn đề nên acc CRACK không chỉ dùng được lệnh tpa, các lệnh còn lại như /home,/sethome,/back ,/rtp sẽ không hoạt động \n\nAcc PREMIUM thì vẫn có thể sử dụng bình thường các lệnh trên",
+      "timestamp": "2026-11-17T10:09:07.559000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572143192663392401",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nNhờ vài người vô VinaMC join cụm Cobblemon SMP để vừa sửa vừa test nhé",
+      "timestamp": "2026-11-17T06:55:46.139000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1572108707070746665",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nServer đang gặp sự cố 🛑 \nTạm thời thì chưa vào được cho đến khi có thông báo trở lại nhé",
+      "timestamp": "2026-11-17T04:38:44.133000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571937465432801362",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️‍🔥 Cảm ơn <@871379083643211826> đã mua sắm ủng hộ tại Cobblemon SMP \n\nLoại giao dịch: /fly\nGiá giao dịch: 100K\n\nChân thành cảm ơn sự ủng hộ của Member!",
+      "timestamp": "2026-11-16T17:18:16.945000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "image-39.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1571937464891740190/image-39.png?ex=6b28b698&is=6b276518&hm=eaa060094af7a06db75595aa0948f1f65e7ca43c095605981d660491cb882d62&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1571885897077497857",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "📢 **THÔNG BÁO BẢO TRÌ TOÀN BỘ NETWORK**\n\n⏰ **Thời gian:** 23h30\n\n\n⛔ **Các cụm KHÔNG thể truy cập trong thời gian bảo trì:**\n> 🔹 VCraft\n> 🔹 AOV\n> 🔹 2Y2C\n> 🔹 Cobblemon\n\n- Dự kiến bảo trì khoảng 1 tiếng\n\n@everyone",
+      "timestamp": "2026-11-16T13:53:22.091000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571848397319704669",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nAi chưa biết tải launcher ở đâu thì vào kênh này để tải nhé\n<#1571847037824139304>",
+      "timestamp": "2026-11-16T11:24:21.452000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571586667935047783",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nĐã bảo trì xong \nServer hiện đã hoạt động trở lại 🟢",
+      "timestamp": "2026-11-15T18:04:20.304000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571570587313250606",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone\nĐổi lịch thành 00:30 mới bắt đầu nhé.",
+      "timestamp": "2026-11-15T17:00:26.385000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571556286640689386",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n00:00 hôm nay sẽ bảo trì nhỏ nhé\nDự kiến 30 phút là xong",
+      "timestamp": "2026-11-15T16:03:36.839000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571509168396042381",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nSiu tiện lợi khi chat với nhau",
+      "timestamp": "2026-11-15T12:56:22.974000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_20261115_195518.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b2921f6&is=6b27d076&hm=f038dd75ff1b045e1924eb5a00ea7ac07944de2ddf49f55dfec9614a020a74e9&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1571480031555748034",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nModpack mới đã được cập nhật \nChi tiết thay đổi:\n-Tối ưu tốt hơn modpack cũ\n-Fix một số Pokemon không bị tàng hình (không hiển thị)\n\nNhững ai đang dùng modpack cũ vẫn có thể vào được nhé\n\nTải Ngay Tại📌⬇️:\n<#1558445823778619513>",
+      "timestamp": "2026-11-15T11:00:36.210000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571464964034666547",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã cập nhật \"Chat Over Heads\"\n\nKhi player chat thì tin nhắn sẽ hiện ở trên đầu người chơi giúp người đối diện cũng có thể nhìn thấy tin nhắn và giao tiếp dễ hơn, không cần nhìn thanh chat để tìm tin nhắn",
+      "timestamp": "2026-11-15T10:00:43.833000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571436579824738325",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nHiện tại chỉ giới hạn ở 50K Block thôi nhé\nKhông mở thêm.\nQuá mệt mỏi với các thỉnh cầu",
+      "timestamp": "2026-11-15T08:07:56.510000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571410015833563137",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 THÔNG BÁO UPDATE – TỐI ƯU MEGA SHOWDOWN\n@everyone \nServer vừa cập nhật phiên bản Mega Showdown đã được tinh chỉnh và tối ưu hiệu năng.\n\n🔧 Những thay đổi chính:\n\n- Tối ưu hệ thống hiệu ứng Terrain trong Pokémon Battle.\n- Giới hạn số lượng điểm particle được tạo ra.\n- Giảm tải xử lý trên Server Thread.\n- Hạn chế tình trạng giật, đứng server khi các trận đấu diễn ra.\n- Giữ nguyên các tính năng chiến đấu quan trọng của Mega Showdown.\n\n🎯 Mục tiêu: Giảm thiểu tình trạng server bị quá tải khi có đông người chơi, cải thiện độ ổn định và mang lại trải nghiệm chiến đấu mượt mà hơn.\n\nCảm ơn mọi người đã đồng hành và báo cáo lỗi để tôi có thể tiếp tục cải thiện server! ❤️\n\n— Cobblemon SMP",
+      "timestamp": "2026-11-15T06:22:23.161000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571219084010455172",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 THÔNG BÁO – KHẮC PHỤC LỖI HIỆU NĂNG SERVER\n\n@everyone\n\nTôi xin thông báo rằng server đã khắc phục thành công 2 lỗi gây ảnh hưởng nghiêm trọng đến hiệu năng và trải nghiệm chơi game:\n\n🔧 1. Clear Item\n\n- Đã xử lý lỗi gây đơ, nghẽn server mỗi khi hệ thống tự động dọn vật phẩm trên mặt đất.\n\n🐉 2. Pokémon Alpha\n\n- Đã xử lý lỗi gây đơ, nghẽn server mỗi khi Pokémon Alpha xuất hiện.\n\nĐây đều là 2 vấn đề cực kỳ khó chịu, ảnh hưởng trực tiếp đến trải nghiệm của mọi người trong quá trình chơi.\n\nTôi thành thật xin lỗi vì đã không sớm quan tâm và phát hiện ra những vấn đề này, khiến mọi người phải chịu đựng tình trạng giật lag trong thời gian vừa qua.\n\nCảm ơn mọi người đã kiên nhẫn đồng hành cùng Cobblemon SMP. Tôi sẽ tiếp tục theo dõi và tối ưu server để mang lại trải nghiệm ổn định, mượt mà hơn cho tất cả mọi người! ❤️",
+      "timestamp": "2026-11-14T17:43:41.467000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571199032028831897",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã mở rộng kích thước world lên 50.000 Block",
+      "timestamp": "2026-11-14T16:24:00.702000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571194915143159860",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã bỏ hệ thống clear item cũ vì gây lag mỗi lần clear",
+      "timestamp": "2026-11-14T16:07:39.160000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571190664463392919",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nĐổi lịch bảo trì thành thứ 2 tuần sau nhé mn",
+      "timestamp": "2026-11-14T15:50:45.719000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571172817352003605",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã fix lỗi crash client do Greninja <:emoji_24:1559580137878720542>",
+      "timestamp": "2026-11-14T14:39:50.636000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1571146487520432149",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n22:00H tối nay sẽ đóng server để bảo trì và nâng cấp 🛑📌",
+      "timestamp": "2026-11-14T12:55:13.115000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1570482253421871125",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nWorld đã được tăng lên 30.000 Block",
+      "timestamp": "2026-11-12T16:55:47.365000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1570349402420285563",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nCó claim trở lại rồi nha\n<#1554114432701833246>",
+      "timestamp": "2026-11-12T08:07:53.218000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1570349186606436373",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "🏡 THÔNG BÁO: HỆ THỐNG CLAIM ĐẤT MỚI\n\nDRAGONFYRE REALMS\n\n@everyone\n\nDragonfyre Realms chính thức triển khai hệ thống bảo vệ đất mới bằng mod Flan!\n\nNgười chơi có thể tự mua Claim Block, tạo lãnh thổ riêng và bảo vệ công trình, nhà cửa cũng như tài sản của mình bằng XẺNG VÀNG (GOLDEN SHOVEL).\n\n━━━━━━━━━━━━━━━━━━\n\n🪙 I. GIÁ CLAIM & GIỚI HẠN\n\nHạng mục| Quy định\nGiá mỗi Claim Block| 100 CobbleDollar\nDiện tích claim tối thiểu| 50 block\nGiới hạn tối đa| 50.000 block\nĐộ sâu mặc định| 10 block\nSố lượng claim| Không giới hạn\nDụng cụ tạo claim| Xẻng Vàng\nDụng cụ kiểm tra| Gậy (Stick)\n\nBẢNG GIÁ CLAIM BLOCK\n\n- 50 block = 5.000 CobbleDollar\n- 100 block = 10.000 CobbleDollar\n- 500 block = 50.000 CobbleDollar\n- 1.000 block = 100.000 CobbleDollar\n\n━━━━━━━━━━━━━━━━━━\n\n🥇 II. LẤY XẺNG VÀNG\n\nĐể nhận dụng cụ tạo claim, hãy nhập lệnh:\n\n\"/layxengvang\"\n\nHệ thống sẽ cấp cho bạn Xẻng Vàng để bắt đầu tạo lãnh thổ riêng.\n\n━━━━━━━━━━━━━━━━━━\n\n💰 III. CÁCH MUA CLAIM BLOCK\n\nĐÂY LÀ BƯỚC BẮT BUỘC TRƯỚC KHI CLAIM ĐẤT!\n\nNhập lệnh:\n\n\"/flan buy <số block muốn mua>\"\n\nVí dụ:\n\n- \"/flan buy 50\" → Mua 50 block, tốn 5.000 CobbleDollar.\n- \"/flan buy 100\" → Mua 100 block, tốn 10.000 CobbleDollar.\n- \"/flan buy 500\" → Mua 500 block, tốn 50.000 CobbleDollar.\n\nHệ thống sẽ tự động trừ CobbleDollar trong tài khoản của bạn theo số block đã mua.\n\nTỷ giá: 1 Claim Block = 100 CobbleDollar.\n\nHãy đảm bảo tài khoản có đủ tiền trước khi mua!\n\n━━━━━━━━━━━━━━━━━━\n\n📐 IV. HƯỚNG DẪN TẠO CLAIM ĐẤT\n\nSau khi đã có Claim Block và Xẻng Vàng:\n\nBước 1: Cầm Xẻng Vàng trên tay.\n\nBước 2: Nhấn chuột phải vào block tại góc thứ nhất của khu đất muốn sở hữu.\n\nBước 3: Di chuyển đến góc đối diện và tiếp tục nhấn chuột phải để chọn góc thứ hai.\n\nBước 4: Hệ thống sẽ kiểm tra và tạo claim nếu khu vực hợp lệ.\n\nKhi thành công, khu đất của bạn sẽ được bảo vệ.\n\n━━━━━━━━━━━━━━━━━━\n\n📏 V. MỞ RỘNG HOẶC THU NHỎ CLAIM\n\nBạn có thể điều chỉnh diện tích khu đất đã sở hữu bằng Xẻng Vàng:\n\n1. Nhấn chuột phải vào một góc của claim hiện tại.\n2. Nhấn chuột phải tại vị trí mới muốn đặt góc.\n3. Kiểm tra thông báo xác nhận từ hệ thống.\n\nHãy đảm bảo bạn còn đủ Claim Block để mở rộng lãnh thổ.\n\n━━━━━━━━━━━━━━━━━━\n\n🔍 VI. KIỂM TRA ĐẤT\n\nSử dụng Gậy (Stick) để kiểm tra khu vực:\n\n1. Cầm Gậy trên tay.\n2. Nhấn chuột phải vào block muốn kiểm tra.\n3. Xem thông tin claim tại vị trí đó.\n\n━━━━━━━━━━━━━━━━━━\n\n⌨️ VII. TẤT CẢ LỆNH DÀNH CHO MEMBER\n\nMuốn xem danh sách lệnh và các tùy chọn quản lý claim?\n\nChỉ cần nhập:\n\n\"/flan\"\n\nSau đó nhấn phím SPACE để xem các lệnh gợi ý.\n\nHệ thống sẽ hiển thị danh sách lệnh dành cho member để bạn lựa chọn, tìm hiểu và tùy chỉnh khu đất của mình.\n\nMột số lệnh quan trọng:\n\n- \"/flan buy <số block>\" – Mua Claim Block.\n- \"/flan addClaim\" – Tạo claim bằng lệnh.\n- \"/flan switchMode SUBCLAIM\" – Chuyển sang chế độ tạo Subclaim.\n\nKhuyến nghị: Hãy khám phá danh sách lệnh \"/flan\" để tìm hiểu thêm các tùy chọn quản lý lãnh thổ.\n\n━━━━━━━━━━━━━━━━━━\n\n🛡️ VIII. QUY ĐỊNH SỬ DỤNG\n\n- Không tự ý xây dựng, phá block hoặc lấy tài sản trong claim của người khác.\n- Không lợi dụng lỗi hệ thống để xâm phạm lãnh thổ người chơi khác.\n- Kiểm tra khu vực trước khi claim để tránh tranh chấp.\n- Chủ đất có trách nhiệm quản lý quyền truy cập khu vực của mình.\n\n━━━━━━━━━━━━━━━━━━\n\n🐉 DRAGONFYRE REALMS\n\nSở hữu lãnh thổ – Xây dựng đế chế – Bảo vệ tài sản của bạn!",
+      "timestamp": "2026-11-12T08:07:01.764000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1570032019008917556",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "⚙️・𝐒𝐄𝐑𝐕𝐄𝐑 𝐔𝐏𝐃𝐀𝐓𝐄 — 𝐁𝐔𝐆 𝐅𝐈𝐗\n\n@everyone\n\n🐉 DRAGONFYRE REALMS — HOTFIX UPDATE\n\nMáy chủ vừa hoàn tất đợt sửa lỗi nhằm cải thiện độ ổn định và cân bằng trải nghiệm chơi.\n\n🔧 CÁC LỖI ĐÃ ĐƯỢC KHẮC PHỤC\n\n✅ Necrozma: Đã sửa lỗi có thể farm Master Ball từ Pokémon này.\n\n✅ Amfrosia: Đã sửa lỗi có thể farm Enchanted Golden Apple (Táo vàng phù phép).\n\n✅ Alolan Sandshrew: Đã khắc phục lỗi khiến trò chơi bị crash trên máy người chơi khi Pokémon này xuất hiện.\n\nCảm ơn mọi người đã báo lỗi và đồng hành cùng Dragonfyre Realms! ❤️",
+      "timestamp": "2026-11-11T11:06:43.116000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569963342968389795",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nTạm thời chưa có claim nên phá base,cướp đồ sẽ bị ban nhé",
+      "timestamp": "2026-11-11T06:33:49.472000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569743081820004353",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n🐉 THÔNG BÁO HOÀN TẤT BẢO TRÌ SERVER\n\nXin chào toàn thể thành viên Dragonfyre Realms!\n\nSau thời gian tạm đóng cửa để tiến hành bảo trì từ 21:00 đến 11:00, quá trình bảo trì máy chủ đã chính thức HOÀN TẤT! 🎉\n\nServer đã hoàn tất các công đoạn kiểm tra, tối ưu và khắc phục sự cố. Hiện tại, máy chủ đã sẵn sàng hoạt động trở lại.\n\n⚙️ Trạng thái: Đã hoàn tất bảo trì\n🟢 Máy chủ: Sẵn sàng hoạt động\n🐉 Người chơi: Có thể tham gia lại server\n\nCảm ơn mọi người đã kiên nhẫn chờ đợi và thông cảm trong thời gian bảo trì.\n\nChúc mọi người có những trải nghiệm thật vui vẻ tại Dragonfyre Realms!\n\nHẸN GẶP LẠI MỌI NGƯỜI TRONG SERVER! ❤️",
+      "timestamp": "2026-11-10T15:58:35.122000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569728556286607398",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nTạm thời server sẽ không có claim\nLý do là hệ thống Claim mới chưa hoàn thiện để đưa lên server nên khi bảo trì xong sẽ chưa có claim nên mọi người bảo trọng base của mình \nDự kiến claim sẽ sớm trở lại vào ngày mai.",
+      "timestamp": "2026-11-10T15:00:51.965000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569705123670921307",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nMọi người tham khảo cách sử dụng của cơ chế claim đất mới sắp được cập nhật thay thế cho OPAC nhé\nhttps://modrinth.com/mod/flan",
+      "timestamp": "2026-11-10T13:27:45.194000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "Flan - Minecraft Mod",
+          "description": "Serverside Claiming Mod",
+          "url": "https://modrinth.com/mod/flan",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "1569641469503873035",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nDo chiều nay có chút việc nên tối nay 21:00 mới đóng bảo trì và sửa lỗi nhé.",
+      "timestamp": "2026-11-10T09:14:48.858000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569587574605873223",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n14:00 off server bảo trì",
+      "timestamp": "2026-11-10T05:40:39.313000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569376852085055609",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nServer sẽ tự động restart khi gặp vấn đề nên không còn phụ thuộc vào Owner đi mở nữa đâu nhé",
+      "timestamp": "2026-11-09T15:43:19.149000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569370176120430784",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nTạm thời hệ thống claim sẽ được bãi bỏ để thu hẹp nguyên nhân và giảm tải server",
+      "timestamp": "2026-11-09T15:16:47.475000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569322799577829417",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nTình trạng server hiện tại không hẳn là ổn định,có thể phát sinh vấn đề bất ngờ \n\nTuy nhiên,có lỗi thì sẽ fix ngay \n\nHiện tại server đã mở trở lại 🟢",
+      "timestamp": "2026-11-09T12:08:32.027000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569316216068247575",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n📢 THÔNG BÁO: SERVER ĐÃ KHẮC PHỤC LỖI THÀNH CÔNG!🟢\n\nDragonfyre xin thông báo server đã khắc phục thành công các lỗi gây treo server, nghẽn luồng chính (Server Thread) và tình trạng mất ổn định trong quá trình vận hành.\n\n🌍 The End và Nether đã chính thức mở cửa trở lại! Người chơi có thể tiếp tục khám phá và chinh phục hai chiều không gian này.\n\nCảm ơn mọi người đã kiên nhẫn chờ đợi trong thời gian vừa qua. Chúc mọi người có những trải nghiệm thật vui vẻ tại Dragonfyre! 🐉",
+      "timestamp": "2026-11-09T11:42:22.396000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569312006891380780",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nServer chuẩn bị restart sửa lỗi treo 🟢",
+      "timestamp": "2026-11-09T11:25:38.850000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569309943776153734",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nÀ nhầm đóng cả 2",
+      "timestamp": "2026-11-09T11:17:26.965000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569309758819672236",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nHiện chỉ Nether bị đóng thôi nha",
+      "timestamp": "2026-11-09T11:16:42.868000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569297794651529289",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "🚨 THÔNG BÁO KHẨN CẤP – ĐÓNG NETHER & THE END\n\nĐể đảm bảo an toàn và hạn chế tình trạng server bị treo hoặc sập, sau 5 phút nữa, Nether và The End sẽ tạm thời bị đóng.\n\n📢 Những người chơi hiện đang ở Nether hoặc The End vui lòng nhanh chóng trở về Overworld trước khi hai chiều không gian này bị khóa.\n\n⚠️ Đây là biện pháp bảo vệ server trong quá trình khắc phục sự cố. Nether và The End sẽ được mở cửa trở lại ngay khi lỗi được xử lý hoàn toàn.\n\nRất mong mọi người hợp tác và thông cảm vì sự bất tiện này!\n\n— Dragonfyre Server Administration 🐉\n@everyone",
+      "timestamp": "2026-11-09T10:29:10.388000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569232709786538065",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "🎉 COBBLEMON SMP | VINAMC.NET CHÍNH THỨC MỞ LẠI!\n\n@everyone \n\n🐉 Tin vui dành cho toàn thể Nhà Huấn Luyện!\n\nSau một thời gian bảo trì và khắc phục sự cố kết nối đến máy chủ, Cobblemon SMP – VinaMC đã chính thức hoạt động trở lại!\n\nChúng tôi chân thành xin lỗi toàn thể người chơi vì thời gian sửa lỗi kéo dài, khiến mọi người phải chờ đợi và ảnh hưởng đến trải nghiệm chơi game. Cảm ơn mọi người đã kiên nhẫn, thông cảm và tiếp tục đồng hành cùng server trong suốt thời gian vừa qua. ❤️\n\n🎁 QUÀ ĐỀN BÙ – KINGVIPPRO\n\nĐể thay lời xin lỗi và tri ân cộng đồng, server gửi tặng mọi người mã quà:\n\n🎟️ Mã Code: \"KINGVIPPRO\"\n🎁 Phần thưởng: 1 Master Ball\n👥 Giới hạn: 20 lượt nhập trên toàn server.\n\n⚠️ Lưu ý: Code chỉ có thể sử dụng tối đa 20 lượt trên toàn máy chủ. Hãy nhanh tay nhập code để nhận quà nhé!\n\n🔥 Server đã mở cửa trở lại! Hãy đăng nhập, tiếp tục hành trình thu phục Pokémon, khám phá thế giới và xây dựng đội hình của riêng mình!\n\nMột lần nữa, cảm ơn mọi người đã đồng hành cùng COBBLEMON SMP – VINAMC.NET!\n\nChúc mọi người chơi game vui vẻ! 🐉💙",
+      "timestamp": "2026-11-09T06:10:32.947000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569223127936794696",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nLỗi khá nghiêm trọng nên mong mọi người chờ thêm nhé\n\nFix xong sẽ có code đền bù",
+      "timestamp": "2026-11-09T05:32:28.456000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569191188534399088",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nĐóng server sửa lỗi kết nối.",
+      "timestamp": "2026-11-09T03:25:33.509000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569036890076881109",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nKênh <#1564156026570412094> và <#1564156251531907124> đã được cấp quyền cho mọi người có thể chia sẻ link mod, Resource Pack rồi nhé.",
+      "timestamp": "2026-11-08T17:12:25.890000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569029417047429242",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n📢 THÔNG BÁO SERVER ĐÃ HOẠT ĐỘNG TRỞ LẠI 🟢\n\nServer đã được khắc phục lỗi thành công và hiện đã hoạt động bình thường!\n\nMọi người có thể vào server và tiếp tục hành trình của mình. Cảm ơn mọi người đã kiên nhẫn chờ đợi và thông cảm trong thời gian bảo trì! ❤️\n\nChúc mọi người chơi game vui vẻ! 🐉",
+      "timestamp": "2026-11-08T16:42:44.181000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569025494987317259",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nThêm một chút nữa vì đang up file sửa lỗi",
+      "timestamp": "2026-11-08T16:27:09.089000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569022571800821771",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nĐóng server 10 phút để sửa lỗi crash MythsAndLegends",
+      "timestamp": "2026-11-08T16:15:32.147000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1569007277585997955",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \n🎰 THÔNG BÁO CẬP NHẬT – CÂN BẰNG COBBLEDGACHA\n\nNhằm duy trì sự cân bằng của nền kinh tế và đảm bảo trải nghiệm lâu dài cho người chơi, server vừa triển khai bản Nerf CobbledGacha với một số điều chỉnh:\n\n🔻 Những thay đổi chính\n\n- Giảm tỷ lệ xuất hiện các Capsule cấp cao, đặc biệt là Capsule A5.\n- Điều chỉnh tỷ lệ nhận vật phẩm trong Gacha: vật phẩm quý hiếm sẽ khó nhận hơn.\n- Giảm số lượng vật phẩm nhận được ở một số phần thưởng.\n- Điều chỉnh tỷ lệ xuất hiện Pokémon theo từng cấp độ hiếm.\n- Bổ sung thời gian hồi giữa các lượt sử dụng máy Gacha để hạn chế spam.\n\n🎯 Mục đích cập nhật\n\n- Hạn chế tình trạng vật phẩm quý hiếm xuất hiện quá nhiều.\n- Ngăn chặn lạm phát vật phẩm và mất cân bằng kinh tế.\n- Giữ giá trị của những phần thưởng hiếm trong server.\n\nĐây là đợt điều chỉnh cân bằng, không phải loại bỏ tính năng Gacha. Chúng tôi sẽ tiếp tục theo dõi tình hình sau cập nhật và có thể điều chỉnh thêm nếu cần thiết.\n\nCảm ơn mọi người đã đồng hành cùng Cobblemon SMP! 🐉",
+      "timestamp": "2026-11-08T15:14:45.722000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568919032256790690",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nHiện server đang gặp vấn đề nghẽn tại luồng chính,dẫn đến treo server\n\nNguyên nhân do Chunk loading / chunk management , hàng chục player làm server sinh chunk liên tục nên xảy ra hiện tượng này \n\nHiện world đã được chỉnh thành 25.000 Block để chờ chunk được load ổn định.",
+      "timestamp": "2026-11-08T09:24:06.396000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568911760218390579",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nỞ một toạ độ nào đó tại THE END...",
+      "timestamp": "2026-11-08T08:55:12.607000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "1794128010081.png",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1568911758867959848/1794128010081.png?ex=6b28e970&is=6b2797f0&hm=aee4be3e9d1721bd3a9cbd44e5193bcf9616a77b403869caaa77c12be865aef3&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "1794127995199.png",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1568911759694372884/1794127995199.png?ex=6b28e970&is=6b2797f0&hm=f9b56d4a44f4a1037cd6862c58adeb1bdbe0a697cc402996fba7f0973fa54113&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1568893735834493012",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nKhông dùng chunky grenerate world được đâu nhé\n\nModpack nên thời gian load rất lâu\n\nHơn 500 Giờ để grenarate 1 vùng 50K Block thì không ai chờ được cả",
+      "timestamp": "2026-11-08T07:43:35.259000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568878557348761671",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nTình hình là không thể giữ 3 BASE kia nữa nhé -_-\n\nRất xin lỗi vì chuyện này nhưng phía Edolasvn đã chính thức dừng hoạt động nên giờ không thể lấy dữ liệu được nữa \n\nChân thành xin lỗi 3 team dành chiến thắng \n\nMỗi người vẫn sẽ được rank MASTER BUILDER và 1 code đền bù là Master Ball",
+      "timestamp": "2026-11-08T06:43:16.426000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568866493977075735",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nCobblemon SMP hoạt động trở lại rồi nhé 🟢",
+      "timestamp": "2026-11-08T05:55:20.294000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568834163522408499",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nNhững ai nằm trong 3 team trên vui lòng liên hệ với <@1248196156153008190> , để lại ig,nhận rank MASTER BUILDER và code Master Ball",
+      "timestamp": "2026-11-08T03:46:52.113000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1568606574476263496",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "🔥 SUPER UPDATE – SEASON 6 CHÍNH THỨC HOÀN THÀNH! 🐉\n\n📢 Sau thời gian dài phát triển và nâng cấp, Super Update cùng Season 6 của Cobblemon SMP đã chính thức hoàn thành!\n\n🌍 NHỮNG NỘI DUNG NỔI BẬT:\n\n- 🏰 Hơn 1.000 công trình mới.\n- 🌿 Hơn 500 Biome mới.\n- ⚡ Tổng cộng hơn 4.000 Pokémon.\n- 🎮 Hệ thống Minigame hoàn toàn mới.\n- 🎰 Casino và hệ thống Shop.\n- 💎 Cập nhật Lootr – trải nghiệm loot riêng biệt cho từng người chơi.\n- 🌪️ Bổ sung nhiều sự kiện tự nhiên hơn.\n- 🩸 Đặc biệt: Blood Moon với những trải nghiệm và thử thách mới!\n\n🚀 SEASON 6 – MỘT KỶ NGUYÊN MỚI BẮT ĐẦU!\n\nMột thế giới rộng lớn hơn, nhiều nội dung hơn và vô số điều mới đang chờ đón bạn.\n\nHãy chuẩn bị hành trang và tham gia cuộc phiêu lưu ngay hôm nay!\n\nDragonfyre Realms × VinaMC 🤝\n@everyone <@$1402418491272986635>",
+      "timestamp": "2026-11-07T12:42:30.656000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1567595397503918213",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nNói chung season 5 là BIG UPDATE thì season 6 là BIG UPDATE X3 nhé:D\n\nSeason 5 chỉ cập nhật toàn bộ mod lên phiên bản mới nhất và datapack\n\nSeason 6 không chỉ cập nhật toàn bộ lên mới nhất thêm 1 lần nữa mà còn bổ sung thêm mod,datapack xịn:D",
+      "timestamp": "2026-11-04T17:44:27.279000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1567546575151177848",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "",
+      "timestamp": "2026-11-04T14:30:27.123000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "2026-11-04_20.59.23_3.png",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b288f43&is=6b273dc3&hm=e12456f7fefc6a72c98b87fb10f6517825630574b25c33c095ca8ba0210b2709&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1567546496633675887",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \n<:emoji_37:1560263291564204042> \nChấm 3 Base của \nTeam 1:\n<@916978332925562930> <@1432533931722412076> \n\nTeam 2 :\n<@1372569562058330223>\n<@1485124727168303294> \n\nTeam 3:\n<@967111571488792586> \n<@1495079393478049872> \nTheo nhận định của tôi thì base của team 1 là xuất sắc nhất nhé\n\nBase của team 2 cũng rất đỉnh và đặc biệt là bố trí nội thất đẹp, hợp lý,có thể ngang với cả team 1 nhưng chủ đề server là Cobblemon nên team 1 vẫn hơn nhé\n\nBase của team 3 thì bề ngoài khá đơn giản và trong thì cũng bố trí rất nhiều nội thất đẹp \n\nBxh:\nTop 1\n<@916978332925562930> \n<@1432533931722412076> \nTop 2\n<@1372569562058330223> \n<@1485124727168303294> \nTop 3\n<@967111571488792586> \n<@1495079393478049872> \n\nDo chỉ chấm 3 base nên cả 3 base này sẽ được chuyển lên season 6 và 3 Team đều sẽ nhận Rank MASTER BUILDER nhé.",
+      "timestamp": "2026-11-04T14:30:08.403000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1567528685672603709",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nGiờ mới bắt đầu chấm base nhé",
+      "timestamp": "2026-11-04T13:19:21.939000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1567409295442710630",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "20:00H tối nay vô xem base nhé\n\nAi đã xây base thì vào giờ đó hãy /tpahere zipzip để tôi đánh giá <:emoji_19:1559532696227545238>\n@everyone",
+      "timestamp": "2026-11-04T05:24:57.090000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1567090642360737793",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nPokemon ở Season sau sẽ thông minh và hung hăng hơn nhé\n\nSẽ có thêm nhiều chủng loại và lần này không có chuyện thả bóng k vào là nó đứng yên cho bắt nhé, biết chạy với cắn đấy:))",
+      "timestamp": "2026-11-03T08:18:44.275000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566865067167842405",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \n1 BIG UPDATE cực lớn chuẩn bị hoàn thiện và sẽ ra mắt vào thứ 7 tuần này \n\nKhông chỉ nâng cấp toàn diện hệ thống gameplay của server mà còn cập nhật hàng TRĂM công trình,biome, dungeon,grenarate world,khám phá\n\nPokemon thì số lượng cập nhật lên đến hơn +1000 Pokemon mới được bổ sung vào server\n\nLeak thì có rất nhiều nhưng nhiều quá nên tôi không thể gửi hết:))",
+      "timestamp": "2026-11-02T17:22:22.958000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566756837100101733",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone\n\n🏡 EVENT: BUILD THE BEST BASE!\n\nTừ nay đến thứ 6 tuần này, hãy xây dựng một chiếc base thật đẹp và ấn tượng nhé!\n\n✨ Phần thưởng:\n\n- 🥇 Top 3 base đẹp nhất do Admin lựa chọn sẽ được giữ lại và mang sang Season 6.\n- 🏆 Nhận rank danh dự MASTER BUILDER tại Season 6.\n- 📦 Các vật phẩm bên trong base cũng sẽ được giữ lại.\n\nHãy tận dụng những ngày cuối cùng của Season 5 để tạo nên một công trình thật đáng nhớ nhé! <:emoji_24:1559580137878720542>",
+      "timestamp": "2026-11-02T10:12:18.899000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566450983377305784",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent kết thúc 🔴\nGiải:\nKhông có ai\n\nLý do:\nEvent hỗn loạn\n\nCác event lần sau sẽ không được tổ chức như này nữa nhé\nMà sẽ được vận hành tự động với lệnh của mod và vanilla cho dễ quản lý\n\nHẹn gặp mọi người tại event tiếp theo⚔️.\n\n@everyone",
+      "timestamp": "2026-11-01T13:56:57.689000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566440759933018195",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent Start 🟢🥳",
+      "timestamp": "2026-11-01T13:16:20.230000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566439569790869588",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent sẽ bắt đầu sau 4 phút nữa",
+      "timestamp": "2026-11-01T13:11:36.478000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566435975377199227",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent hoãn thành 8H15 để điểm danh những người tham gia nhé!\n\nTham gia hay không là quyền của bạn! \n\nNếu muốn tham gia thì hãy vào <#1529815696614363196> để điểm danh!",
+      "timestamp": "2026-11-01T12:57:19.503000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566400593055064210",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 [DRAGONFYRE COBBLEMON] CẬP NHẬT HỆ THỐNG KINH TẾ! 🐉\n\nDragonfyre Cobblemon chính thức cập nhật Cobbledollar Economy addon, mang đến hệ thống giao dịch tiện lợi hơn cho toàn bộ người chơi!\n\n💰 Những tính năng mới:\n\n- 🛒 Chợ giao dịch vật phẩm giữa người chơi.\n- 🐉 Hệ thống mua bán và đấu giá Pokémon.\n- 💎 Sử dụng trực tiếp Cobble Dollars làm đơn vị tiền tệ.\n- 📦 Tự do đăng bán vật phẩm và Pokémon, tạo cơ hội kiếm tiền cho mọi Trainer.\n- ⚖️ Mở rộng nền kinh tế, giúp việc trao đổi và phát triển trong server trở nên thú vị hơn.\n\nTừ nay, các Trainer có thể kiếm Cobble Dollars bằng cách buôn bán, săn Pokémon quý hiếm và tham gia vào nền kinh tế của Dragonfyre!\n\n🔥 Hãy chuẩn bị những Pokémon và vật phẩm giá trị nhất của bạn để bắt đầu giao dịch!\n\n🛍️ Nhập lệnh /shop để bắt đầu trải nghiệm các tính năng mới 🔥\n\nDragonfyre Cobblemon – Hành trình của bạn, thế giới của bạn!\n\n@everyone",
+      "timestamp": "2026-11-01T10:36:43.700000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566230423791468555",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nDùng lệnh /skipnight yes và /skipnight no để bỏ phiếu",
+      "timestamp": "2026-10-31T23:20:32.186000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1566194310074990744",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nCập Nhật Tính Năng \n⚫ SKIP NIGHT-Bỏ phiếu qua đêm hay ở lại ⁉️\nChức năng:\nKhi trời tối,server sẽ gửi cuộc bỏ phiếu cho toàn server về việc bỏ qua buổi tối hay ở lại\n\nThời gian bỏ phiếu sẽ kéo dài 30s ,sau khi hết 30s, bên nào nhiều phiếu nhất sẽ được server chọn để ở lại buổi tối hay qua buổi sáng.\n\nBật mí 💡: nằm trực tiếp lên giường cũng có thể bỏ phiếu sang buổi sáng \n@everyone",
+      "timestamp": "2026-10-31T20:57:02.005000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "image-29.webp",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b28e9dd&is=6b27985d&hm=44540ff7cd36b339661531b30204920c7154102d138892fa59fdead7a2c90be4&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1566155561752330382",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "📢 THÔNG BÁO SỰ KIỆN: EEVEELUTION BATTLE! 🔥\nChào toàn thể anh em! Để hâm nóng bầu không khí và tạo sân chơi giao lưu cho mọi người, chúng ta sẽ tổ chức một giải đấu mini cực kỳ hấp dẫn: Eeveelution Battle!\n📌 Thông tin chi tiết:\n * Thể thức: Đấu  2vs2  ra trận cả 6\n * Quy định Pokemon: Chỉ được phép sử dụng Eevee và tất cả các dạng tiến hóa của nó (bao gồm cả các dạng mới từ datapack).\n * Thời gian: 8:00 tối Chủ Nhật, ngày 02/11/2026.\n🏆 Cơ cấu phần thưởng:\n * 🥇 Giải Nhất: 1 Pokémon huyền thoại Stellot hệ Rồng - Tiên.\n * 🥈 Giải Nhì: 1 Pokémon huyền thoại cơ bản thuộc dạng Sub-Legend (như các bộ ba Thần Triều/Swords of Justice/Beasts,... tùy chọn trong nhóm Sub-Legend tiêu chuẩn).\n * 🥉 Giải Ba: 1 Pokémon dưới mức Huyền thoại (tự chọn bất kỳ, loại trừ các form có sức mạnh hoặc chỉ số tương đương huyền thoại ).\n📝 Cách thức đăng ký:\n * Nhanh tay rủ đồng đội chuẩn bị sẵn team Eevee của mình và báo danh ngay dưới phần bình luận hoặc liên hệ BTC nhé!\nHẹn gặp anh em vào lúc 8h tối Chủ Nhật ngày mai để cùng cháy hết mình với những chú cáo Eevee đáng yêu nhưng không kém phần chiến nhé! 🚀\n@everyone \nNgười tổ chức và chủ trì: <@967111571488792586>",
+      "timestamp": "2026-10-31T18:23:03.685000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1565789474288435311",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã fix lỗi hỏng AI của mob và mất dân làng sau khi server dọn rác nhé.",
+      "timestamp": "2026-10-30T18:08:21.632000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1565420861010223144",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone\nẢnh thực tế nhé",
+      "timestamp": "2026-10-29T17:43:37.378000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_20261030_004311.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565420860683190373/IMG_20261030_004311.png?ex=6b28bc89&is=6b276b09&hm=78a8832a8437edbdd21c3c73dc1e834ef1d920ba6fc85c2ef480e495c2218cd7&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1565408040427982999",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nĐã bổ sung hệ thống rank\nGồm:\n[Owner]\n[Admin]\n[Moderator]\n[Supporter]\n[Legend]\n[Champion]\n[Veteran]\n[Trainer]\n\nMặc định sẽ được rank [Trainer] \nCác mức rank cao hơn sẽ được bán ở shop hoặc phần thưởng event, người có thành tích hiếm trong server",
+      "timestamp": "2026-10-29T16:52:40.713000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1565301530125406469",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 THÔNG BÁO UPDATE SERVER – DRAGONFYRE COBBLEMON\n\n🐉 Dragonfyre Cobblemon tiếp tục cập nhật thêm những Pokémon mới, mở rộng thế giới khám phá dành cho các Trainer!\n\n✨ Nội dung cập nhật:\n\n🔹 Cobblemon Northala Fakemon Pack\nKhám phá vùng đất Northala với những Fakemon độc đáo, Pokémon khởi đầu mới, các dòng tiến hóa đặc biệt và Pokémon mạnh mẽ đầy thử thách. Mỗi Pokémon đều có mô hình và hoạt ảnh riêng!\n\n🔹 Cobblemon: Horizon 'Mons\nBổ sung 41 Pokémon mới với nhiều dạng Regional, tiến hóa mới, Mega Evolution và các biến thể độc đáo. Từ những Eeveelution mới đến các Pokémon mang hình thái hoàn toàn khác biệt, tất cả đang chờ các Trainer khám phá!\n\n🔹 HoloMon [Cobblemon]\nThêm những Pokémon lấy cảm hứng từ thú cưng và linh vật của các VTuber Hololive. Một nội dung thú vị dành cho những Trainer yêu thích Hololive và muốn sưu tầm những Pokémon đặc biệt!\n\n🌍 Hãy tiếp tục hành trình khám phá, săn bắt và hoàn thành Pokédex của bạn!\n\n🐉 Chúc các Trainer có những trải nghiệm tuyệt vời tại Dragonfyre Cobblemon!\n@everyone",
+      "timestamp": "2026-10-29T09:49:26.678000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "74-png.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b28f625&is=6b27a4a5&hm=22d40a6d7fcdbfbdb0691435583d9c97e83d79c788c72827a85b5e11e5da9e97&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "913ccbef79b3324016d8792cb5f04f9a9630fc15.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b28f626&is=6b27a4a6&hm=776a0512d6ef2949f00421f14dfbad1103e8d1b036e1c77e27b586e751026b12&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "2028b2065a2eb902b4c573c3170f39f2fc6aea13.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b28f626&is=6b27a4a6&hm=d4d76179790ed484c88e7e75a1dce2aa4c3046e70be411926ea86c19561dbc99&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b28f626&is=6b27a4a6&hm=0167c5d030da7bd64321cd3413e42abe421c2920631199aa95ad8aa634c2e75a&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "5908a1734c84e74fddd14dd07755594d1f64ce9f.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b28f626&is=6b27a4a6&hm=5cf4e889c5bc07b3ef3ee935ccbb2eeec59c86b9e4023f5d318bb0504629771b&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "53d1d01579fb272bd48d01e69720134786e42d59.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b28f626&is=6b27a4a6&hm=97ea3951bf875f9abfd262957f5779a95aefb65e74cd9a48b96b789addaad447&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1565263007670472805",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 THÔNG BÁO UPDATE SERVER – DRAGONFYRE COBBLEMON\n\n🐉 Dragonfyre Cobblemon chính thức cập nhật thêm nội dung Pokémon mới!\n\n✨ Nội dung cập nhật:\n\n🔹 CobbleDian Fakemon Pack 1.3\nBổ sung các Fakemon độc đáo cùng những Pokémon mới như Slaying Sword, Iron Soom, Iron Spnd và các dạng tiến hóa đặc biệt. Khám phá thêm những Pokémon chưa từng có trong thế giới Cobblemon!\n\n🔹 Twilight Forest Forms\nBổ sung hơn 50 dạng Pokémon đặc biệt cùng hệ thống xuất hiện riêng trong chiều không gian Twilight Forest. Mỗi biome và công trình sẽ mang đến những Pokémon độc đáo đang chờ các Trainer khám phá!\n\n🌍 Hãy chuẩn bị hành trang, khám phá những vùng đất mới và hoàn thành Pokédex của bạn!\n\nChúc các Trainer có những trải nghiệm thật tuyệt vời tại Dragonfyre Cobblemon! 🐉✨\n@everyone",
+      "timestamp": "2026-10-29T07:16:22.209000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "657609f32d02def8399c1bd44512ec61579fb64d.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005028061375/657609f32d02def8399c1bd44512ec61579fb64d.png?ex=6b28d245&is=6b2780c5&hm=617f87266485443e74f5ee59b9d363b5fa47faad3fa01b01468e3a38846efc41&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "ff7b713d7233a0e87589a27640d2fc7df95597e6.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005422190692/ff7b713d7233a0e87589a27640d2fc7df95597e6.png?ex=6b28d245&is=6b2780c5&hm=5b1159b09665a32e9cecf9aa47f480a35005b34e951cd91f1232761f8f66b246&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "4f881513043c9a9c4ccea931c73369fa3882da88.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005871120384/4f881513043c9a9c4ccea931c73369fa3882da88.png?ex=6b28d245&is=6b2780c5&hm=1444414a0d19001bcf192a0896248bd93e258ad72151b31ce15b29961b513b93&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "a0f08c2f129247bd64b9ebc103774949df47955f.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263006349394021/a0f08c2f129247bd64b9ebc103774949df47955f.png?ex=6b28d245&is=6b2780c5&hm=9702dbc4b042d5aa608a1af26dfb8a540ce323a2c3e51ca95ccdd99610737ba1&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1564693652335370381",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "📢 COBBLEMON SMP – UPDATE MỚI!\n\n🐉 Dragonfyre Cobblemon chính thức cập nhật nội dung mới!\n\n🌾 CobbleCrops: Mở rộng hệ thống nông trại với khả năng dân làng tự động gieo trồng, thu hoạch và chăm sóc các loại cây trồng Cobblemon.\n\n🌌 Stellar Blue: Khám phá những Pokémon độc đáo từ vùng đất Lumora, bao gồm Stellotl – Pokémon Rồng Ngôi Sao huyền bí.\n\n⚡ Laser's Fakemon: Bổ sung hàng loạt Pokémon mới, các biến thể vùng miền và những hình thái tiến hóa độc đáo.\n\n🐲 Red-Eyes Black Dragon: Rồng Đen Mắt Đỏ và Rồng Bóng Tối Mắt Đỏ xuất hiện, mang đến sức mạnh Rồng/Lửa đầy uy lực!\n\n💙 Blue-Eyes White Dragon: Rồng Trắng Mắt Xanh cùng hình thái Ultimate Blue-Eyes gia nhập thế giới Cobblemon!\n\n━━━━━━━━━━━━━━━━━━\n\n🔥 Hãy quay trở lại \nserver và khám phá những điều mới mẻ!\n\n🐉 COBBLEMON SMP – Your Adventure, Your Legend!\n@everyone",
+      "timestamp": "2026-10-27T17:33:57.319000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "201b9c43ce24652a1d7cdc0115e8356dd6743236.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693647629484052/201b9c43ce24652a1d7cdc0115e8356dd6743236.jpg?ex=6b28ba44&is=6b2768c4&hm=82ea3d74fdc69ba775a405bfc7768fa00f83c3e5e85808f7721fd3f58a8caada&",
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "4b63b05e6db3b7860380474ca47410d85cac6aa3.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648220753951/4b63b05e6db3b7860380474ca47410d85cac6aa3.png?ex=6b28ba44&is=6b2768c4&hm=65ae45972f7033582ce8bc2470d335bd14f34ca061405a801d4084c836e76d56&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "7367a3457061feda2ee9bca0837ed316a22f3cb2.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648795508757/7367a3457061feda2ee9bca0837ed316a22f3cb2.png?ex=6b28ba44&is=6b2768c4&hm=e276a820d5d1ddb99e79f816d2c488f6a61f97cd592148a3bd703133a6ef95fb&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "62573918090d3492014747a830da2f9623477752.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649235775559/62573918090d3492014747a830da2f9623477752.png?ex=6b28ba44&is=6b2768c4&hm=a07b1dccc04ffdf3cd5b58d2ccc1b141bca6938d4fdeacbf90b1316bc4dfaf56&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "5ca358ee6f99622c5ea21c70824ebafffe670df0.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649676308580/5ca358ee6f99622c5ea21c70824ebafffe670df0.png?ex=6b28ba44&is=6b2768c4&hm=4e62b63af0b599c016f5fd5d06c74850de340283d10527b46b15fab7fd38fe08&",
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "74a2651c3ee404487a4f20242914e0d5da250935.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650167038052/74a2651c3ee404487a4f20242914e0d5da250935.png?ex=6b28ba44&is=6b2768c4&hm=57c82de298405372ad37f5ad825c8e4baa20cda897821cb10a6f2438793df4f8&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "9a6de1693c04d1c1cab539313723fddaca4aa0da.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650753986630/9a6de1693c04d1c1cab539313723fddaca4aa0da.png?ex=6b28ba44&is=6b2768c4&hm=600b2450e7ad9b677c594c0b38144bce1815984a963a13c20afba7bb77b9cce5&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "27dc95dda26c72f918271188fe82beb5e33208fe.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693651286921267/27dc95dda26c72f918271188fe82beb5e33208fe.png?ex=6b28ba45&is=6b2768c5&hm=af0febc4bafdd3002e3a9798335068a71689b042a996f4b992ce0238e4630c17&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1564672732283543692",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nCập nhật thêm Pokemon và vật phẩm",
+      "timestamp": "2026-10-27T16:10:49.590000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "fdd4fa996db20f520af860f7deee53dacdf7d020.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727451832380/fdd4fa996db20f520af860f7deee53dacdf7d020.png?ex=6b28a6c8&is=6b275548&hm=6bcc1bb9ec7976529c25280763df3664c026c085740dd717e01eff2bd2c164ae&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "45d59f96dd83c71cd6836e66d3fbefe6a9da7283.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727967604927/45d59f96dd83c71cd6836e66d3fbefe6a9da7283.png?ex=6b28a6c8&is=6b275548&hm=cd890801178d0f8cf23ea9a1237bbd9581a81407d42834ac020c47df4a6ef05f&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "09008b4377ca95e47d20c721e0b6abdca908b4c7.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672728563454023/09008b4377ca95e47d20c721e0b6abdca908b4c7.png?ex=6b28a6c8&is=6b275548&hm=31912cd4bfdbda374e999dcf8392dab36a586c8be772262f15e5b084c6874769&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "12df179561f9e09667448802dce43924b3f424fb.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729112772709/12df179561f9e09667448802dce43924b3f424fb.png?ex=6b28a6c8&is=6b275548&hm=a465144dfbf1a189eb0f0c82e780f9822f94e35221c6b6a7d2343032f4c2a99b&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "818cc422a5fcb10dcdfc96f32496e7cf2511a287.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729666293901/818cc422a5fcb10dcdfc96f32496e7cf2511a287.png?ex=6b28a6c8&is=6b275548&hm=1b92d4a7c2a49e887581dfc0a420b44faab3aba6edf783586c32b4436ee9942f&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "290fc6c4a9a8107a8a1260087f1f9a2cab4ed25f.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730148773898/290fc6c4a9a8107a8a1260087f1f9a2cab4ed25f.png?ex=6b28a6c9&is=6b275549&hm=7b76b50e1e7076ad934582c8de0a62b82a05dcc1b007737daa0e34adf83c5256&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "116e96edc4335d6af181a185f5ed015f49d738da.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730580656169/116e96edc4335d6af181a185f5ed015f49d738da.png?ex=6b28a6c9&is=6b275549&hm=b9bafe13dac3015591aaa00e767388169b76fbb1dfb9801beaa2295cd48df0ae&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "6f3d9bbecfec958c170164bcbdd03e14e9402e7e.png",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672731201536030/6f3d9bbecfec958c170164bcbdd03e14e9402e7e.png?ex=6b28a6c9&is=6b275549&hm=12fb623d0b972a4a2c803ef22138bc05a387a35279d3dc4731cc5f0df6d70eeb&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1564330909736370217",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nServer hiện đã có Plugin chức năng tương tự Lootr giúp ai cũng có phần khi đi loot nhé.",
+      "timestamp": "2026-10-26T17:32:32.744000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1564119541288665229",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@918439814502678529>    đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-26T03:32:38.579000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_2026-10-25-20-49-49-459_vn.com.vng.zalopay.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1564119540835688621/Screenshot_2026-10-25-20-49-49-459_vn.com.vng.zalopay.jpg?ex=6b289dd6&is=6b274c56&hm=5cd61763eae74040ef236a63ca7bd7e832d56e6fc321db1019af7a940ef8d76f&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1563844471798374480",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@916978332925562930>  đã donate 30.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-25T09:19:36.902000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_0983-1.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1563844470884143115/IMG_0983-1.png?ex=6b28ef28&is=6b279da8&hm=e0f53c158ab9c75c25cf52d53068c183fef8292b440eaa0d7b1978f5ab0bc4de&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1563582172990799953",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@916701836138917928>  đã donate 54.321 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-24T15:57:19.993000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_20261024_220538_MB_Bank.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1563582172433223741/Screenshot_20261024_220538_MB_Bank.jpg?ex=6b28a39f&is=6b27521f&hm=6db45635f065e760c948f8c6ff864cbe0c7ce2c8845129fc98d35d8a99fc6fa2&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1563054609684242623",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \nUpdate sắp tới đã được cập nhật toàn bộ mod lên phiên bản mới nhất kèm theo các datapack,mod bổ sung \nTăng sức hấp dẫn cho gameplay vì tổng số Pokemon đã gần +2000 và Hàng chục Biome, công trình, dungeon,vv... được cập nhật trong BIG UPDATE.",
+      "timestamp": "2026-10-23T05:00:59.099000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1561377398560129146",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nMinigame kết thúc 🗡️\nNgười tìm được nhiều rương kho báu nhất:\n<@916978332925562930> 2 rương \n<@1432533931722412076> 3 rương \nCòn lại tất cả được pay 500$.\nHẹn gặp lại trong event hoặc minigame tiếp theo ❤️‍🔥🗡️🐉.",
+      "timestamp": "2026-10-18T13:56:20.806000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1561368069778051175",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent Start 🟢",
+      "timestamp": "2026-10-18T13:19:16.651000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1561366091652014112",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "🏴‍☠️ MINI GAME: TREASURE HUNT 🗺️\n\n@everyone\n\n💎 5 RƯƠNG KHO BÁU đã được giấu khắp hòn đảo!\n\nNhững phần quà cực kỳ hấp dẫn đang chờ đợi các nhà thám hiểm may mắn nhất của Dragonfyre Realms. Liệu ai sẽ là người tìm được kho báu quý giá nhất? 👀\n\n📜 LUẬT CHƠI\n\n- 🚫 Nghiêm cấm sử dụng hack hoặc các hình thức gian lận. Vi phạm sẽ bị xử lý theo quy định của server.\n- 🔎 Hãy tự mình khám phá hòn đảo và tìm kiếm 5 rương kho báu.\n- 🎁 Ngay cả khi không tìm được rương nào, bạn vẫn có thể nhận 500$ từ shop nếu tham gia mini game!\n\n💡 GỢI Ý SĂN KHO BÁU\n⛰️ Những phần quà xịn nhất thường được giấu ở những nơi cao nhất trên hòn đảo này.\n\n🌿 Còn những vật phẩm bình thường? Bạn có thể tìm thấy chúng ở những nơi gần mặt đất hơn!\n\n⚔️ Đừng bỏ qua bất kỳ ngọn núi, vách đá hay vị trí bí ẩn nào. Đôi khi, kho báu quý giá nhất lại nằm ở nơi ít ai nghĩ đến!\n\n🔥 Chúc mọi người may mắn! Ai sẽ trở thành nhà thám hiểm giàu có nhất Dragonfyre lần này? 🐉",
+      "timestamp": "2026-10-18T13:11:25.029000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1561362689446518856",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nSắp có mini game tìm kho báu trên đảo hải tặc nhé",
+      "timestamp": "2026-10-18T12:57:53.880000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1560157547263037484",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1310533682037002260> đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-15T05:09:05.593000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_2026-10-15-12-08-17-582_vn.com.vng.zalopay.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1560157546927489034/Screenshot_2026-10-15-12-08-17-582_vn.com.vng.zalopay.jpg?ex=6b28b471&is=6b2762f1&hm=d8a38714b411a645d64a6e5a459bebb58a9cf35fb7d14f0b3085c5911cb47eb4&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1560157274507444264",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@916978332925562930> đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-15T05:08:00.563000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_0837.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1560157274033356810/IMG_0837.png?ex=6b28b430&is=6b2762b0&hm=80db78c99291323e7e22176932781be6f3654737678d7992e09715d20e1b9ea0&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1556530570396303442",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1084083502665969786>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-05T04:56:46.922000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "image0.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556530569204994048/image0.jpg?backend=b2&ex=6b28b18e&is=6b27600e&hm=ee548af6d73510d92940001fa0ed27d7c6badd1cea07ee5c4aa53500183f8735&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1556529656507793468",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1417891215197732884> đã donate 10.479 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-05T04:53:09.034000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_4166.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556529655463284826/IMG_4166.jpg?backend=b2&ex=6b28b0b4&is=6b275f34&hm=256f4541d020c72865d889cd8ed2c3e45fe8c943c52bf97c1da409e71460416c&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1556526758998577182",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@970933461500190730>  đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
+      "timestamp": "2026-10-05T04:41:38.214000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_0466.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556526757643948043/IMG_0466.png?backend=b2&ex=6b28ae01&is=6b275c81&hm=a1f121b6ff8175f7b680c8d8b66cb5aea1f18e28e6779677eaf18c8de3a4ee57&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1556310305242484888",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent kết thúc",
+      "timestamp": "2026-10-04T14:21:31.617000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1556296237408325635",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nEvent sẽ vẫn được tiếp tục nhé 🎉\nTổng 15 Boss đã được spawn ở Dragonfyre Arena\n(15 Boss được spawn thay vì 5 là vì quyết định của Admin, muốn làm cho event khó khăn hơn cho member)\nMọi người có thể tham gia bất cứ lúc nào nhé.",
+      "timestamp": "2026-10-04T13:25:37.584000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1555993938253324400",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "Và không có phần thưởng nào...",
+      "timestamp": "2026-10-03T17:24:23.849000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1555990146762014883",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \nThông báo thay đổi thể lệ Event \n\nĐây sẽ là event giải trí và tri ân modpack cũng như ending của Season 2 \nSau khi hoàn thành event tất cả mọi người trong server sẽ được cấp Gamemode Creative hết để xả nỗi niềm nhé \nKhông tham gia Event cũng được,mọi người có thể vào Server vào lúc 21:00H để nhận Gamemode Creative nhé",
+      "timestamp": "2026-10-03T17:09:19.887000+00:00",
+      "editedTimestamp": "2026-10-03T17:14:57.677000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1555588175852863629",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone \n🐉 EVENT CUỐI TUẦN-DRAGONFYRE REALMS 🐉\n\n🔥 Địa điểm: Dragonfyre Arena\n\nCuối tuần này, toàn bộ người chơi sẽ được tập hợp tại Dragonfyre Arena để tham gia một thử thách gồm 2 ẢI!\n\n⚔️ ẢI 1 — ĐẠI CHIẾN BOSS\nTất cả người chơi sẽ cùng nhau đối mặt với 5 con Boss cực kỳ nguy hiểm.\n➡️ Phải vượt qua toàn bộ 5 Boss để hoàn thành Ải 1.\n\n🏆 ẢI 2 — ĐẠI CHIẾN PvP\nSau khi Ải 1 kết thúc, tất cả người chơi sẽ bước vào trận PvP tổng chiến.\n⚔️ Không chia cặp, không chia team — tất cả đánh tất cả!\n💀 Người sống sót cuối cùng sẽ trở thành NGƯỜI CHIẾN THẮNG.\n\n🎁 PHẦN THƯỞNG\nKhông có( vì đây là ending của ss2)\n\n📌 LUẬT EVENT\n• 🎒 Keep Inventory: Không mất đồ khi chết trong suốt event.\n• ⚔️ PvP là đại chiến tổng, không phải PvP 1v1.\n• 🚫 Không phân biệt người chơi nào — tất cả đều có thể tấn công nhau.\n• 👑 Chỉ 1 người sống sót cuối cùng nhận phần thưởng đặc biệt.\n\n⏳Thời gian diễn ra sự kiện: 20:00 \n\n🔥 Hãy chuẩn bị trang bị, bởi vì lần này chỉ có một người có thể đứng cuối cùng!\n\n🐉 Dragonfyre Realms — Fight. Survive. Conquer.",
+      "timestamp": "2026-10-02T14:32:02.554000+00:00",
+      "editedTimestamp": "2026-10-03T18:14:31.009000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1551193690263920711",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "Vương Tôm",
+      "content": "@everyone\n🕛 8h event se dien ra nha.\nMoi nguoi' tap hop. tai spawn.\n❤️ 😆 🎁 🏆 ✅",
+      "timestamp": "2026-09-20T11:29:55.544000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1550756983832059945",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "Vương Tôm",
+      "content": "@everyone\n🔥  Xin thông báo về Event ngày mai của chúng ta.\n\n⚔️  \"RULER OF THE SKY - KING OF DRAGON\" 🐉\n🐦‍🔥 Event được chia ra làm 2 phần tranh đấu:\n1.  Giải đua tốc độ của nhà huấn luyện tài ba. 🪽\n1.1) Mỗi Player sẽ cưới lên Rồng của bản thân. Sau đó sếp thành hàng ngang khi có hiệu lệnh của AD sẽ xuất phát.\n1.2) Chúng ta sẽ bay từ spawn là điểm xuất phát bay thẳng  5.000-10.000 block đến điểm kết thúc ( sẽ có tọa độ ) điểm đích đã được chuẩn bị sẵn một khoảng đất siêu to để mn đáp xuống.\n2. Bậc thầy huấn luyện Rồng. 🐉\n2.1) Chia ra solo giữa 2 player cùng với dragon cảu bản thân: ( Tại đấu  trường La mã)\n2.2) Có thể để Dragons tự chiến hoặc  cưới Dragons sử dụng dragon breath ( hold key R )\n+ Player sẽ được  dùng Phép thuật  tham chiến.\n❌ không được dùng vũ khí va bow ..........\n\n🕛 Thời gian diễn ra vào ngày mai chủ nhật  20/9.",
+      "timestamp": "2026-09-19T06:34:36.617000+00:00",
+      "editedTimestamp": "2026-09-19T06:45:54.830000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1548682373376249917",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "Vương Tôm",
+      "content": "@everyone\n📢 THÔNG BÁO ĐẾN TẤT CƯ DÂN\nTối nay sẽ diễn ra: Event giải solo mở rộng cho toàn thể các dũng giả của chúng.\nchinh thuc vao luc 8h30.\nhinh thuc dien ra xem trong tai hong bao: <#1529468998482264115>",
+      "timestamp": "2026-09-13T13:10:50.940000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1548673458743934999",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "<@1324331811853307956>",
+      "timestamp": "2026-09-13T12:35:25.526000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1545118402782429344",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@657940450522693632> đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Chị ! 🥰\n(Không có build giao dịch)",
+      "timestamp": "2026-09-03T17:08:54.135000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1544736571356487680",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@657940450522693632>  đã donate tổng 550.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Chị ! 🥰",
+      "timestamp": "2026-09-02T15:51:38.429000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_8819.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1544736569972228136/IMG_8819.png?ex=6b28a24a&is=6b2750ca&hm=a751cac57259319be29365f6670afc5806e38c49df3ae9d4133afc9e41f97751&",
+          "contentType": "image/png"
+        },
+        {
+          "name": "Messenger_creation_0E994FEE-4CCB-4C5F-A03E-4AFB42DE14C0.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1544736570626547752/Messenger_creation_0E994FEE-4CCB-4C5F-A03E-4AFB42DE14C0.jpg?ex=6b28a24a&is=6b2750ca&hm=cfe3f24e99d5a59574d0cfcf77855b84bfd640449c96923e1efad08e314c4b8b&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1541794664108130395",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "Event kết thúc",
+      "timestamp": "2026-08-25T13:01:33.083000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1541706677903036497",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "",
+      "timestamp": "2026-08-25T07:11:55.537000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "fire-jpg.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706676757856266/fire-jpg.jpg?ex=6b28d13b&is=6b277fbb&hm=6ee931b0793d35f469b637ac013c1f7af99dc40e7606b4773ee5adf4e6da9aa9&",
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "loot-jpg.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677148192838/loot-jpg.jpg?ex=6b28d13b&is=6b277fbb&hm=1909fd3b95d96620cd8460252e0eea9a5ffa36547cadfe042fed5ed678bb7375&",
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "tacticalsurvivor-jpg.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677613502644/tacticalsurvivor-jpg.jpg?ex=6b28d13b&is=6b277fbb&hm=9a9bc8df19f62a4bde33f54e85bb5de0ad7290c8a671c4fe96736e902ab245cc&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1541706624945754163",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "Events tối nay\nNGƯỜI SỐNG SÓT CUỐI CÙNG 🪓\n\nCùng với modpack Tactical Survival và bòng bo tự tạo, admin sẽ đưa ra thể lệ và luật chơi:\nThể lệ: \nvẫn sẽ có FTB Ultimate,FTB team,/tpa\nKích thước world là 3000x3000 \nTrận đấu sẽ kéo dài 6 tiếng với vòng bo liên tục thu hẹp trong thời gian đó \nĐược phép lập team nhưng đến cuối cùng chỉ được 1 người sống sót \nGặp nhau là chan\nCó đầy đủ súng ống,máy bay,giáp, công trình,loot\nMỗi người sẽ có 5 mạng\nModpack sẽ được công bố ở <#1538160236123394138> cài như các modpack khác \nCách tham gia :\nEvent sẽ bắt đầu vào khoảng 6-7 giờ tối nay nên hãy đảm bảo bạn online vào giờ đó và tham gia vào kênh <#1538079339575255070> để Admin xác nhận rằng bạn đang online sẵn sàng vào server\n@everyone",
+      "timestamp": "2026-08-25T07:11:42.911000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1540976537007030312",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1440921135381348442>  đã donate 30.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-23T06:50:36.382000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_2026-08-23-13-48-45-957_com.discord-edit.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1540976536277098589/Screenshot_2026-08-23-13-48-45-957_com.discord-edit.jpg?ex=6b28cc3c&is=6b277abc&hm=b7993d5d899b37f50f52162d3f76ca56502c0d68d67a111a7ababc706b61ea20&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1540919950091358268",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1489406816008929341>   đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-23T03:05:45.010000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_20260822_2222072_1787454194020edit.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1540919949596303410/Screenshot_20260822_2222072_1787454194020edit.jpg?ex=6b289788&is=6b274608&hm=3fecce18fc110e966010306d48c5775228ca3d18e41bcd0c5a9da62796c045e9&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539867876738072667",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1290612080948543524>   đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-20T05:25:11.176000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_20260820-120945.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539867876297674873/Screenshot_20260820-120945.png?ex=6b28b837&is=6b2766b7&hm=1ee3d6ac7939a2420c1a5fcbb75513ebb2e23967313828c5f31daadd687d40fc&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539610298183585833",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1507580157286944884>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-19T12:21:39.663000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_20260819_172300_vn_com_vng_zalopay_CashierWebActivity.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539610298200096788/Screenshot_20260819_172300_vn_com_vng_zalopay_CashierWebActivity.jpg?ex=6b2919d3&is=6b27c853&hm=203ea669b4a1c87ae958a5d54c66f8c0ef165252a6ade81b2470c2872eda5e8a&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539593602366443640",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1179557598404546642>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-19T11:15:19.070000+00:00",
+      "editedTimestamp": "2026-08-19T11:17:06.520000+00:00",
+      "attachments": [
+        {
+          "name": "1787137748180.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539593601871253555/1787137748180.jpg?ex=6b290a46&is=6b27b8c6&hm=c1a348d819e8b05b8528c88bd36453696e40ab1dd571421f56afc7e2775147a9&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539577175634743336",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1179557598404546642> đã donate 2.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-19T10:10:02.632000+00:00",
+      "editedTimestamp": "2026-08-19T10:10:17.630000+00:00",
+      "attachments": [
+        {
+          "name": "1787133928887.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539577175215181844/1787133928887.jpg?ex=6b28fafa&is=6b27a97a&hm=4d62aa6b5b168d233ccfff2d1b818ce6ee588929efb8164f7a92b53fba26561d&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539521376560480306",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@591631506800115724>     đã donate 36.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-19T06:28:19.096000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "BIDV_1787118187140.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539521376103440424/BIDV_1787118187140.jpg?ex=6b28c702&is=6b277582&hm=228dd61d8c3f3d30df5b28e588e167b9e0e6e565cf1e1357b0e34ed3398e01e3&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539172225716977705",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@721362687379898429>    đã donate 15.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-18T07:20:55.048000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_20260818_071324_MB_Bank.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539172225117196318/Screenshot_20260818_071324_MB_Bank.jpg?ex=6b28d356&is=6b2781d6&hm=b6e91a1b3445765a80c6f640c32c8186f487a4e5589e599cf885ae18d9f3aac9&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539164957885730919",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@510388831820840961>   đã donate 18.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-18T06:52:02.262000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Screenshot_2026-08-18-07-24-16-240_com.mbmobile.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539164957768163328/Screenshot_2026-08-18-07-24-16-240_com.mbmobile.jpg?ex=6b28cc92&is=6b277b12&hm=aaaf5b8d8205f8b69c9d6adf1b579548683b88a1a470c01ab3da378c29c8031d&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539164750691438664",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "",
+      "timestamp": "2026-08-18T06:51:12.863000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "Agribank_transferTue_Aug_18_07_41_49_GMT07_00_2026.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539164750217486426/Agribank_transferTue_Aug_18_07_41_49_GMT07_00_2026.jpg?ex=6b28cc60&is=6b277ae0&hm=221c4994258775b17fca7248aa61d14b4b33f3b809a322acf83dc95f61633a11&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1539164668310982696",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1083679019641356348>   đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-18T06:50:53.222000+00:00",
+      "editedTimestamp": "2026-08-18T06:51:01.252000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1538977091838677113",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@884360674141175818>   đã donate 2.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
+      "timestamp": "2026-08-17T18:25:31.506000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_1381.png",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1538977091431960636/IMG_1381.png?ex=6b28c65b&is=6b2774db&hm=0f54137762bcc0e24503a74b10668998442a898382f5da41a1cf50edcd13c518&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1538116376810496082",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "@everyone tối Admin vô làm tí event nhé 💌",
+      "timestamp": "2026-08-15T09:25:21.052000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1530222232998252656",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "❤️ Cảm ơn <@1280548978206707810>  đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của ôg! 🥰",
+      "timestamp": "2026-07-24T14:36:50.501000+00:00",
+      "editedTimestamp": "2026-07-24T14:36:55.891000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1530222128735977644",
+      "channelId": "1530221890147192842",
+      "category": "Cập nhật cửa hàng",
+      "author": "KingJar",
+      "content": "",
+      "timestamp": "2026-07-24T14:36:25.643000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "IMG_20260724_212621_1784903326282edit.jpg",
+          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1530222128467808346/IMG_20260724_212621_1784903326282edit.jpg?ex=6b2890a9&is=6b273f29&hm=e4c9af4d55efb6fbb5fb10353bc8e4e720f7a70b2d2cd6fffd36671d84c1ba2f&",
+          "contentType": "image/jpeg"
+        }
+      ],
+      "embeds": []
+    }
+  ]
+}
