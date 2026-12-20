@@ -583,11 +583,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       <SystemInfo />
 
       {}
-      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll pt-24 pb-24">
-        <div className="flex flex-col items-center gap-5 px-6">
+      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll px-4 py-3">
+        <div className="flex flex-col items-center gap-4 px-2">
           {}
-          <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">
-            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[76px] w-full max-w-[430px] object-contain" draggable={false} />
+          <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-5 text-center">
+            <img src={cobblemonLogo} alt="Cobblemon SMP" className="brand-wordmark mx-auto h-[68px] w-full max-w-[430px] object-contain" draggable={false} />
 
             <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
               <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold"
@@ -608,7 +608,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             </div>
 
             {}
-            <div className="flex items-center justify-center gap-3 mt-5">
+            <div className="flex items-center justify-center gap-3 mt-4 flex-wrap">
               {!serverStatus ? (
                 <>
                   <span className="w-3 h-3 rounded-full bg-white/25 animate-pulse" />
@@ -690,7 +690,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       </div>
 
       {}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <div className="relative z-20 flex-shrink-0 w-full flex flex-col items-center gap-2 px-3 pt-2 pb-3">
         {successToast && (
           <p className="text-sm font-bold text-white bg-emerald-600 px-3 py-1.5 rounded-lg shadow-lg">{successToast}</p>
         )}
@@ -848,13 +848,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       </div>
 
       {logPanelVisible && (
-        <div className="absolute bottom-[180px] left-1/2 -translate-x-1/2 z-[90]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[90] max-w-[90%]">
           <LogPanel logs={displayLogs} onClose={handleCloseLogPanel} />
         </div>
       )}
 
       {preDl?.active && (
-        <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${preDl.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${preDl.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
@@ -906,7 +906,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       )}
 
       {dSync?.active && !(preDl?.active && !preDl.closing) && (
-        <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
@@ -976,7 +976,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       )}
 
       {repair?.active && (
-        <div className={`absolute bottom-[116px] left-1/2 -translate-x-1/2 w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
+        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
