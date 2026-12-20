@@ -54,6 +54,10 @@ Phiên bản modpack được công bố qua [GitHub Releases](https://github.co
 
 Không đưa dữ liệu tài khoản, token, khóa API, `.env`, `node_modules`, `saves`, `servers.dat`, `options.txt` cá nhân hoặc thư mục cache vào gói phát hành.
 
+## Bảng tin Discord
+
+Bảng tin launcher lấy snapshot do GitHub Actions đồng bộ từ bốn kênh Discord được chỉ định. Thiết lập bot, quyền đọc kênh và repository secret `DISCORD_BOT_TOKEN` theo [hướng dẫn cấu hình bảng tin](docs/DISCORD_NEWS_SETUP.md). Bot token chỉ được lưu trong GitHub Actions Secrets, không được nhúng vào launcher.
+
 ## Ghi công và giấy phép
 
 Launcher kế thừa một phần mã nguồn từ dự án của FoxStudio. Giữ nguyên thông báo bản quyền và giấy phép MIT đi kèm trong `LICENSE`. Các thành phần Cobblemon SMP bổ sung thuộc phạm vi đóng góp riêng của dự án này. Minecraft là thương hiệu của Mojang Studios/Microsoft; Cobblemon SMP Launcher không phải sản phẩm chính thức của Mojang hoặc Microsoft.
