@@ -432,6 +432,13 @@
   filter: drop-shadow(0 5px 16px rgba(0,0,0,.58)) drop-shadow(0 0 14px rgba(42,207,164,.14));
   animation: brand-arrive .8s cubic-bezier(.2,.8,.2,1) both, brand-breathe 5.5s ease-in-out 1s infinite;
 }
+.home-content-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.16) transparent;
+  overscroll-behavior: contain;
+}
+.home-content-scroll::-webkit-scrollbar { width: 3px !important; }
+.home-content-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16) !important; }
 @keyframes brand-arrive {
   from { opacity: 0; transform: translateY(9px) scale(.96); filter: blur(5px) drop-shadow(0 0 0 transparent); }
   to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 5px 16px rgba(0,0,0,.58)) drop-shadow(0 0 14px rgba(42,207,164,.14)); }

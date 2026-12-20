@@ -583,7 +583,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       <SystemInfo />
 
       {}
-      <div className="flex-1 flex flex-col justify-center">
+      <div className="flex-1 min-h-0 flex flex-col justify-center overflow-y-auto home-content-scroll pb-16">
         <div className="flex flex-col items-center gap-5 px-6">
           {}
           <div className="w-full max-w-[460px] rounded-2xl blur-glass bg-black/10 backdrop-blur-[2px] border border-white/10 p-6 text-center">

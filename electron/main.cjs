@@ -43,7 +43,7 @@
 
 
 
-const { app, BrowserWindow, ipcMain, nativeImage, Tray, Menu, shell, protocol, net } = require('electron')
+const { app, BrowserWindow, ipcMain, nativeImage, Tray, Menu, shell, protocol, net, screen } = require('electron')
 const path = require('path')
 const fs   = require('fs')
 const { Readable } = require('stream')
@@ -250,11 +250,23 @@ function secureWebPrefs() {
 
 function createMainWindow() {
   const icon = fs.existsSync(ICON_PATH) ? nativeImage.createFromPath(ICON_PATH) : undefined
+  // Use the usable desktop area, not the full monitor bounds. On Windows 10
+  // the taskbar reduces workArea.height; the old fixed 890px window extended
+  // underneath it and hid the bottom of the launcher.
+  const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint())
+  const { x: areaX, y: areaY, width: areaWidth, height: areaHeight } = display.workArea
+  const windowWidth = Math.min(650, areaWidth)
+  const windowHeight = Math.min(890, areaHeight)
 
   mainWindow = new BrowserWindow({
-    width: 650, height: 890,
-    minWidth: 650, minHeight: 890,
-    maxWidth: 650, maxHeight: 890,
+    width: windowWidth,
+    height: windowHeight,
+    minWidth: windowWidth,
+    minHeight: Math.min(640, windowHeight),
+    maxWidth: windowWidth,
+    maxHeight: windowHeight,
+    x: Math.round(areaX + (areaWidth - windowWidth) / 2),
+    y: Math.round(areaY + (areaHeight - windowHeight) / 2),
     resizable: false,
     maximizable: false,
     frame: false, transparent: false,
