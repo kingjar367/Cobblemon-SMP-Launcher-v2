@@ -2,8 +2,58 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowSquareOut, Newspaper, Sparkle, ArrowClockwise } from '@phosphor-icons/react'
 
 const NEWS_URL = 'https://raw.githubusercontent.com/kingjar367/Cobblemon-SMP-Launcher-v2/main/public/discord-news.json'
-const FEATURED_POKEMON = ['eevee', 'lucario', 'gardevoir']
 const NEWS_CATEGORIES = ['Tất cả', 'Thông báo', 'Cập nhật máy chủ', 'Cập nhật cửa hàng', 'Sự kiện']
+const POKEDEX_MAX_ID = 1025
+
+function renderInlineMarkdown(text, keyPrefix) {
+  const tokenPattern = /(\*\*[^*]+\*\*|__[^_]+__|~~[^~]+~~|`[^`]+`|\*[^*\n]+\*|_[^_\n]+_|\[[^\]]+\]\(https:\/\/[^\s)]+\))/g
+  return text.split(tokenPattern).filter(Boolean).map((token, index) => {
+    const key = `${keyPrefix}-${index}`
+    if (token.startsWith('**') || token.startsWith('__')) return <strong key={key} className="font-bold text-white">{token.slice(2, -2)}</strong>
+    if (token.startsWith('~~')) return <del key={key}>{token.slice(2, -2)}</del>
+    if (token.startsWith('`')) return <code key={key} className="rounded bg-black/35 px-1 py-0.5 text-amber-100">{token.slice(1, -1)}</code>
+    if ((token.startsWith('*') && token.endsWith('*')) || (token.startsWith('_') && token.endsWith('_'))) return <em key={key}>{token.slice(1, -1)}</em>
+    if (token.startsWith('[')) {
+      const match = token.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/)
+      if (match) return <a key={key} href={match[2]} target="_blank" rel="noreferrer" className="text-amber-200 underline underline-offset-2">{match[1]}</a>
+    }
+    return token
+  })
+}
+
+function DiscordMarkdown({ content }) {
+  const lines = String(content || '').replace(/\r/g, '').split('\n')
+  const blocks = []
+  let paragraph = []
+  let list = []
+  const flushParagraph = () => {
+    if (!paragraph.length) return
+    blocks.push(<p key={`p-${blocks.length}`} className="text-xs text-white/75 leading-relaxed whitespace-pre-wrap break-words">{paragraph.map((line, index) => <span key={index}>{index > 0 && <br />}{renderInlineMarkdown(line, `p-${blocks.length}-${index}`)}</span>)}</p>)
+    paragraph = []
+  }
+  const flushList = () => {
+    if (!list.length) return
+    blocks.push(<ul key={`ul-${blocks.length}`} className="list-disc pl-5 text-xs text-white/75 space-y-1">{list.map((line, index) => <li key={index}>{renderInlineMarkdown(line, `li-${blocks.length}-${index}`)}</li>)}</ul>)
+    list = []
+  }
+  lines.forEach((line, index) => {
+    const heading = line.match(/^(#{1,3})\s+(.+)$/)
+    const bullet = line.match(/^\s*[-*+]\s+(.+)$/)
+    if (heading) {
+      flushParagraph(); flushList()
+      const Tag = `h${heading[1].length}`
+      blocks.push(<Tag key={`h-${index}`} className={`${heading[1].length === 1 ? 'text-base' : heading[1].length === 2 ? 'text-sm' : 'text-xs'} font-bold text-white leading-snug`}>{renderInlineMarkdown(heading[2], `h-${index}`)}</Tag>)
+    } else if (bullet) {
+      flushParagraph(); list.push(bullet[1])
+    } else if (!line.trim()) {
+      flushParagraph(); flushList()
+    } else {
+      flushList(); paragraph.push(line)
+    }
+  })
+  flushParagraph(); flushList()
+  return <div className="mt-1 space-y-2">{blocks}</div>
+}
 
 function formatNewsDate(value) {
   const date = new Date(value)
@@ -21,28 +71,41 @@ export default function DashboardExtras({ serverStatus }) {
   const [newsRefresh, setNewsRefresh] = useState(0)
 
   useEffect(() => {
-    const controller = new AbortController()
-    let timedOut = false
-    const timeout = setTimeout(() => { timedOut = true; controller.abort() }, 12000)
-    Promise.all(FEATURED_POKEMON.map(name =>
-      fetch(`https://pokeapi.co/api/v2/pokemon/${name}`, { signal: controller.signal })
-        .then(response => {
-          if (!response.ok) throw new Error(`PokéAPI ${response.status}`)
-          return response.json()
-        })
-    )).then(data => {
-      setPokemon(data.map(item => ({
-        id: item.id,
-        name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
-        image: item.sprites?.other?.['official-artwork']?.front_default || item.sprites?.front_default,
-        types: item.types.map(entry => entry.type.name),
-      })))
-      setPokemonState('ready')
-    }).catch(error => {
-      if (error.name !== 'AbortError' || timedOut) setPokemonState('error')
-    })
-
-    return () => { clearTimeout(timeout); controller.abort() }
+    let active = true
+    let controller
+    let timeout
+    let previousId = 0
+    const loadPokemon = async () => {
+      controller = new AbortController()
+      let timedOut = false
+      const requestTimeout = setTimeout(() => { timedOut = true; controller.abort() }, 12000)
+      try {
+        let id = previousId
+        while (id === previousId) id = Math.floor(Math.random() * POKEDEX_MAX_ID) + 1
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, { signal: controller.signal })
+        if (!response.ok) throw new Error(`PokéAPI ${response.status}`)
+        const item = await response.json()
+        const nextPokemon = {
+          id: item.id,
+          name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
+          image: item.sprites?.other?.['official-artwork']?.front_default || item.sprites?.front_default,
+          types: item.types.map(entry => entry.type.name),
+        }
+        if (!nextPokemon.image) throw new Error('Pokémon image is unavailable')
+        previousId = id
+        if (active) {
+          setPokemon([nextPokemon])
+          setPokemonState('ready')
+        }
+      } catch (error) {
+        if (active && (error.name !== 'AbortError' || timedOut)) setPokemonState(current => current === 'ready' ? current : 'error')
+      } finally {
+        clearTimeout(requestTimeout)
+        if (active) timeout = setTimeout(loadPokemon, 15000)
+      }
+    }
+    loadPokemon()
+    return () => { active = false; clearTimeout(timeout); controller?.abort() }
   }, [pokemonRetry])
 
   useEffect(() => {
@@ -105,10 +168,10 @@ export default function DashboardExtras({ serverStatus }) {
             {visibleNews.map(post => <article key={`${post.channelId}-${post.id}`} className="rounded-xl border border-white/7 bg-white/[.025] p-3">
               <div className="flex items-center justify-between gap-3"><span className="rounded-md border border-amber-300/20 bg-amber-300/[.07] px-2 py-1 text-[9px] font-bold text-amber-200">{post.category}</span><time className="text-[10px] text-white/35 flex-shrink-0">{formatNewsDate(post.timestamp)}</time></div>
               <p className="text-[11px] text-white/35 mt-2">{post.author || 'Cobblemon SMP'}</p>
-              {post.content && <p className="text-xs text-white/75 leading-relaxed mt-1 whitespace-pre-wrap break-words select-text">{post.content}</p>}
+              {post.content && <div className="select-text"><DiscordMarkdown content={post.content} /></div>}
               {(post.embeds || []).map((embed, index) => <div key={`${post.id}-embed-${index}`} className="mt-2 rounded-lg border-l-2 border-amber-300/50 bg-black/20 p-2">
                 {embed.title && <p className="text-xs font-bold text-white/80">{embed.title}</p>}
-                {embed.description && <p className="text-[11px] text-white/55 mt-1 whitespace-pre-wrap break-words">{embed.description}</p>}
+                {embed.description && <div className="text-[11px] text-white/55 mt-1"><DiscordMarkdown content={embed.description} /></div>}
                 {embed.url && <a href={embed.url} target="_blank" rel="noreferrer" className="text-[10px] text-amber-200 hover:underline mt-1 inline-block">Mở liên kết <ArrowSquareOut size={10} className="inline" /></a>}
                 {embed.image && <img src={embed.image} alt="Ảnh đính kèm thông báo" loading="lazy" className="mt-2 max-h-44 max-w-full rounded-lg object-contain" />}
               </div>)}
@@ -129,18 +192,12 @@ export default function DashboardExtras({ serverStatus }) {
         ) : pokemonState === 'error' ? (
           <div className="py-6 flex flex-col items-start gap-3"><p className="text-xs text-white/45">Không tải được dữ liệu Pokédex. Kiểm tra kết nối tới PokéAPI hoặc thử tải lại.</p><button type="button" onClick={() => { setPokemonState('loading'); setPokemonRetry(value => value + 1) }} className="rounded-lg border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-300/15">Thử tải lại</button></div>
         ) : (
-          <div className="grid grid-cols-3 gap-2">
-            {pokemon.map(item => (
-              <a key={item.id} href={`https://www.pokemon.com/us/pokedex/${item.name.toLowerCase()}`} target="_blank" rel="noreferrer" className="group rounded-xl border border-white/7 bg-black/20 p-2 text-center hover:border-emerald-300/25 hover:bg-emerald-300/[.04] transition-all min-w-0">
-                <div className="h-24 flex items-center justify-center"><img src={item.image} alt={item.name} loading="lazy" className="max-h-24 max-w-full object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,.35)] group-hover:scale-110 transition-transform" /></div>
-                <p className="text-xs font-bold text-white mt-1 truncate">{item.name}</p>
-                <p className="text-[9px] text-white/40 mt-1 capitalize truncate">{item.types.join(' · ')}</p>
-                <p className="text-[9px] text-emerald-200/50 mt-1">#{String(item.id).padStart(3, '0')}</p>
-              </a>
-            ))}
-          </div>
+          pokemon[0] && <a key={pokemon[0].id} href={`https://www.pokemon.com/us/pokedex/${pokemon[0].name.toLowerCase()}`} target="_blank" rel="noreferrer" className="group rounded-2xl border border-emerald-300/10 bg-black/20 p-4 flex items-center gap-4 hover:border-emerald-300/25 hover:bg-emerald-300/[.04] transition-all min-w-0">
+            <div className="w-36 h-36 flex-shrink-0 flex items-center justify-center"><img src={pokemon[0].image} alt={pokemon[0].name} loading="eager" className="max-h-36 max-w-full object-contain drop-shadow-[0_8px_12px_rgba(0,0,0,.35)] group-hover:scale-110 transition-transform" /></div>
+            <div className="min-w-0"><p className="text-[10px] uppercase tracking-widest text-emerald-200/50">Pokémon ngẫu nhiên</p><p className="text-xl font-bold text-white mt-1">{pokemon[0].name}</p><p className="text-xs text-white/50 mt-2 capitalize">{pokemon[0].types.join(' · ')}</p><p className="text-xs text-emerald-200/65 mt-2">#{String(pokemon[0].id).padStart(4, '0')}</p></div>
+          </a>
         )}
-        <div className="mt-4 pt-3 border-t border-white/7 flex items-center justify-between gap-2"><p className="text-[10px] text-white/35">Dữ liệu Pokémon từ PokéAPI</p><a href="https://pokeapi.co/" target="_blank" rel="noreferrer" className="text-[10px] text-emerald-200/60 hover:text-emerald-100 inline-flex items-center gap-1">Nguồn dữ liệu <ArrowSquareOut size={11} /></a></div>
+        <div className="mt-4 pt-3 border-t border-white/7 flex items-center justify-between gap-2"><p className="text-[10px] text-white/35">Pokémon tự đổi sau mỗi 15 giây · PokéAPI</p><a href="https://pokeapi.co/" target="_blank" rel="noreferrer" className="text-[10px] text-emerald-200/60 hover:text-emerald-100 inline-flex items-center gap-1">Nguồn dữ liệu <ArrowSquareOut size={11} /></a></div>
       </div>
     </section>
   )
