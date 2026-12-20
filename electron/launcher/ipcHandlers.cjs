@@ -55,7 +55,7 @@ const { ensureJava }          = require('./java/javaManager.cjs')
 const { downloadAssets }      = require('./vanilla/assetManager.cjs')
 const { setupForge }          = require('./forge/forgeLoader.cjs')
 const { setupFabric }         = require('./fabric/fabricLoader.cjs')
-const { runBaseDataSync, checkBaseData, runRepairDataSync, updateOptionsBackup, optionsBackupInfo } = require('./dataSync.cjs')
+const { checkBaseData, updateOptionsBackup, optionsBackupInfo } = require('./dataSync.cjs')
 const { launchGame }          = require('./vanilla/gameRunner.cjs')
 const { startPlaytimeTracker, getProfileStats, getProfileAnalytics } = require('./statsTracker.cjs')
 const { normalizeSingleFabricProfile, FIXED_LOADER } = require('../profileManager.cjs')
@@ -650,21 +650,7 @@ function registerLauncherHandlers(getTrustedWindow) {
   ipcMain.handle('dataSync:repair', async (e) => {
     const win = getTrustedWindow(e)
     if (!win) return { error: 'Unauthorized' }
-    const profiles = readProfiles().profiles
-    const profile = profiles[0]
-    if (!profile) return { error: 'Profile not found' }
-    const { isOpActive } = require('./abortControl.cjs')
-    if (isOpActive('dSync') || isOpActive('preDl')) return { ok: false, error: 'busy' }
-    function send(data) {
-      if (!win.isDestroyed()) win.webContents.send('repair:progress', data)
-    }
-    try {
-      return await runRepairDataSync(profile, send)
-    } catch (err) {
-  console.error('[cobblemon-sync] Lỗi sửa chữa:', err)
-      send({ phase: 'done', item: 'Lỗi', percent: 100, log: `Lỗi sửa chữa: ${err.message}` })
-      return { ok: false, error: err.message, stack: err.stack || '' }
-    }
+    return { ok: false, disabled: true, error: 'Tính năng sửa chữa dữ liệu cũ đã tắt để bảo vệ mod và dữ liệu người chơi.' }
   })
 
 ipcMain.handle('dataSync:run', async (e) => {
@@ -673,19 +659,7 @@ ipcMain.handle('dataSync:run', async (e) => {
     const profiles = readProfiles().profiles
     const profile = profiles[0]
     if (!profile) return { error: 'Profile not found' }
-    const settings = readSettings()
-    if (settings.dataSyncEnabled === false) return { ok: false, skipped: true, error: 'disabled' }
-
-    function send(data) {
-  if (!win.isDestroyed()) win.webContents.send('cobblemon-sync:progress', data)
-    }
-    try {
-      return await runBaseDataSync(profile, send)
-    } catch (err) {
-  console.error('[cobblemon-sync] Lỗi đồng bộ dữ liệu:', err)
-      send({ phase: 'done', item: 'Lỗi', percent: 100, log: `Lỗi tải dữ liệu: ${err.message}` })
-      return { ok: false, error: err.message, stack: err.stack || '' }
-    }
+    return { ok: false, skipped: true, disabled: true, error: 'Đồng bộ dữ liệu cũ đã tắt. Launcher sẽ chỉ cập nhật qua manifest đã xác minh.' }
   })
 
   ipcMain.handle('data:control', (e, { op, action }) => {

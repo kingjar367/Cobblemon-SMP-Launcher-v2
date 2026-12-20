@@ -180,7 +180,9 @@ const DEFAULT_SETTINGS = {
   autoCheckUpdate:      true,
   hideLauncherOnLaunch: true,
   showLogWindow:        true,
-  dataSyncEnabled:      true,
+  // Legacy ZIP sync can overwrite player-managed files. Keep it disabled until
+  // the verified manifest-based distributor is implemented and configured.
+  dataSyncEnabled:      false,
   discordRPC:           false,
   boostMode:            false,
   bigCoreMode:          false,

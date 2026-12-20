@@ -41,6 +41,14 @@ Ví dụ một mục tệp:
 - Không ghi đè `saves/`, `screenshots/`, `options.txt`, `servers.dat` hoặc dữ liệu tài khoản.
 - Tệp mod cũ chỉ được xóa khi launcher chứng minh đó là tệp do phiên bản trước quản lý và nội dung vẫn khớp hash đã ghi nhận.
 
+## Kết quả kiểm tra gói client hiện có
+
+- `Cobblemon SMP VinaMC (FULL FILE).zip` có 219 JAR trong `mods/`.
+- `Cobblemon SMP VinaMC (IMPORT).zip` chứa thư mục `_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE`, `options.txt` và `servers.dat`. Tuyệt đối không phát hành các mục này.
+- Bản IMPORT có một Fabric Loader JAR cũ `0.19.5`; launcher phải tự cài đúng Fabric Loader `0.20.1`, không chép thư mục `libraries/` từ gói cũ.
+- JAR `ATM x MSD [v5.0].jar` không có trong danh sách CurseForge của manifest IMPORT. Metadata của JAR ghi giấy phép `ALLTHEMONS LICENSE v3.2`; phải kiểm tra điều kiện phân phối trước khi đưa vào gói phát hành.
+- Chưa có URL HTTPS công khai cho gói phát hành. Không dùng repository mã nguồn Private làm CDN và không bật tải modpack cho đến khi nguồn phân phối được cấu hình.
+
 ## Trạng thái hiện tại
 
-Luồng đồng bộ ZIP cũ đã bị vô hiệu hóa vì có thể xóa hàng loạt `config/`, `mods/`, `kubejs/`, `shaders/` và `resourcepacks/`. Tự cập nhật launcher và tải modpack cũng đang tắt cho đến khi có nguồn phân phối công khai. Launcher sẽ không cho khởi chạy một profile chưa xác minh bộ modpack.
+Luồng đồng bộ ZIP cũ đã bị khóa ở backend vì có thể xóa hàng loạt `config/`, `mods/`, `kubejs/`, `shaders/` và `resourcepacks/`. Mặc định `dataSyncEnabled` cũng đã chuyển sang `false`; việc bật lại tùy chọn này không mở khóa endpoint cũ. Cơ chế cài đặt manifest và kiểm tra điều kiện khởi chạy vẫn đang được triển khai, chưa được phép xem launcher là sẵn sàng phát hành cho member.
