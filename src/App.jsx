@@ -46,7 +46,6 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import TitleBar from './components/TitleBar'
 import CloseModal from './components/CloseModal'
-import NavBar from './components/NavBar'
 import HomePage from './components/HomePage'
 import InitialSetup from './components/InitialSetup'
 import CursorTrail from './components/CursorTrail'
@@ -344,12 +343,9 @@ function AppInner() {
 
   return (
     <div className="w-screen h-screen flex flex-col overflow-hidden relative z-10" style={{ background: 'transparent' }}>
-      <TitleBar instances={instanceList} onKillInstance={handleKillInstance} onCloseRequest={handleCloseRequest} />
+      <TitleBar instances={instanceList} onKillInstance={handleKillInstance} onCloseRequest={handleCloseRequest} onOpenSettings={() => setSettingsOpen(true)} />
       <div className="flex flex-1 overflow-hidden relative">
         <main className="flex-1 flex flex-col overflow-hidden min-h-0 relative">
-          <NavBar
-            onOpenSettings={() => setSettingsOpen(true)}
-          />
           {renderPage()}
         </main>
       </div>

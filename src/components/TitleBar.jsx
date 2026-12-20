@@ -44,6 +44,7 @@
 
 
 import { useState, useEffect, useRef } from 'react'
+import { Gear } from '@phosphor-icons/react'
 import { useAccounts } from '../hooks/useAccounts'
 import PlayerHead from './ui/PlayerHead'
 
@@ -148,7 +149,7 @@ function InstanceModal({ instances, onKill, onClose }) {
   )
 }
 
-export default function TitleBar({ instances = [], onKillInstance, onCloseRequest }) {
+export default function TitleBar({ instances = [], onKillInstance, onCloseRequest, onOpenSettings }) {
   const [showModal, setShowModal] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [pending, setPending]     = useState([])
@@ -190,6 +191,10 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
       <div className="drag-region flex items-center justify-between h-9 px-4 absolute top-0 left-0 right-0 z-[100]">
         {}
         <div className="flex items-center gap-2 no-drag">
+          <button type="button" onClick={onOpenSettings} aria-label="Mở cài đặt launcher" title="Cài đặt launcher" className="h-9 px-4 min-w-[132px] inline-flex items-center justify-center gap-2 rounded-xl border border-amber-300/35 bg-[#172019]/95 text-amber-200 shadow-lg shadow-black/25 hover:bg-amber-300/15 hover:border-amber-300/70 hover:text-amber-100 active:scale-[.97] transition-all cursor-pointer">
+            <Gear size={19} weight="bold" />
+            <span className="text-xs font-bold tracking-wide">CÀI ĐẶT</span>
+          </button>
         </div>
 
         {}

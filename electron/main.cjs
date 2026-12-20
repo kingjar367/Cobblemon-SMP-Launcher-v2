@@ -570,7 +570,7 @@ app.whenReady().then(() => {
           "font-src 'self' data:;" +
           "img-src 'self' data: blob: https:;" +
           "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://youtube-nocookie.com https://youtube.com;" +
-          "connect-src 'self' blob: http://localhost:5173 ws://localhost:5173 https://minotar.net https://crafthead.net https://mc-heads.net https://meta.fabricmc.net https://maven.fabricmc.net https://repo1.maven.org https://api.github.com https://github.com https://raw.githubusercontent.com;"
+          "connect-src 'self' blob: http://localhost:5173 ws://localhost:5173 https://minotar.net https://crafthead.net https://mc-heads.net https://pokeapi.co https://meta.fabricmc.net https://maven.fabricmc.net https://repo1.maven.org https://api.github.com https://github.com https://raw.githubusercontent.com;"
         ],
       },
     })

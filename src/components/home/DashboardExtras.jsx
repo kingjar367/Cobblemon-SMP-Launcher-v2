@@ -25,6 +25,7 @@ export default function DashboardExtras({ serverStatus }) {
   const [releaseState, setReleaseState] = useState('loading')
   const [pokemon, setPokemon] = useState([])
   const [pokemonState, setPokemonState] = useState('loading')
+  const [pokemonRetry, setPokemonRetry] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -60,7 +61,7 @@ export default function DashboardExtras({ serverStatus }) {
     })
 
     return () => controller.abort()
-  }, [])
+  }, [pokemonRetry])
 
   const online = serverStatus && !serverStatus.error
 
@@ -70,7 +71,7 @@ export default function DashboardExtras({ serverStatus }) {
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-300/10 border border-amber-300/15 flex items-center justify-center text-amber-300"><Newspaper size={21} weight="duotone" /></div>
-            <div><p className="text-[10px] uppercase tracking-[.18em] text-amber-200/60 font-bold">Tin máy chủ & modpack</p><h2 className="text-lg font-bold text-white">Bảng tin VinaMC</h2></div>
+            <div><p className="text-[10px] uppercase tracking-[.18em] text-amber-200/60 font-bold">Tin máy chủ & modpack</p><h2 className="text-lg font-bold text-white">Bảng tin Cobblemon SMP</h2></div>
           </div>
           <a href="https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases" target="_blank" rel="noreferrer" className="text-xs text-amber-200/75 hover:text-amber-100 inline-flex items-center gap-1">Tất cả bản phát hành <ArrowSquareOut size={13} /></a>
         </div>
@@ -110,7 +111,7 @@ export default function DashboardExtras({ serverStatus }) {
         {pokemonState === 'loading' ? (
           <p className="text-xs text-white/40 py-6">Đang tải dữ liệu Pokémon...</p>
         ) : pokemonState === 'error' ? (
-          <p className="text-xs text-white/45 py-6">Không tải được dữ liệu Pokédex. Hãy thử lại khi có kết nối mạng.</p>
+          <div className="py-6 flex flex-col items-start gap-3"><p className="text-xs text-white/45">Không tải được dữ liệu Pokédex. Kiểm tra kết nối tới PokéAPI hoặc thử tải lại.</p><button type="button" onClick={() => { setPokemonState('loading'); setPokemonRetry(value => value + 1) }} className="rounded-lg border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-300/15">Thử tải lại</button></div>
         ) : (
           <div className="grid grid-cols-3 gap-2">
             {pokemon.map(item => (
