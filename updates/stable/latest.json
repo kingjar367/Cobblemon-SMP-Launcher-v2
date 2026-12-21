@@ -1,0 +1,13 @@
+{
+    "installer_url":  "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/untagged-f59a62899d4e3c157d76/Cobblemon.SMP.Launcher_0.2.0_x64-setup.exe",
+    "version":  "0.2.0",
+    "pub_date":  "2026-12-21T14:29:52Z",
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTYkNIMHRFWUpkS3ZEVTJRcy8xdVAyZGZxS0VxWGdCU0tkZzdTY1V2N2VvL3dnU3lIYlJENndTRWk5MzRRVTJISzBzL2FTZy8rOE4rU2V1cjR1cm52T0NsUXNzUFp6Q0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODYzMTE4CWZpbGU6Q29iYmxlbW9uIFNNUCBMYXVuY2hlcl8wLjIuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjAKR0R5d2dkY0k5bmc5RVBWV1hqSjBYQnQ0TVk3QU4zU0FVRUJ2Wk1IVmhSSDVPWmU3Tm1wdmlzMEdxUTdjRWpLUFdqT1dDendUMWNqNXAxVjBzckZKQkE9PQo=",
+                                             "url":  "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/untagged-f59a62899d4e3c157d76/Cobblemon.SMP.Launcher_0.2.0_x64-setup.exe"
+                                         }
+                  },
+    "installer_size":  4159147,
+    "notes":  "Cobblemon SMP Launcher 0.2.0 — Tauri 2 + Rust migration, native Minecraft launch pipeline, incremental modpack updates, and signed automatic updates."
+}
