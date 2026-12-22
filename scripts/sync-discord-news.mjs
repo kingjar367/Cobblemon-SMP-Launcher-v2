@@ -1,7 +1,7 @@
 const CHANNELS = [
   { id: '1529468998482264115', category: 'Thông báo' },
   { id: '1554114432701833246', category: 'Cập nhật máy chủ' },
-  { id: '1530221890147192842', category: 'Cập nhật cửa hàng' },
+  { id: '1584957133751844864', category: 'Cập nhật cửa hàng' },
   { id: '1537046771442786355', category: 'Sự kiện' },
 ]
 
@@ -26,7 +26,9 @@ async function getMessages(channel) {
   if (!response.ok) {
     const detail = response.status === 403
       ? 'Bot lacks View Channel or Read Message History permission'
-      : `Discord API returned HTTP ${response.status}`
+      : response.status === 404
+        ? 'Channel not found (check channel ID and bot visibility)'
+        : `Discord API returned HTTP ${response.status}`
     throw new Error(`${channel.category} (${channel.id}): ${detail}`)
   }
 
@@ -54,7 +56,24 @@ async function getMessages(channel) {
 }
 
 const posts = []
-for (const channel of CHANNELS) posts.push(...await getMessages(channel))
+const syncedChannels = []
+const failedChannels = []
+
+for (const channel of CHANNELS) {
+  try {
+    posts.push(...await getMessages(channel))
+    syncedChannels.push(channel)
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    failedChannels.push({ id: channel.id, category: channel.category, error: message })
+    console.error(`[WARN] Skipping Discord channel: ${message}`)
+  }
+}
+
+if (syncedChannels.length === 0) {
+  throw new Error('All Discord channels failed; refusing to overwrite the last good news snapshot')
+}
+
 posts.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))
 
 const payload = {
@@ -62,7 +81,9 @@ const payload = {
   generatedAt: new Date().toISOString(),
   source: 'Discord',
   channels: CHANNELS,
+  syncedChannels,
+  failedChannels,
   posts: posts.slice(0, 160),
 }
 
-process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`)
+process.stdout.write(`${JSON.stringify(payload, null, 2)}\\n`)
