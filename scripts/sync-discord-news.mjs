@@ -86,4 +86,4 @@ const payload = {
   posts: posts.slice(0, 160),
 }
 
-process.stdout.write(`${JSON.stringify(payload, null, 2)}\\n`)
+process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`)
