@@ -115,6 +115,73 @@ pub fn profile_delete_path(profile_id: String, sub_path: String) -> Result<Value
     Ok(json!({"ok": true}))
 }
 
+
+fn copy_external_entry(source: &Path, destination: &Path) -> Result<u64, String> {
+    let metadata = fs::symlink_metadata(source)
+        .map_err(|error| format!("Không đọc được {}: {error}", source.display()))?;
+    if metadata.file_type().is_symlink() {
+        return Err(format!("Không hỗ trợ liên kết tượng trưng: {}", source.display()));
+    }
+    if destination.exists() {
+        return Err(format!("Đã tồn tại {}, không ghi đè dữ liệu", destination.display()));
+    }
+    if metadata.is_file() {
+        return fs::copy(source, destination)
+            .map_err(|error| format!("Không thể sao chép {}: {error}", source.display()));
+    }
+    if !metadata.is_dir() {
+        return Err(format!("Loại tệp không được hỗ trợ: {}", source.display()));
+    }
+
+    fs::create_dir(destination).map_err(|error| error.to_string())?;
+    let mut copied = 0;
+    for entry in fs::read_dir(source).map_err(|error| error.to_string())? {
+        let entry = entry.map_err(|error| error.to_string())?;
+        copied += copy_external_entry(&entry.path(), &destination.join(entry.file_name()))?;
+    }
+    Ok(copied)
+}
+
+#[tauri::command]
+pub fn profile_upload_files(
+    profile_id: String,
+    sub_path: String,
+    source_paths: Vec<String>,
+) -> Result<Value, String> {
+    if source_paths.is_empty() {
+        return Ok(json!({"ok": true, "copied": 0, "results": []}));
+    }
+    let root = profile_root(&profile_id)?;
+    let destination_dir = if sub_path.is_empty() {
+        root.clone()
+    } else {
+        safe_target(&root, &sub_path)?
+    };
+    let destination_dir = fs::canonicalize(destination_dir).map_err(|error| error.to_string())?;
+    if !destination_dir.starts_with(&root) || !destination_dir.is_dir() {
+        return Err("Thư mục đích không hợp lệ".into());
+    }
+
+    let mut results = Vec::with_capacity(source_paths.len());
+    let mut copied = 0_u64;
+    for raw_source in source_paths {
+        let source = PathBuf::from(&raw_source);
+        let Some(name) = source.file_name() else {
+            results.push(json!({"source": raw_source, "ok": false, "error": "Tên tệp không hợp lệ"}));
+            continue;
+        };
+        let destination = destination_dir.join(name);
+        match copy_external_entry(&source, &destination) {
+            Ok(count) => {
+                copied += count.max(1);
+                results.push(json!({"source": raw_source, "name": name.to_string_lossy(), "ok": true}));
+            }
+            Err(error) => results.push(json!({"source": raw_source, "ok": false, "error": error})),
+        }
+    }
+    Ok(json!({"ok": true, "copied": copied, "results": results}))
+}
+
 #[cfg(test)]
 mod tests {
     use super::safe_target;
