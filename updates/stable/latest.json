@@ -1,13 +1,13 @@
 {
-    "installer_url":  "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.1/Cobblemon.SMP.Launcher_0.2.1_x64-setup.exe",
-    "version":  "0.2.1",
-    "pub_date":  "2026-12-21T16:18:54Z",
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdEhHVnFTd3ZsSEtpQktjS0J3eEcvYXhXTXpKVVdZVW0wczlsSzVpVUUraUtMUnVSY0V0eW5LL1VOS0NpRCtYb004cHcvKzZ1b283UEtHUGRRWSs0L0RVNzRFR3l5aGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODY5NTI0CWZpbGU6Q29iYmxlbW9uIFNNUCBMYXVuY2hlcl8wLjIuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjEKN0FnREI4SytvcGFPTmwyKzdrM2huOVJIR0JrZTcxSHcyRWd6bjA3ZVRRNm9HT3R4VkUrNnBpVW9KUEp1TnVpaGhEck1VcmlNQytrMU9tNllyRlRPREE9PQo=",
-                                             "url":  "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.1/Cobblemon.SMP.Launcher_0.2.1_x64-setup.exe"
-                                         }
-                  },
-    "installer_size":  4157548,
-    "notes":  "Cobblemon SMP Launcher 0.2.1 — Tauri 2 + Rust runtime, native Minecraft launch pipeline, and signed automatic updates."
+  "version": "0.2.2",
+  "notes": "Cobblemon SMP Launcher 0.2.2",
+  "pub_date": "2026-12-22T13:28:08Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTYkNIMHRFWUpkS2wyNkdMZUpXWXZOZCtWMUdQMVJoMGpWS1lnS0VINWJNQ1l2dWEvcGdyUnFQeHRZQTdhNFRhZnNCeXg1cmczVnJnRFp5c1QvTytOcGtBTmhSckVGTHc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQ2MDg4CWZpbGU6Q29iYmxlbW9uIFNNUCBMYXVuY2hlcl8wLjIuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjIKNGN0UzY0RjdZcGFhMVI4anY3ZUo2UHp4RnVtU0F3UkxQZldMOFZLN1hVQStxM3g4SlJUNjNySklwZ25TM0d3YXhzaU0vRGRkMUx2WEgrY3dEK0ttRGc9PQo=",
+      "url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.2/Cobblemon.SMP.Launcher_0.2.2_x64-setup.exe"
+    }
+  },
+  "installer_url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.2/Cobblemon.SMP.Launcher_0.2.2_x64-setup.exe",
+  "installer_size": 4173292
 }
