@@ -178,8 +178,10 @@ jobs:
               repo: context.repo.repo,
               tag: process.env.RELEASE_TAG,
             });
-            const installer = release.data.assets.find(asset => asset.name === installerName);
-            if (!installer) throw new Error('Published NSIS installer not found in GitHub release.');
+            const installer = release.data.assets.find(asset => asset.label === installerName)
+              || release.data.assets.find(asset => asset.name === installerName)
+              || release.data.assets.find(asset => asset.name.toLowerCase().endsWith('setup.exe') && asset.name.replace(/[. ]/g, '').toLowerCase() === installerName.replace(/[. ]/g, '').toLowerCase());
+            if (!installer) throw new Error(`Published NSIS installer not found. Expected: ${installerName}. Available: ${release.data.assets.map(asset => `${asset.name} (label: ${asset.label || ''})`).join(', ')}`);
             const signature = fs.readFileSync(signaturePath, 'utf8').trim();
             if (!signature) throw new Error('Updater signature file is empty.');
             const manifest = {
