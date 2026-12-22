@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:19:26.259Z",
+  "generatedAt": "2026-12-22T15:37:57.023Z",
   "source": "Discord",
   "channels": [
     {
@@ -12,7 +12,7 @@
       "category": "Cập nhật máy chủ"
     },
     {
-      "id": "1530221890147192842",
+      "id": "1584957133751844864",
       "category": "Cập nhật cửa hàng"
     },
     {
@@ -20,7 +20,88 @@
       "category": "Sự kiện"
     }
   ],
+  "syncedChannels": [
+    {
+      "id": "1529468998482264115",
+      "category": "Thông báo"
+    },
+    {
+      "id": "1554114432701833246",
+      "category": "Cập nhật máy chủ"
+    },
+    {
+      "id": "1584957133751844864",
+      "category": "Cập nhật cửa hàng"
+    },
+    {
+      "id": "1537046771442786355",
+      "category": "Sự kiện"
+    }
+  ],
+  "failedChannels": [],
   "posts": [
+    {
+      "id": "1584955747639369911",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n# SERVER ĐÃ MỞ LẠI ⚡",
+      "timestamp": "2026-12-22T15:28:17.291000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1584950434404110347",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \nLauncher mới đang gặp lỗi tải modpack nên 5 phút nữa sẽ có 1 bản sửa lỗi mới và launcher sẽ tự động cập nhật cho member \n\nYêu cầu đóng launcher và mở lại để launcher nhận thông tin mới nhất",
+      "timestamp": "2026-12-22T15:07:10.517000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1584932309008646304",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "# COBBLEMON SMP LAUNCHER v0.2.2 — CHÍNH THỨC RA MẮT!\n\n@everyone \n\nLauncher chính thức của **COBBLEMON SMP** đã sẵn sàng!\n\n## NHỮNG ĐIỂM NỔI BẬT\n\n- **Tauri 2 + Rust:** Nền tảng native hiện đại, hướng đến sử dụng tài nguyên hiệu quả hơn Electron.\n- **Auto Update:** Tự động kiểm tra và cập nhật launcher với chữ ký xác thực.\n- **Smart Modpack:** Tự động phát hiện phiên bản modpack và hỗ trợ cập nhật.\n- **Server Fallback:** Hỗ trợ địa chỉ máy chủ dự phòng khi máy chủ chính không phản hồi.\n- **All-in-One:** Tập trung cài đặt, quản lý modpack và khởi chạy Minecraft trong một ứng dụng.\n\n## TẢI XUỐNG\n\nhttps://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/tag/launcher-v0.2.2\n\n**HƯỚNG DẪN CÀI ĐẶT**\n1. Mở link tải xuống.\n2. Tải file Windows Installer `.exe` trong Assets.\n3. Chạy file và hoàn tất cài đặt.\n4. Mở launcher để bắt đầu.\n\n**COBBLEMON SMP — ONE LAUNCHER. ONE COMMUNITY. ONE ADVENTURE.**\n\nHẹn gặp mọi người trong thế giới Cobblemon SMP!",
+      "timestamp": "2026-12-22T13:55:09.086000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "Release Cobblemon SMP Launcher launcher-v0.2.2 · kingjar367/Cobble...",
+          "description": "Cobblemon SMP Launcher launcher-v0.2.2\n\nLauncher Windows 10/11 x64, built with Tauri 2 + Rust.\nMinecraft 1.21.1, Fabric and Java 21.\nMain server: mineclubvn.com.\nFallback server: r9-2.ivnbyte.com:2...",
+          "url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/tag/launcher-v0.2.2",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "1584891971233906720",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n**Khả năng là sẽ mở lại trong tối nay luôn nhé**",
+      "timestamp": "2026-12-22T11:14:51.811000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1584535866712531039",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone \n# 📢 THÔNG BÁO QUAN TRỌNG – COBBLEMON SMP\n\n**Sau một thời gian cân nhắc, tôi xin chính thức thông báo Cobblemon SMP sẽ chấm dứt hành trình hợp tác với VinaMC Network.**\n\n**Đây là một quyết định không dễ dàng, nhưng cần thiết để Cobblemon SMP có thể định hướng lại hoạt động và xây dựng một nền tảng ổn định hơn trong tương lai.**\n\n## ⏰ THÔNG TIN TẠM ĐÓNG SERVER\n\n**- Thời gian: 23:00 – 21/12/2026.**\n**- Thời hạn: 01 tuần.**\n**- Dự kiến hoạt động trở lại: 28/12/2026.**\n\n**Trong khoảng thời gian này, máy chủ sẽ tạm ngừng hoạt động để tiến hành ổn định hệ thống, rà soát hạ tầng và chuẩn bị cho những thay đổi tiếp theo.**\n\n**Tôi cũng xin gửi lời cảm ơn chân thành đến VinaMC Network vì đã hỗ trợ hosting, hạ tầng và tạo điều kiện để Cobblemon SMP có cơ hội trở thành một phần của mạng lưới máy chủ VinaMC. Cảm ơn vì đã đồng hành, hỗ trợ và mang đến cho Cobblemon SMP một khoảng thời gian đáng nhớ.**\n\n**Dù hành trình hợp tác tại đây đã khép lại, tôi vẫn luôn trân trọng những gì VinaMC Network đã dành cho dự án.**\n\n**Tạm biệt VinaMC Network. Cảm ơn vì tất cả!**\n\n**Cuối cùng, cảm ơn tất cả người chơi đã tin tưởng, đồng hành và ủng hộ Cobblemon SMP. Một tuần tới sẽ là khoảng thời gian để chúng tôi sắp xếp lại mọi thứ và chuẩn bị cho chặng đường tiếp theo.**\n\n**Cobblemon SMP chưa kết thúc. Chúng tôi sẽ trở lại!**",
+      "timestamp": "2026-12-21T11:39:49.877000+00:00",
+      "editedTimestamp": "2026-12-21T11:42:37.456000+00:00",
+      "attachments": [],
+      "embeds": []
+    },
     {
       "id": "1584251518943760505",
       "channelId": "1529468998482264115",
@@ -30,23 +111,6 @@
       "timestamp": "2026-12-20T16:49:56.086000+00:00",
       "editedTimestamp": null,
       "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1583704542174773351",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "@everyone \n### Có nhận làm rank theo yêu cầu nhé trong server nhé  🌲\n**Màu và hiệu ứng của Rank sẽ được đồng bộ với tên của Member trong Tab, Scoreboard và Chat server ✨**\n### 20k/1 Rank 💰",
-      "timestamp": "2026-12-19T04:36:26.662000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "image.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1583704541789163611/image.png?ex=6b29558a&is=6b28040a&hm=dcdd1a862e110f5245c67a880f13d2c13269e5cb9db5e311b4f1528fea34164e&",
-          "contentType": "image/png"
-        }
-      ],
       "embeds": []
     },
     {
@@ -60,7 +124,7 @@
       "attachments": [
         {
           "name": "Screenshot_2026-12-19-00-11-37-371_com.discord-edit.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583699377761947658/Screenshot_2026-12-19-00-11-37-371_com.discord-edit.jpg?ex=6b2950bb&is=6b27ff3b&hm=7143eb063d5d121976684f4a541e8e6fdfed75bf18885e0f624afedbc9599c26&",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583699377761947658/Screenshot_2026-12-19-00-11-37-371_com.discord-edit.jpg?ex=6b2b4afb&is=6b29f97b&hm=5fdeac8a181f09b02222f8c715d671d499bf60b6867450a5cf5e1970212d3103&",
           "contentType": "image/jpeg"
         }
       ],
@@ -121,7 +185,7 @@
       "attachments": [
         {
           "name": "image.png",
-          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583527500649205770/image.png?ex=6b295968&is=6b2807e8&hm=cbe35b13aeedca5345b881166f5e578adc6e710bd2a3259fbbb132374f62f36e&",
+          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1583527500649205770/image.png?ex=6b2b53a8&is=6b2a0228&hm=96b04c60494212c63c17934a312efb6185ac5a042419d21af565146244d37582&",
           "contentType": "image/png"
         }
       ],
@@ -132,7 +196,7 @@
       "channelId": "1529468998482264115",
       "category": "Thông báo",
       "author": "KingJar",
-      "content": "@everyone \n## LƯU Ý ⚠️⚡\n### 00:00 server sẽ mở lại sau 3 tuần đóng cửa 👀🌲\n### Modpack mới đã được cập nhật tại <#1558445823778619513> 🙀 \n### Season 7 sắp bắt đầu ⁉️\n\n**IP: mineclubvn.com**",
+      "content": "@everyone \n## LƯU Ý ⚠️⚡\n### 00:00 server sẽ mở lại sau 3 tuần đóng cửa 👀🌲\n### Modpack mới đã được cập nhật tại <#1558445823778619513> 🙀 \n### Season 7 sắp bắt đầu ⁉️\n\n**IP: play.vinamc.net**",
       "timestamp": "2026-12-18T05:18:32.172000+00:00",
       "editedTimestamp": null,
       "attachments": [],
@@ -143,7 +207,7 @@
       "channelId": "1529468998482264115",
       "category": "Thông báo",
       "author": "KingJar",
-      "content": "# 🔴 COBBLEMON SMP\n\n## 🚀 THÔNG BÁO MỞ CỬA TRỞ LẠI!\n\nSau một thời gian dài tạm đóng cửa để bảo trì và nâng cấp, Cobblemon SMP chính thức xác nhận ngày trở lại!\n### 19/12/2026 — THỨ BẢY\n\nChúng tôi đã dành khoảng thời gian vừa qua để đầu tư và hoàn thiện nhiều hạng mục quan trọng, nhằm mang đến một trải nghiệm tốt hơn cho cộng đồng.\n\n### ⚙️ NHỮNG NÂNG CẤP ĐÁNG CHÚ Ý\n\n🌍 Spawn mới: Hoàn thiện không gian, khu vực chức năng, NPC và hệ thống hướng dẫn.\n\n💰 Kinh tế: Phát triển hệ thống tiền tệ, giao dịch và đấu giá giữa người chơi.\n\n🎁 Premium Crates: Hệ thống 5 cấp độ phần thưởng từ Basic đến Mythical.\n\n🛠️ Hạ tầng: Nâng cấp, tối ưu hiệu suất và kiểm thử các hệ thống nhằm đảm bảo sự ổn định lâu dài.\n\n### 📅 THÔNG TIN MỞ CỬA\n\n- Ngày: Thứ Bảy, 19/12/2026.\n- IP: \"mineclubvn.com\"\n- Phiên bản: Minecraft 1.21.1.\n- Giờ mở cửa: Sẽ được thông báo bổ sung.\n\n### ❤️ LỜI CẢM ƠN\n\nCảm ơn tất cả những người chơi đã kiên nhẫn chờ đợi trong suốt thời gian server tạm ngừng hoạt động.\n\nLần trở lại này không chỉ là việc mở lại một máy chủ, mà còn là khởi đầu cho một hành trình mới với nhiều thay đổi và trải nghiệm đáng mong đợi.\n\nHẹn gặp lại mọi người vào ngày 19/12!\n\n━━━━━━━━━━━━━━━━━━━━\n\n**Cobblemon SMP\nCOBBLEMON SMP — THE ADVENTURE WILL CONTINUE.**\n\n@everyone",
+      "content": "# 🔴 VINAMC NETWORK | COBBLEMON SMP\n\n## 🚀 THÔNG BÁO MỞ CỬA TRỞ LẠI!\n\nSau một thời gian dài tạm đóng cửa để bảo trì và nâng cấp, Cobblemon SMP chính thức xác nhận ngày trở lại!\n### 19/12/2026 — THỨ BẢY\n\nChúng tôi đã dành khoảng thời gian vừa qua để đầu tư và hoàn thiện nhiều hạng mục quan trọng, nhằm mang đến một trải nghiệm tốt hơn cho cộng đồng.\n\n### ⚙️ NHỮNG NÂNG CẤP ĐÁNG CHÚ Ý\n\n🌍 Spawn mới: Hoàn thiện không gian, khu vực chức năng, NPC và hệ thống hướng dẫn.\n\n💰 Kinh tế: Phát triển hệ thống tiền tệ, giao dịch và đấu giá giữa người chơi.\n\n🎁 Premium Crates: Hệ thống 5 cấp độ phần thưởng từ Basic đến Mythical.\n\n🛠️ Hạ tầng: Nâng cấp, tối ưu hiệu suất và kiểm thử các hệ thống nhằm đảm bảo sự ổn định lâu dài.\n\n### 📅 THÔNG TIN MỞ CỬA\n\n- Ngày: Thứ Bảy, 19/12/2026.\n- IP: \"vinamc.net\"\n- Phiên bản: Minecraft 1.21.1.\n- Giờ mở cửa: Sẽ được thông báo bổ sung.\n\n### ❤️ LỜI CẢM ƠN\n\nCảm ơn tất cả những người chơi đã kiên nhẫn chờ đợi trong suốt thời gian server tạm ngừng hoạt động.\n\nLần trở lại này không chỉ là việc mở lại một máy chủ, mà còn là khởi đầu cho một hành trình mới với nhiều thay đổi và trải nghiệm đáng mong đợi.\n\nHẹn gặp lại mọi người vào ngày 19/12!\n\n━━━━━━━━━━━━━━━━━━━━\n\n**VINAMC NETWORK\nCOBBLEMON SMP — THE ADVENTURE WILL CONTINUE.**\n\n@everyone",
       "timestamp": "2026-12-15T10:53:31.388000+00:00",
       "editedTimestamp": null,
       "attachments": [],
@@ -286,7 +350,7 @@
       "channelId": "1529468998482264115",
       "category": "Thông báo",
       "author": "KingJar",
-      "content": "@everyone \nNhờ vài người vô Cobblemon SMP join cụm Cobblemon SMP để vừa sửa vừa test nhé",
+      "content": "@everyone \nNhờ vài người vô VinaMC join cụm Cobblemon SMP để vừa sửa vừa test nhé",
       "timestamp": "2026-11-17T06:55:46.139000+00:00",
       "editedTimestamp": null,
       "attachments": [],
@@ -301,23 +365,6 @@
       "timestamp": "2026-11-17T04:38:44.133000+00:00",
       "editedTimestamp": null,
       "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1571937465432801362",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️‍🔥 Cảm ơn <@871379083643211826> đã mua sắm ủng hộ tại Cobblemon SMP \n\nLoại giao dịch: /fly\nGiá giao dịch: 100K\n\nChân thành cảm ơn sự ủng hộ của Member!",
-      "timestamp": "2026-11-16T17:18:16.945000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "image-39.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1571937464891740190/image-39.png?ex=6b295f58&is=6b280dd8&hm=795b7eadb9ee014c387d34c5cda1af6e8452696cdd913eb5258696dda5c274cb&",
-          "contentType": "image/png"
-        }
-      ],
       "embeds": []
     },
     {
@@ -386,7 +433,7 @@
       "attachments": [
         {
           "name": "IMG_20261115_195518.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b2921f6&is=6b27d076&hm=f038dd75ff1b045e1924eb5a00ea7ac07944de2ddf49f55dfec9614a020a74e9&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b2bc4f6&is=6b2a7376&hm=f1d088c595f51408af94c5a1049dd4fbe3b99aa3477ba7e3365333313388c11a&",
           "contentType": "image/png"
         }
       ],
@@ -712,7 +759,7 @@
       "channelId": "1529468998482264115",
       "category": "Thông báo",
       "author": "KingJar",
-      "content": "🎉 COBBLEMON SMP | mineclubvn.com CHÍNH THỨC MỞ LẠI!\n\n@everyone \n\n🐉 Tin vui dành cho toàn thể Nhà Huấn Luyện!\n\nSau một thời gian bảo trì và khắc phục sự cố kết nối đến máy chủ, Cobblemon SMP – Cobblemon SMP đã chính thức hoạt động trở lại!\n\nChúng tôi chân thành xin lỗi toàn thể người chơi vì thời gian sửa lỗi kéo dài, khiến mọi người phải chờ đợi và ảnh hưởng đến trải nghiệm chơi game. Cảm ơn mọi người đã kiên nhẫn, thông cảm và tiếp tục đồng hành cùng server trong suốt thời gian vừa qua. ❤️\n\n🎁 QUÀ ĐỀN BÙ – KINGVIPPRO\n\nĐể thay lời xin lỗi và tri ân cộng đồng, server gửi tặng mọi người mã quà:\n\n🎟️ Mã Code: \"KINGVIPPRO\"\n🎁 Phần thưởng: 1 Master Ball\n👥 Giới hạn: 20 lượt nhập trên toàn server.\n\n⚠️ Lưu ý: Code chỉ có thể sử dụng tối đa 20 lượt trên toàn máy chủ. Hãy nhanh tay nhập code để nhận quà nhé!\n\n🔥 Server đã mở cửa trở lại! Hãy đăng nhập, tiếp tục hành trình thu phục Pokémon, khám phá thế giới và xây dựng đội hình của riêng mình!\n\nMột lần nữa, cảm ơn mọi người đã đồng hành cùng COBBLEMON SMP – mineclubvn.com!\n\nChúc mọi người chơi game vui vẻ! 🐉💙",
+      "content": "🎉 COBBLEMON SMP | VINAMC.NET CHÍNH THỨC MỞ LẠI!\n\n@everyone \n\n🐉 Tin vui dành cho toàn thể Nhà Huấn Luyện!\n\nSau một thời gian bảo trì và khắc phục sự cố kết nối đến máy chủ, Cobblemon SMP – VinaMC đã chính thức hoạt động trở lại!\n\nChúng tôi chân thành xin lỗi toàn thể người chơi vì thời gian sửa lỗi kéo dài, khiến mọi người phải chờ đợi và ảnh hưởng đến trải nghiệm chơi game. Cảm ơn mọi người đã kiên nhẫn, thông cảm và tiếp tục đồng hành cùng server trong suốt thời gian vừa qua. ❤️\n\n🎁 QUÀ ĐỀN BÙ – KINGVIPPRO\n\nĐể thay lời xin lỗi và tri ân cộng đồng, server gửi tặng mọi người mã quà:\n\n🎟️ Mã Code: \"KINGVIPPRO\"\n🎁 Phần thưởng: 1 Master Ball\n👥 Giới hạn: 20 lượt nhập trên toàn server.\n\n⚠️ Lưu ý: Code chỉ có thể sử dụng tối đa 20 lượt trên toàn máy chủ. Hãy nhanh tay nhập code để nhận quà nhé!\n\n🔥 Server đã mở cửa trở lại! Hãy đăng nhập, tiếp tục hành trình thu phục Pokémon, khám phá thế giới và xây dựng đội hình của riêng mình!\n\nMột lần nữa, cảm ơn mọi người đã đồng hành cùng COBBLEMON SMP – VINAMC.NET!\n\nChúc mọi người chơi game vui vẻ! 🐉💙",
       "timestamp": "2026-11-09T06:10:32.947000+00:00",
       "editedTimestamp": null,
       "attachments": [],
@@ -763,78 +810,12 @@
       "embeds": []
     },
     {
-      "id": "1569025494987317259",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nThêm một chút nữa vì đang up file sửa lỗi",
-      "timestamp": "2026-11-08T16:27:09.089000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1569022571800821771",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nĐóng server 10 phút để sửa lỗi crash MythsAndLegends",
-      "timestamp": "2026-11-08T16:15:32.147000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
       "id": "1569007277585997955",
       "channelId": "1554114432701833246",
       "category": "Cập nhật máy chủ",
       "author": "KingJar",
       "content": "@everyone \n🎰 THÔNG BÁO CẬP NHẬT – CÂN BẰNG COBBLEDGACHA\n\nNhằm duy trì sự cân bằng của nền kinh tế và đảm bảo trải nghiệm lâu dài cho người chơi, server vừa triển khai bản Nerf CobbledGacha với một số điều chỉnh:\n\n🔻 Những thay đổi chính\n\n- Giảm tỷ lệ xuất hiện các Capsule cấp cao, đặc biệt là Capsule A5.\n- Điều chỉnh tỷ lệ nhận vật phẩm trong Gacha: vật phẩm quý hiếm sẽ khó nhận hơn.\n- Giảm số lượng vật phẩm nhận được ở một số phần thưởng.\n- Điều chỉnh tỷ lệ xuất hiện Pokémon theo từng cấp độ hiếm.\n- Bổ sung thời gian hồi giữa các lượt sử dụng máy Gacha để hạn chế spam.\n\n🎯 Mục đích cập nhật\n\n- Hạn chế tình trạng vật phẩm quý hiếm xuất hiện quá nhiều.\n- Ngăn chặn lạm phát vật phẩm và mất cân bằng kinh tế.\n- Giữ giá trị của những phần thưởng hiếm trong server.\n\nĐây là đợt điều chỉnh cân bằng, không phải loại bỏ tính năng Gacha. Chúng tôi sẽ tiếp tục theo dõi tình hình sau cập nhật và có thể điều chỉnh thêm nếu cần thiết.\n\nCảm ơn mọi người đã đồng hành cùng Cobblemon SMP! 🐉",
       "timestamp": "2026-11-08T15:14:45.722000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1568919032256790690",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nHiện server đang gặp vấn đề nghẽn tại luồng chính,dẫn đến treo server\n\nNguyên nhân do Chunk loading / chunk management , hàng chục player làm server sinh chunk liên tục nên xảy ra hiện tượng này \n\nHiện world đã được chỉnh thành 25.000 Block để chờ chunk được load ổn định.",
-      "timestamp": "2026-11-08T09:24:06.396000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1568911760218390579",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nỞ một toạ độ nào đó tại THE END...",
-      "timestamp": "2026-11-08T08:55:12.607000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "1794128010081.png",
-          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1568911758867959848/1794128010081.png?ex=6b299230&is=6b2840b0&hm=c7d14683249be4c96f6b584ef04e8b97172070f16997a53ac921465b14b5f30b&",
-          "contentType": "image/png"
-        },
-        {
-          "name": "1794127995199.png",
-          "url": "https://cdn.discordapp.com/attachments/1529468998482264115/1568911759694372884/1794127995199.png?ex=6b299230&is=6b2840b0&hm=19c65cc8614c0b997d20f8bb1e18e052c6c42c8866261c8403d83858b7a974fe&",
-          "contentType": "image/png"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1568893735834493012",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nKhông dùng chunky grenerate world được đâu nhé\n\nModpack nên thời gian load rất lâu\n\nHơn 500 Giờ để grenarate 1 vùng 50K Block thì không ai chờ được cả",
-      "timestamp": "2026-11-08T07:43:35.259000+00:00",
       "editedTimestamp": null,
       "attachments": [],
       "embeds": []
@@ -866,7 +847,7 @@
       "channelId": "1554114432701833246",
       "category": "Cập nhật máy chủ",
       "author": "KingJar",
-      "content": "🔥 SUPER UPDATE – SEASON 6 CHÍNH THỨC HOÀN THÀNH! 🐉\n\n📢 Sau thời gian dài phát triển và nâng cấp, Super Update cùng Season 6 của Cobblemon SMP đã chính thức hoàn thành!\n\n🌍 NHỮNG NỘI DUNG NỔI BẬT:\n\n- 🏰 Hơn 1.000 công trình mới.\n- 🌿 Hơn 500 Biome mới.\n- ⚡ Tổng cộng hơn 4.000 Pokémon.\n- 🎮 Hệ thống Minigame hoàn toàn mới.\n- 🎰 Casino và hệ thống Shop.\n- 💎 Cập nhật Lootr – trải nghiệm loot riêng biệt cho từng người chơi.\n- 🌪️ Bổ sung nhiều sự kiện tự nhiên hơn.\n- 🩸 Đặc biệt: Blood Moon với những trải nghiệm và thử thách mới!\n\n🚀 SEASON 6 – MỘT KỶ NGUYÊN MỚI BẮT ĐẦU!\n\nMột thế giới rộng lớn hơn, nhiều nội dung hơn và vô số điều mới đang chờ đón bạn.\n\nHãy chuẩn bị hành trang và tham gia cuộc phiêu lưu ngay hôm nay!\n\nDragonfyre Realms × Cobblemon SMP 🤝\n@everyone <@$1402418491272986635>",
+      "content": "🔥 SUPER UPDATE – SEASON 6 CHÍNH THỨC HOÀN THÀNH! 🐉\n\n📢 Sau thời gian dài phát triển và nâng cấp, Super Update cùng Season 6 của Cobblemon SMP đã chính thức hoàn thành!\n\n🌍 NHỮNG NỘI DUNG NỔI BẬT:\n\n- 🏰 Hơn 1.000 công trình mới.\n- 🌿 Hơn 500 Biome mới.\n- ⚡ Tổng cộng hơn 4.000 Pokémon.\n- 🎮 Hệ thống Minigame hoàn toàn mới.\n- 🎰 Casino và hệ thống Shop.\n- 💎 Cập nhật Lootr – trải nghiệm loot riêng biệt cho từng người chơi.\n- 🌪️ Bổ sung nhiều sự kiện tự nhiên hơn.\n- 🩸 Đặc biệt: Blood Moon với những trải nghiệm và thử thách mới!\n\n🚀 SEASON 6 – MỘT KỶ NGUYÊN MỚI BẮT ĐẦU!\n\nMột thế giới rộng lớn hơn, nhiều nội dung hơn và vô số điều mới đang chờ đón bạn.\n\nHãy chuẩn bị hành trang và tham gia cuộc phiêu lưu ngay hôm nay!\n\nDragonfyre Realms × VinaMC 🤝\n@everyone <@$1402418491272986635>",
       "timestamp": "2026-11-07T12:42:30.656000+00:00",
       "editedTimestamp": null,
       "attachments": [],
@@ -894,7 +875,7 @@
       "attachments": [
         {
           "name": "2026-11-04_20.59.23_3.png",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b293803&is=6b27e683&hm=7273c77e5534278e6ad7f591273a2821d22f6a0715d133124d19328ee7aa2d9b&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b2bdb03&is=6b2a8983&hm=00b893f76eda54863ddfecd3c0fe34012a884264f78c514f5c94e9c0a34dacb0&",
           "contentType": "image/png"
         }
       ],
@@ -1043,7 +1024,7 @@
       "attachments": [
         {
           "name": "image-29.webp",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b29929d&is=6b28411d&hm=f9b30697eccf16c56e9a61f0fcb1b00d8577f41f1a12bcd91c9aa9beeb3d2c3d&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b2b8cdd&is=6b2a3b5d&hm=0ce3873da8fb48abb77ba5c0413750b23adf05bb7ae812b383cb10a672778da0&",
           "contentType": "image/png"
         }
       ],
@@ -1082,7 +1063,7 @@
       "attachments": [
         {
           "name": "IMG_20261030_004311.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565420860683190373/IMG_20261030_004311.png?ex=6b296549&is=6b2813c9&hm=5ed275b7cc89c9625b0c3deb7f6a93121595fbb71bb13e9a16f69733cf3b92c0&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565420860683190373/IMG_20261030_004311.png?ex=6b2b5f89&is=6b2a0e09&hm=ba0299a030faf70c0b188f5b22c749f21be7add295f77999a937debaba77b312&",
           "contentType": "image/png"
         }
       ],
@@ -1110,32 +1091,32 @@
       "attachments": [
         {
           "name": "74-png.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b299ee5&is=6b284d65&hm=1448454355ffc381eda5c04387189d9753dfeb63e95969eae1a2dc83530b7ffb&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b2b9925&is=6b2a47a5&hm=4d3a5911719d07446740481bb1ec5cdea767ecdf714bdd6f06a39241ac5abf99&",
           "contentType": "image/png"
         },
         {
           "name": "913ccbef79b3324016d8792cb5f04f9a9630fc15.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b299ee6&is=6b284d66&hm=f4895fc0d2e3e2d729b49c151cf6c78933f6fa1f8d55a436c81c4aeb72a194d1&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b2b9926&is=6b2a47a6&hm=dbef099eb40c01fe70de1c9ae6827552446402c105b81a88513ddb1b220f1c51&",
           "contentType": "image/png"
         },
         {
           "name": "2028b2065a2eb902b4c573c3170f39f2fc6aea13.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b299ee6&is=6b284d66&hm=191ce1a770788387ca1f0e4ddea86df9cd3d3c85ea5f24f845a8790caab2cc03&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b2b9926&is=6b2a47a6&hm=9269ab749be112f9143cc997eded0d2b8d3ace03c2265c076b733333687b2faf&",
           "contentType": "image/png"
         },
         {
           "name": "d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b299ee6&is=6b284d66&hm=4ef55357b6c3cf1e6fb217332f7b5cbc790f069dc3be695de880263354e4a16b&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b2b9926&is=6b2a47a6&hm=1a3b0a6dedd389b53062b7e16fb09bef22789e821b1959a2b5823a77c4869c96&",
           "contentType": "image/png"
         },
         {
           "name": "5908a1734c84e74fddd14dd07755594d1f64ce9f.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b299ee6&is=6b284d66&hm=4a42be494f0d382f90137dfe3e1e5170b9d2a869f2e8e90999e48ddc8824ab86&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b2b9926&is=6b2a47a6&hm=3b56b06bcd035f6a77a60d4ed08851272251d8a7bd7aed1cd73a2cb407aee8e1&",
           "contentType": "image/png"
         },
         {
           "name": "53d1d01579fb272bd48d01e69720134786e42d59.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b299ee6&is=6b284d66&hm=3028b32482082506f3150fe44db25d407cf00d7988b056724d1feb15975b6a8b&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b2b9926&is=6b2a47a6&hm=7e34147aa948b3a1ceeb8ee7bad704266811a7c83a3211e35c1c79b5930d7bb7&",
           "contentType": "image/png"
         }
       ],
@@ -1152,22 +1133,22 @@
       "attachments": [
         {
           "name": "657609f32d02def8399c1bd44512ec61579fb64d.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005028061375/657609f32d02def8399c1bd44512ec61579fb64d.png?ex=6b297b05&is=6b282985&hm=29f7a66142fb47083a3ea3cece22aec3093b2a6a6155d0f99532f860279a4ca2&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005028061375/657609f32d02def8399c1bd44512ec61579fb64d.png?ex=6b2b7545&is=6b2a23c5&hm=2faefb099c026e2868fff8c9b1c6ba3fbd106274d72a596167ef5e84da14dc6c&",
           "contentType": "image/png"
         },
         {
           "name": "ff7b713d7233a0e87589a27640d2fc7df95597e6.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005422190692/ff7b713d7233a0e87589a27640d2fc7df95597e6.png?ex=6b297b05&is=6b282985&hm=f9e2c7728bd2bc14432eb59d146a393acd5a4ba075082ed514af8cd3fdcd5a4e&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005422190692/ff7b713d7233a0e87589a27640d2fc7df95597e6.png?ex=6b2b7545&is=6b2a23c5&hm=47994acc021e823e194c8d1766ff8cb4f16d5b6923773fd71bac89a12b63ce96&",
           "contentType": "image/png"
         },
         {
           "name": "4f881513043c9a9c4ccea931c73369fa3882da88.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005871120384/4f881513043c9a9c4ccea931c73369fa3882da88.png?ex=6b297b05&is=6b282985&hm=d90f1b87d9a8441b97cc86f9faa62b38db5b819e3af10536d435ea4406f500a2&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263005871120384/4f881513043c9a9c4ccea931c73369fa3882da88.png?ex=6b2b7545&is=6b2a23c5&hm=9e141db0b2cf50459f082d2afac50776df290a928a089f1690e9ac7d9575a52e&",
           "contentType": "image/png"
         },
         {
           "name": "a0f08c2f129247bd64b9ebc103774949df47955f.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263006349394021/a0f08c2f129247bd64b9ebc103774949df47955f.png?ex=6b297b05&is=6b282985&hm=14978930d5b882755ed925289363cc53e8b1525bfb37e6261a69c2059f2d56ce&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565263006349394021/a0f08c2f129247bd64b9ebc103774949df47955f.png?ex=6b2b7545&is=6b2a23c5&hm=6381f134badf7afbda2b492e4af619684494ecfd42fa270a4b34b6fd4fc679b1&",
           "contentType": "image/png"
         }
       ],
@@ -1184,42 +1165,42 @@
       "attachments": [
         {
           "name": "201b9c43ce24652a1d7cdc0115e8356dd6743236.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693647629484052/201b9c43ce24652a1d7cdc0115e8356dd6743236.jpg?ex=6b296304&is=6b281184&hm=21addbaedfb9e69f5e4aacd38c3e7913eab1c925ec3032e318b32be146f20b44&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693647629484052/201b9c43ce24652a1d7cdc0115e8356dd6743236.jpg?ex=6b2b5d44&is=6b2a0bc4&hm=4d57a0a0d95357937e6c49760a6b2ab9442e14aa5dbd3afa3b8a8fde6e61b9cb&",
           "contentType": "image/jpeg"
         },
         {
           "name": "4b63b05e6db3b7860380474ca47410d85cac6aa3.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648220753951/4b63b05e6db3b7860380474ca47410d85cac6aa3.png?ex=6b296304&is=6b281184&hm=bc11cd89a5c0ea1e1426f11fdb859b2f02884b73a7a8f2af56e58d0f59e21713&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648220753951/4b63b05e6db3b7860380474ca47410d85cac6aa3.png?ex=6b2b5d44&is=6b2a0bc4&hm=2dfde1dbe02c51fecf4fd64f204df0f9f6ec08485d10d313f647fbd87321cede&",
           "contentType": "image/png"
         },
         {
           "name": "7367a3457061feda2ee9bca0837ed316a22f3cb2.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648795508757/7367a3457061feda2ee9bca0837ed316a22f3cb2.png?ex=6b296304&is=6b281184&hm=d9292b790a0536e110246a51484dfb72a9d4e0d60e839371c39944531cf820fc&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693648795508757/7367a3457061feda2ee9bca0837ed316a22f3cb2.png?ex=6b2b5d44&is=6b2a0bc4&hm=c8aec05200922d97c9b103860d0cf01831b0de49ab2814000dee33fcc70adf21&",
           "contentType": "image/png"
         },
         {
           "name": "62573918090d3492014747a830da2f9623477752.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649235775559/62573918090d3492014747a830da2f9623477752.png?ex=6b296304&is=6b281184&hm=76b1216b4c2bc8736a3013ef23d3b172e49810c027f7a5f0a8487035fa31d1d4&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649235775559/62573918090d3492014747a830da2f9623477752.png?ex=6b2b5d44&is=6b2a0bc4&hm=e79f7ce9fc9a92640dceb15bc16c5ba7d2156609e17759aa0092b3ac0ec209a3&",
           "contentType": "image/png"
         },
         {
           "name": "5ca358ee6f99622c5ea21c70824ebafffe670df0.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649676308580/5ca358ee6f99622c5ea21c70824ebafffe670df0.png?ex=6b296304&is=6b281184&hm=70ade4118684ec8a159052ce1ae6e7475e809295b0a1b8fa40cb2ee00e9cd3c1&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693649676308580/5ca358ee6f99622c5ea21c70824ebafffe670df0.png?ex=6b2b5d44&is=6b2a0bc4&hm=d0c78702ff11e00ce8db7e1a51ba0263108769124323d79c8598709efdc61ed0&",
           "contentType": "image/jpeg"
         },
         {
           "name": "74a2651c3ee404487a4f20242914e0d5da250935.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650167038052/74a2651c3ee404487a4f20242914e0d5da250935.png?ex=6b296304&is=6b281184&hm=707275c1a6f41698fde7d86596d2658aa77cccf67313d04efab12152cfb322bf&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650167038052/74a2651c3ee404487a4f20242914e0d5da250935.png?ex=6b2b5d44&is=6b2a0bc4&hm=57e787f2a10aa3290dab1ac76429a0490b5f32bdf11c6f9af4dee73a4f891369&",
           "contentType": "image/png"
         },
         {
           "name": "9a6de1693c04d1c1cab539313723fddaca4aa0da.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650753986630/9a6de1693c04d1c1cab539313723fddaca4aa0da.png?ex=6b296304&is=6b281184&hm=5c4093370c2b9cb125ee5be39dac86a877a1843c352e9e99012cdffc34564f56&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693650753986630/9a6de1693c04d1c1cab539313723fddaca4aa0da.png?ex=6b2b5d44&is=6b2a0bc4&hm=1f0855df56afbd5a255a1fb18247ee139b0ea68a3c593b94d9a58b3fbde0dc1c&",
           "contentType": "image/png"
         },
         {
           "name": "27dc95dda26c72f918271188fe82beb5e33208fe.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693651286921267/27dc95dda26c72f918271188fe82beb5e33208fe.png?ex=6b296305&is=6b281185&hm=9ae5df9ab7fe25e2320bd22cf4bf2133fa87ee75bb2b2b2d9c9c82b0f9296d15&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564693651286921267/27dc95dda26c72f918271188fe82beb5e33208fe.png?ex=6b2b5d45&is=6b2a0bc5&hm=fe36a4f2e065af05142e6136f16a88b667513051a75396aa666a399352f1dd41&",
           "contentType": "image/png"
         }
       ],
@@ -1236,42 +1217,42 @@
       "attachments": [
         {
           "name": "fdd4fa996db20f520af860f7deee53dacdf7d020.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727451832380/fdd4fa996db20f520af860f7deee53dacdf7d020.png?ex=6b294f88&is=6b27fe08&hm=93d42f5f7ed75ee0e4960b5500b31c710053ff8ca2099deea64d24af7b3fbb9b&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727451832380/fdd4fa996db20f520af860f7deee53dacdf7d020.png?ex=6b2b49c8&is=6b29f848&hm=6c29953c46ddbc29b80c165802a8d5bab5e9d02875a56241b9b94dd49351a0de&",
           "contentType": "image/png"
         },
         {
           "name": "45d59f96dd83c71cd6836e66d3fbefe6a9da7283.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727967604927/45d59f96dd83c71cd6836e66d3fbefe6a9da7283.png?ex=6b294f88&is=6b27fe08&hm=e3fd6d7165ededf11c2c16ce079329cfea6cafea682854c50e55634074a83a89&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672727967604927/45d59f96dd83c71cd6836e66d3fbefe6a9da7283.png?ex=6b2b49c8&is=6b29f848&hm=36c2d3a167de7e16276a26145a82931e051166f5ae4ee043a97f412e317a14c0&",
           "contentType": "image/png"
         },
         {
           "name": "09008b4377ca95e47d20c721e0b6abdca908b4c7.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672728563454023/09008b4377ca95e47d20c721e0b6abdca908b4c7.png?ex=6b294f88&is=6b27fe08&hm=4c4282dd8643b4b5116340b658d97a372abd6a1c9df3c39dc409ebedcff6c656&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672728563454023/09008b4377ca95e47d20c721e0b6abdca908b4c7.png?ex=6b2b49c8&is=6b29f848&hm=774c5869d9e7f6a8021923fcec27b70c151c051df956be2a803dd41b135ad372&",
           "contentType": "image/png"
         },
         {
           "name": "12df179561f9e09667448802dce43924b3f424fb.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729112772709/12df179561f9e09667448802dce43924b3f424fb.png?ex=6b294f88&is=6b27fe08&hm=9d6b9957f621208aa0afb0e02fa19c2c33eff92f29064dbc55b2e1b26d04b37c&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729112772709/12df179561f9e09667448802dce43924b3f424fb.png?ex=6b2b49c8&is=6b29f848&hm=af0f795dc190cedc9f0e8fbfd0d1e3be220ac68c8538b9929b802a946b0757b1&",
           "contentType": "image/png"
         },
         {
           "name": "818cc422a5fcb10dcdfc96f32496e7cf2511a287.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729666293901/818cc422a5fcb10dcdfc96f32496e7cf2511a287.png?ex=6b294f88&is=6b27fe08&hm=0f943c7f2d1178893ef124b430de60867069ed94a5ed2aa7c85476a6f16149b9&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672729666293901/818cc422a5fcb10dcdfc96f32496e7cf2511a287.png?ex=6b2b49c8&is=6b29f848&hm=5047dde9518a0f1f832797ea83db044e20d2158b31973fd74182afd0bf974bf4&",
           "contentType": "image/png"
         },
         {
           "name": "290fc6c4a9a8107a8a1260087f1f9a2cab4ed25f.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730148773898/290fc6c4a9a8107a8a1260087f1f9a2cab4ed25f.png?ex=6b294f89&is=6b27fe09&hm=ce9d8bdbd58917deb4f67529bceadbc4c29e92bbcff92dd2b93de5fe8e11834a&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730148773898/290fc6c4a9a8107a8a1260087f1f9a2cab4ed25f.png?ex=6b2b49c9&is=6b29f849&hm=e24845f9bc767991fb924d44ae9092786bad7441a2ef3253d86ed3e6af0d84ca&",
           "contentType": "image/png"
         },
         {
           "name": "116e96edc4335d6af181a185f5ed015f49d738da.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730580656169/116e96edc4335d6af181a185f5ed015f49d738da.png?ex=6b294f89&is=6b27fe09&hm=e158e892512f38944eef226d70990a8cdb3d89c33cd7af9d72ddc08c1a9706a0&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672730580656169/116e96edc4335d6af181a185f5ed015f49d738da.png?ex=6b2b49c9&is=6b29f849&hm=a3de047b772079bb8daaa8d43a1ed714926f17152c94b40f00803d1c1858a297&",
           "contentType": "image/png"
         },
         {
           "name": "6f3d9bbecfec958c170164bcbdd03e14e9402e7e.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672731201536030/6f3d9bbecfec958c170164bcbdd03e14e9402e7e.png?ex=6b294f89&is=6b27fe09&hm=f784c4e3bdf4c1011276dadb8f2f463a761d28b82e26e611ad2c3148531e119e&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1564672731201536030/6f3d9bbecfec958c170164bcbdd03e14e9402e7e.png?ex=6b2b49c9&is=6b29f849&hm=186aed925843b5d23334efd73de0d4b2c95a92eb6cdfd25d381dc9cc111ba19b&",
           "contentType": "image/png"
         }
       ],
@@ -1286,57 +1267,6 @@
       "timestamp": "2026-10-26T17:32:32.744000+00:00",
       "editedTimestamp": null,
       "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1564119541288665229",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@918439814502678529>    đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-26T03:32:38.579000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_2026-10-25-20-49-49-459_vn.com.vng.zalopay.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1564119540835688621/Screenshot_2026-10-25-20-49-49-459_vn.com.vng.zalopay.jpg?ex=6b294696&is=6b27f516&hm=c4b04b04110004dc6bcd19929ae6c588f2bfbd7c90494f5080baf56f8dc84df7&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1563844471798374480",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@916978332925562930>  đã donate 30.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-25T09:19:36.902000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_0983-1.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1563844470884143115/IMG_0983-1.png?ex=6b2997e8&is=6b284668&hm=1db22e107c5b352b2e41302d892863523eb0cb9424f292a17175c6f0fa677c61&",
-          "contentType": "image/png"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1563582172990799953",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@916701836138917928>  đã donate 54.321 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-24T15:57:19.993000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_20261024_220538_MB_Bank.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1563582172433223741/Screenshot_20261024_220538_MB_Bank.jpg?ex=6b294c5f&is=6b27fadf&hm=24262963e35d319b74468dd04ea34d1f39ff02a57bf7f56791eca35efed740bc&",
-          "contentType": "image/jpeg"
-        }
-      ],
       "embeds": []
     },
     {
@@ -1392,91 +1322,6 @@
       "timestamp": "2026-10-18T12:57:53.880000+00:00",
       "editedTimestamp": null,
       "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1560157547263037484",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1310533682037002260> đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-15T05:09:05.593000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_2026-10-15-12-08-17-582_vn.com.vng.zalopay.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1560157546927489034/Screenshot_2026-10-15-12-08-17-582_vn.com.vng.zalopay.jpg?ex=6b295d31&is=6b280bb1&hm=7cd72ab3197a5401f6d379d452f7ee23bcd43a11bb01963b1e7f2473ce18c296&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1560157274507444264",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@916978332925562930> đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-15T05:08:00.563000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_0837.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1560157274033356810/IMG_0837.png?ex=6b295cf0&is=6b280b70&hm=3171664f709cef836d57e64e6755088595115fe46f81448a385f4a5907580892&",
-          "contentType": "image/png"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1556530570396303442",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1084083502665969786>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-05T04:56:46.922000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "image0.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556530569204994048/image0.jpg?backend=b2&ex=6b295a4e&is=6b2808ce&hm=5a8f0291283fa76853f0d87ef43a2593f45285380b0913f0299964a72299d3ae&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1556529656507793468",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1417891215197732884> đã donate 10.479 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-05T04:53:09.034000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_4166.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556529655463284826/IMG_4166.jpg?backend=b2&ex=6b295974&is=6b2807f4&hm=83ae0ce0cc8efa183571693c7a76e80f6d46ad217e21dae9301e0a15f650c1e2&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1556526758998577182",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@970933461500190730>  đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member Dragonfyre Realms 🐉! 🥰",
-      "timestamp": "2026-10-05T04:41:38.214000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_0466.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1556526757643948043/IMG_0466.png?backend=b2&ex=6b2956c1&is=6b280541&hm=81d479a9d8596b705b9e7593894f871574a86ee10a875c62082e2d4d33087354&",
-          "contentType": "image/png"
-        }
-      ],
       "embeds": []
     },
     {
@@ -1579,39 +1424,6 @@
       "embeds": []
     },
     {
-      "id": "1545118402782429344",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@657940450522693632> đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Chị ! 🥰\n(Không có build giao dịch)",
-      "timestamp": "2026-09-03T17:08:54.135000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1544736571356487680",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@657940450522693632>  đã donate tổng 550.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Chị ! 🥰",
-      "timestamp": "2026-09-02T15:51:38.429000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_8819.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1544736569972228136/IMG_8819.png?ex=6b294b0a&is=6b27f98a&hm=6e2b440d7c2539daefe25cc25c2c464631312fde3b65696c4d1a86c72139e3c5&",
-          "contentType": "image/png"
-        },
-        {
-          "name": "Messenger_creation_0E994FEE-4CCB-4C5F-A03E-4AFB42DE14C0.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1544736570626547752/Messenger_creation_0E994FEE-4CCB-4C5F-A03E-4AFB42DE14C0.jpg?ex=6b294b0a&is=6b27f98a&hm=db35846062f666190f3649af29e559fab14e28b8f952b371e9f01d5d08afa765&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
       "id": "1541794664108130395",
       "channelId": "1537046771442786355",
       "category": "Sự kiện",
@@ -1633,17 +1445,17 @@
       "attachments": [
         {
           "name": "fire-jpg.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706676757856266/fire-jpg.jpg?ex=6b2979fb&is=6b28287b&hm=2eb6c16ec1640194f290cf0cb90ed66d974f8b3c581ae521aeacf6d319bdf3a9&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706676757856266/fire-jpg.jpg?ex=6b2b743b&is=6b2a22bb&hm=6c675b63d1d4e6eb6583ef7aeeb240d475df62f6141eeb1dac115cba04025e78&",
           "contentType": "image/jpeg"
         },
         {
           "name": "loot-jpg.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677148192838/loot-jpg.jpg?ex=6b2979fb&is=6b28287b&hm=8aa7d184e71259e91a76b750ea3774b3a5c6d1fd6fd42ae0b5ec2443d341b3d9&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677148192838/loot-jpg.jpg?ex=6b2b743b&is=6b2a22bb&hm=498025e3cda13cd9b44e41a1a4b9d7d0c6cfb4fa1ea82ab3a321bf38f66ab236&",
           "contentType": "image/jpeg"
         },
         {
           "name": "tacticalsurvivor-jpg.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677613502644/tacticalsurvivor-jpg.jpg?ex=6b2979fb&is=6b28287b&hm=c291f5e4c2a828bcd7c562ddd0651da521997c9821cd15c5af355df0bc92711e&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1541706677613502644/tacticalsurvivor-jpg.jpg?ex=6b2b743b&is=6b2a22bb&hm=a25d5c9ed852f734f7f872957cd8cae75273128fdb64d302fb8069ee371fd750&",
           "contentType": "image/jpeg"
         }
       ],
@@ -1661,204 +1473,6 @@
       "embeds": []
     },
     {
-      "id": "1540976537007030312",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1440921135381348442>  đã donate 30.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-23T06:50:36.382000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_2026-08-23-13-48-45-957_com.discord-edit.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1540976536277098589/Screenshot_2026-08-23-13-48-45-957_com.discord-edit.jpg?ex=6b2974fc&is=6b28237c&hm=82c2e32d38b75bf2135f1e5aebbe48491d1364415875167c0735a0d4e1addfc5&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1540919950091358268",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1489406816008929341>   đã donate 50.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-23T03:05:45.010000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_20260822_2222072_1787454194020edit.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1540919949596303410/Screenshot_20260822_2222072_1787454194020edit.jpg?ex=6b294048&is=6b27eec8&hm=1a0c68d621731ac0f9dc06317de94452e60debc0985c182e78ba723e8bf03975&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539867876738072667",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1290612080948543524>   đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-20T05:25:11.176000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_20260820-120945.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539867876297674873/Screenshot_20260820-120945.png?ex=6b2960f7&is=6b280f77&hm=cafd348cc4bf0cccae4b45cda6664ef35b1ddcc186e3a4d570572b03758b3dd6&",
-          "contentType": "image/png"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539610298183585833",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1507580157286944884>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-19T12:21:39.663000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_20260819_172300_vn_com_vng_zalopay_CashierWebActivity.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539610298200096788/Screenshot_20260819_172300_vn_com_vng_zalopay_CashierWebActivity.jpg?ex=6b2919d3&is=6b27c853&hm=203ea669b4a1c87ae958a5d54c66f8c0ef165252a6ade81b2470c2872eda5e8a&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539593602366443640",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1179557598404546642>  đã donate 20.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-19T11:15:19.070000+00:00",
-      "editedTimestamp": "2026-08-19T11:17:06.520000+00:00",
-      "attachments": [
-        {
-          "name": "1787137748180.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539593601871253555/1787137748180.jpg?ex=6b29b306&is=6b286186&hm=a0b23e557f81a56d341b4d4fd46e8e2879c6104dc34bb9b5c67445197fa7f05a&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539577175634743336",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1179557598404546642> đã donate 2.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-19T10:10:02.632000+00:00",
-      "editedTimestamp": "2026-08-19T10:10:17.630000+00:00",
-      "attachments": [
-        {
-          "name": "1787133928887.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539577175215181844/1787133928887.jpg?ex=6b29a3ba&is=6b28523a&hm=57f46be4525d5b5b385f037de54106dc99f0163951318d277b8c767c92490309&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539521376560480306",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@591631506800115724>     đã donate 36.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-19T06:28:19.096000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "BIDV_1787118187140.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539521376103440424/BIDV_1787118187140.jpg?ex=6b296fc2&is=6b281e42&hm=3818117cfd864fb44b1c1398d85f5d0282cfd90938d6b6366ebf495538bc43c4&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539172225716977705",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@721362687379898429>    đã donate 15.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-18T07:20:55.048000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_20260818_071324_MB_Bank.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539172225117196318/Screenshot_20260818_071324_MB_Bank.jpg?ex=6b297c16&is=6b282a96&hm=1cda005a81df6500fd97fa0066d2ec6e9bc2d7ebcd4aefc14c3b2e13d43484a2&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539164957885730919",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@510388831820840961>   đã donate 18.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-18T06:52:02.262000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Screenshot_2026-08-18-07-24-16-240_com.mbmobile.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539164957768163328/Screenshot_2026-08-18-07-24-16-240_com.mbmobile.jpg?ex=6b297552&is=6b2823d2&hm=6774ab9d41c30aafd5f9f9fb47f1e39415fcb8b60311e7f0cd307d79567c1ffc&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539164750691438664",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "",
-      "timestamp": "2026-08-18T06:51:12.863000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "Agribank_transferTue_Aug_18_07_41_49_GMT07_00_2026.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1539164750217486426/Agribank_transferTue_Aug_18_07_41_49_GMT07_00_2026.jpg?ex=6b297520&is=6b2823a0&hm=4ab172fb2d63688600cac6cb3f1192d56b1ec73f17dd7b99d0c8e8f02b11f473&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
-    },
-    {
-      "id": "1539164668310982696",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1083679019641356348>   đã donate 5.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-18T06:50:53.222000+00:00",
-      "editedTimestamp": "2026-08-18T06:51:01.252000+00:00",
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1538977091838677113",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@884360674141175818>   đã donate 2.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của Member! 🥰",
-      "timestamp": "2026-08-17T18:25:31.506000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_1381.png",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1538977091431960636/IMG_1381.png?ex=6b296f1b&is=6b281d9b&hm=d8137b3832a31824c19c99fb0a0cef9d4ded30edc5f46f3e4c840c3a30375697&",
-          "contentType": "image/png"
-        }
-      ],
-      "embeds": []
-    },
-    {
       "id": "1538116376810496082",
       "channelId": "1537046771442786355",
       "category": "Sự kiện",
@@ -1868,34 +1482,6 @@
       "editedTimestamp": null,
       "attachments": [],
       "embeds": []
-    },
-    {
-      "id": "1530222232998252656",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "❤️ Cảm ơn <@1280548978206707810>  đã donate 10.000 VNĐ để hỗ trợ chi phí duy trì server.\nMọi khoản donate đều hoàn toàn tự nguyện và sẽ được dùng để nâng cấp, duy trì server cũng như mang lại trải nghiệm tốt hơn cho mọi người.\nXin chân thành cảm ơn sự ủng hộ của ôg! 🥰",
-      "timestamp": "2026-07-24T14:36:50.501000+00:00",
-      "editedTimestamp": "2026-07-24T14:36:55.891000+00:00",
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1530222128735977644",
-      "channelId": "1530221890147192842",
-      "category": "Cập nhật cửa hàng",
-      "author": "KingJar",
-      "content": "",
-      "timestamp": "2026-07-24T14:36:25.643000+00:00",
-      "editedTimestamp": null,
-      "attachments": [
-        {
-          "name": "IMG_20260724_212621_1784903326282edit.jpg",
-          "url": "https://cdn.discordapp.com/attachments/1530221890147192842/1530222128467808346/IMG_20260724_212621_1784903326282edit.jpg?ex=6b293969&is=6b27e7e9&hm=3b50f979f28cecd750aafd0c204dda40f1df7acb31e810f450095e386d505fd8&",
-          "contentType": "image/jpeg"
-        }
-      ],
-      "embeds": []
     }
   ]
-}
+}\n
