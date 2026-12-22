@@ -1,0 +1,28 @@
+[package]
+name = "cobblemon-smp-launcher"
+version = "0.2.1"
+description = "Cobblemon SMP Launcher desktop application"
+authors = ["Cobblemon SMP", "FoxStudio"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "cobblemon_smp_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+sha1 = "0.10"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }

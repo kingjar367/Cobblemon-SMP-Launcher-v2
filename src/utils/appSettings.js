@@ -43,6 +43,8 @@
 
 
 
+import { isTauri, tauriInvoke } from './desktopBridge'
+
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
 const LOCAL_STORAGE_KEY = 'cobblemon_smp_settings'
@@ -53,11 +55,11 @@ export const DEFAULT_SETTINGS = {
   showLogWindow:        true,
   dataSyncEnabled:      true,
   discordRPC:           false,
+  starTrail:            true,
   boostMode:            false,
   bigCoreMode:          false,
   borderRadius:         12,
   borderColor:          'rgba(255,255,255,0.08)',
-  starTrail:            true,
   theme:                'default',
   agreedTos:            false,
   agreedPrivacy:        false,
@@ -126,12 +128,25 @@ export async function loadAppSettings() {
     }
   }
 
+  if (isTauri) {
+    try {
+      const remote = await tauriInvoke('get_settings')
+      return mergeStoredSettings(remote, local)
+    } catch {
+      return mergeStoredSettings(local, {})
+    }
+  }
+
   return sanitizeSettings(local)
 }
 
 export async function isInitialSetupRequired() {
   if (isElectron) {
     try { return await window.electronAPI.isInitialSetupRequired() } catch { return false }
+  }
+
+  if (isTauri) {
+    try { return await tauriInvoke('is_initial_setup_required') } catch { return false }
   }
 
   return readLocalSettingsRaw().initialSetupCompleted !== true
@@ -144,6 +159,12 @@ export async function saveAppSettings(settings) {
 
   if (isElectron) {
     try { await window.electronAPI.saveSettings(safe) } catch {
+      return safe
+    }
+  }
+
+  if (isTauri) {
+    try { await tauriInvoke('save_settings', { patch: safe }) } catch {
       return safe
     }
   }
@@ -170,4 +191,4 @@ export function applyAppSettings(settings) {
   const theme = safe.theme || 'default'
   document.documentElement.setAttribute('data-theme', theme)
 }
-
+194

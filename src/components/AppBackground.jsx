@@ -1,5 +1,5 @@
 /**
- * Cobblemon SMP — Minecraft Launcher
+ * Cobblemon SMP â€” Minecraft Launcher
  * Created by FoxStudio. AI-assisted development.
  *
  * Based on FoxStudio's MIT-licensed launcher; see LICENSE.
@@ -20,7 +20,7 @@ export default function AppBackground() {
 
   useEffect(() => {
     let cancelled = false
-    window.electronAPI.getBackgroundPath?.()
+    window.electronAPI?.getBackgroundPath?.()
       .then(path => {
         if (cancelled || !path) return
         setSrc(`cobblemon-bg://local?path=${encodeURIComponent(path)}`)

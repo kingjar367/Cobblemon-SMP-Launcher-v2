@@ -4,6 +4,7 @@ dist/
 dist-ssr/
 dist-electron/
 release-files/
+src-tauri/target/
 
 # Local environment and credentials
 .env
@@ -29,3 +30,6 @@ npm-debug.log*
 # Local launcher data
 modpack_demo/
 *.mp4
+
+# Local Fabric client cache
+.fabric/

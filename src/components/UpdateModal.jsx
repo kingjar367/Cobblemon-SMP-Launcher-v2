@@ -13,6 +13,9 @@
  */
 
 import { useEffect, useState } from 'react'
+import { check } from '@tauri-apps/plugin-updater'
+import { relaunch } from '@tauri-apps/plugin-process'
+import { isTauri, tauriInvoke } from '../utils/desktopBridge'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
@@ -27,6 +30,52 @@ export default function UpdateModal() {
   const [dismissed, setDismissed] = useState(false)
 
   useEffect(() => {
+    if (isTauri) {
+      if (import.meta.env.DEV) return
+      let cancelled = false
+      ;(async () => {
+        const settings = await tauriInvoke('get_settings').catch(() => null)
+        if (cancelled || settings?.autoCheckUpdate === false) return
+        const update = await check()
+        if (!update || cancelled) return
+        setState({
+          phase: 'downloading',
+          update: { latest: update.version },
+          percent: 0,
+          downloaded: 0,
+          total: 0,
+          log: `Đang cập nhật Cobblemon SMP Launcher lên v${update.version}...`,
+        })
+        let downloaded = 0
+        let total = 0
+        await update.downloadAndInstall(event => {
+          if (event.event === 'Started') {
+            total = event.data.contentLength || 0
+            downloaded = 0
+          } else if (event.event === 'Progress') {
+            downloaded += event.data.chunkLength
+          }
+          if (!cancelled) {
+            setState(current => current ? {
+              ...current,
+              downloaded,
+              total,
+              percent: total ? Math.min(100, Math.round(downloaded / total * 100)) : 0,
+            } : current)
+          }
+        })
+        if (!cancelled) {
+          setState(current => current ? { ...current, phase: 'ready', percent: 100, log: 'Đã cài bản cập nhật. Launcher đang khởi động lại...' } : current)
+          await relaunch()
+        }
+      })().catch(error => {
+        if (!cancelled) {
+          console.warn('[Tauri updater] Cập nhật thất bại:', error)
+          setState(current => current ? { ...current, phase: 'error', log: `Cập nhật launcher thất bại: ${error?.message || error}` } : current)
+        }
+      })
+      return () => { cancelled = true }
+    }
     if (!isElectron || !window.electronAPI.checkUpdate) return
     let cancelled = false
     let unsub = null

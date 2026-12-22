@@ -153,7 +153,7 @@ jobs:
               return entry.isDirectory() ? walk(full) : [full];
             });
             const filePaths = walk('release-files');
-            const installerPath = filePaths.find(file => /setup\\.exe$/i.test(file));
+            const installerPath = filePaths.find(file => /setup\.exe$/i.test(file));
             const installerName = installerPath ? path.basename(installerPath) : undefined;
             if (!installerName) throw new Error('NSIS setup.exe missing from release artifact.');
             const signatureName = `${installerName}.sig`;
@@ -194,7 +194,7 @@ jobs:
             } catch (error) {
               if (error.status !== 404) throw error;
             }
-            const content = Buffer.from(`${JSON.stringify(manifest, null, 2)}\\n`).toString('base64');
+            const content = Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`).toString('base64');
             await github.rest.repos.createOrUpdateFileContents({
               owner: context.repo.owner,
               repo: context.repo.repo,

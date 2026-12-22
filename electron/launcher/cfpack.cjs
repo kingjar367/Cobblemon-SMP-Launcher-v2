@@ -25,7 +25,7 @@ const { downloadFile } = require('./dataSync.cjs')
 const { PACK_GITHUB_REPOSITORY, PACK_GITHUB_ASSET_PREFIX } = require('./launcherConfig.cjs')
 const GITHUB_API = 'https://api.github.com'
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
-const USER_AGENT = 'VinaMC-Launcher'
+const USER_AGENT = 'CobblemonSMP-Launcher'
 const CF_API_BASE = 'https://api.curseforge.com/v1'
 const CF_PROXY_BASE = 'https://api.curse.tools/v1/cf'
 const CF_API_KEY = process.env.CF_API_KEY || ''
@@ -178,11 +178,12 @@ async function getLatestPackFile() {
   if (!PACK_GITHUB_REPOSITORY || !/^[\w.-]+\/[\w.-]+$/.test(PACK_GITHUB_REPOSITORY)) {
     throw new Error('Chưa cấu hình GitHub repository phân phối modpack hợp lệ.')
   }
-  const release = await githubJson(`${GITHUB_API}/repos/${PACK_GITHUB_REPOSITORY}/releases/latest`)
-  if (release.draft || release.prerelease) throw new Error('GitHub Release mới nhất đang là bản nháp hoặc prerelease; không dùng để cập nhật tự động.')
-  const prefix = PACK_GITHUB_ASSET_PREFIX || 'Cobblemon-SMP-VinaMC-'
-  const asset = (release.assets || []).find(item => item.name.startsWith(prefix) && item.name.toLowerCase().endsWith('.zip'))
-  if (!asset) throw new Error(`Release ${release.tag_name} không có ZIP modpack bắt đầu bằng ${prefix}`)
+  const releases = await githubJson(`${GITHUB_API}/repos/${PACK_GITHUB_REPOSITORY}/releases?per_page=100`)
+  const prefixes = [...new Set([PACK_GITHUB_ASSET_PREFIX, 'Cobblemon SMP-'].filter(Boolean))]
+  const release = releases.find(item => !item.draft && !item.prerelease && (item.assets || []).some(asset => prefixes.some(prefix => asset.name.startsWith(prefix)) && asset.name.toLowerCase().endsWith('.zip')))
+  if (!release) throw new Error('GitHub chưa có stable Release chứa ZIP modpack Cobblemon SMP.')
+  const asset = (release.assets || []).find(item => prefixes.some(prefix => item.name.startsWith(prefix)) && item.name.toLowerCase().endsWith('.zip'))
+  if (!asset) throw new Error(`Release ${release.tag_name} không có ZIP modpack theo một trong các tiền tố: ${prefixes.join(', ')}`)
   const digest = String(asset.digest || '')
   if (!/^sha256:[a-f0-9]{64}$/i.test(digest)) throw new Error('GitHub Release asset chưa có SHA-256 hợp lệ. Hãy tạo lại release asset hoặc cập nhật launcher sau khi có checksum.')
   return { fileId: String(asset.id), fileName: asset.name, tag: release.tag_name, downloadUrl: asset.browser_download_url, sha256: digest.slice(7).toLowerCase(), size: asset.size }

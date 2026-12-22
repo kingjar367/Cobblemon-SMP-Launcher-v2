@@ -25,6 +25,7 @@ import ProfileFilesModal from './ProfileFilesModal'
 import AppBackground from './AppBackground'
 import PlayerHead from './ui/PlayerHead'
 import { offlineUUID } from '../utils/offlineUUID'
+import { isTauri, tauriInvoke, tauriListen, openExternal } from '../utils/desktopBridge'
 import vanillaIcon from '../assets/loader/vanilla.png'
 import fabricIcon from '../assets/loader/fabric.png'
 import forgeIcon from '../assets/loader/forge.png'
@@ -119,6 +120,47 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   const initLoaded = useRef(false)
   const usernameRef = useRef(null)
 
+  useEffect(() => {
+    if (!isTauri) return
+    let disposed = false
+    let unlisten = null
+    tauriListen('launcher:progress', data => {
+      if (!String(data?.phase || '').startsWith('modpack-')) return
+      const phaseLabels = {
+        'modpack-check': 'Kiểm tra GitHub Release',
+        'modpack-verify': 'Xác minh modpack hiện có',
+        'modpack-delta-index': 'Đối chiếu phiên bản cũ và mới',
+        'modpack-zip-download': 'Tải gói modpack',
+        'modpack-download': 'Tải modpack và mods',
+        'modpack-delta-download': 'Chỉ tải tệp thay đổi',
+        'modpack-resolve': 'Lấy link dependency',
+        'modpack-extract': 'Giải nén dữ liệu',
+        'modpack-apply': 'Áp dụng modpack an toàn',
+        'modpack-final-verify': 'Xác minh SHA-256 sau cài đặt',
+        'modpack-done': 'Hoàn tất',
+      }
+      setDSync(prev => ({
+        ...(prev || {}),
+        active: data.phase !== 'modpack-done',
+        closing: false,
+        phase: data.phase,
+        item: phaseLabels[data.phase] || 'Cài đặt modpack',
+        percent: Math.max(prev?.percent ?? 0, data.percent ?? 0),
+        log: data.log || '',
+        detail: data.log || '',
+        doneFiles: data.doneFiles ?? 0,
+        totalFiles: data.totalFiles ?? 0,
+      }))
+    }).then(fn => {
+      if (disposed) fn?.()
+      else unlisten = fn
+    }).catch(error => console.error('[Tauri modpack progress]', error))
+    return () => {
+      disposed = true
+      unlisten?.()
+    }
+  }, [])
+
   
   useEffect(() => {
     if (selectedAccount?.username) setUsernameInput(selectedAccount.username)
@@ -126,6 +168,20 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
   
   useEffect(() => {
+    if (isTauri) {
+      let cancelled = false
+      const poll = async () => {
+        try {
+          const status = await tauriInvoke('get_server_status')
+          if (!cancelled) setServerStatus(status || { error: 'Không nhận được trạng thái máy chủ.' })
+        } catch (error) {
+          if (!cancelled) setServerStatus({ error: error?.message || 'Không thể kiểm tra máy chủ.' })
+        }
+      }
+      poll()
+      const id = setInterval(poll, 30000)
+      return () => { cancelled = true; clearInterval(id) }
+    }
     if (!isElectron || !window.electronAPI.getServerStatus) return
     let cancelled = false
     const poll = () => {
@@ -298,8 +354,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   }, [profiles])
 
   useEffect(() => {
-    if (!isElectron) return
-    window.electronAPI.getProfiles().then(data => {
+    const loadProfiles = isElectron
+      ? window.electronAPI.getProfiles()
+      : isTauri ? tauriInvoke('get_profiles') : Promise.resolve(null)
+    loadProfiles.then(data => {
+      if (!data) return
       if (!initLoaded.current) {
         setProfiles(data.profiles || [])
         initLoaded.current = true
@@ -321,9 +380,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         }
         return prev
       })
-    } else if (isElectron) {
+    } else if (isElectron || isTauri) {
       try {
-        const data = await window.electronAPI.getProfiles()
+        const data = isElectron
+          ? await window.electronAPI.getProfiles()
+          : await tauriInvoke('get_profiles')
         setProfiles(data.profiles || [])
       } catch {}
     }
@@ -396,12 +457,37 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       await selectAccount(accId)
     }
 
-    syncThenLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'vinamc.net:25565', accId)
+    syncThenLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'mineclubvn.com', accId)
   }
 
   
   async function syncThenLaunch(profileId, ramMb, profileName, accountName, serverAddress, accId) {
     let packReady = packReadyRef.current
+    if (isTauri) {
+      const profile = profiles.find(item => item.id === (profileId || currentProfile?.id)) || currentProfile
+      if (!profile?.instancePath) {
+        setDlError({ type: 'data', message: 'Không tìm thấy thư mục instance Cobblemon SMP.' })
+        return
+      }
+      setDSync({ active: true, closing: false, phase: 'check', item: 'Xác minh modpack', percent: 0, log: 'Đang kiểm tra tính toàn vẹn modpack...' })
+      try {
+        const installation = await tauriInvoke('install_github_modpack', { instancePath: profile.instancePath })
+        if (!installation?.version || !Number.isInteger(installation.installedFiles) || installation.installedFiles < 1) {
+          throw new Error('Backend không xác nhận được kết quả cài đặt modpack')
+        }
+        packReady = true
+        packReadyRef.current = true
+        setDSync(prev => prev ? { ...prev, phase: 'done', item: 'Modpack hợp lệ', percent: 100, log: `Đã xác minh ${installation.installedFiles} tệp (${installation.version})` } : prev)
+      } catch (error) {
+        packReadyRef.current = false
+        const message = error?.message || String(error)
+        setDSync(prev => prev ? { ...prev, phase: 'error', item: 'Không thể cài modpack', percent: 0, log: message } : prev)
+        setDlError({ type: 'data', message })
+        return
+      } finally {
+        setTimeout(() => setDSync(prev => prev ? { ...prev, active: false, closing: false } : prev), 700)
+      }
+    }
     if (isElectron && window.electronAPI.runDataSync && dataUpdate) {
       setDSync({ active: true, closing: false, phase: 'check', item: 'Kiểm tra cập nhật', percent: 0, log: 'Có bản cập nhật — đang tải về temp...' })
       const res = await window.electronAPI.runDataSync().catch(() => null)
@@ -567,7 +653,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   const taskStatus = preDl?.active
     ? { kind: 'preDl', title: preDl.phase === 'done' ? 'Hoàn tất tải tài nguyên' : 'Đang tải tài nguyên', log: preDl.log, item: preDl.item, percent: preDl.percent, eta: preDl.eta }
     : dSync?.active
-      ? { kind: 'dSync', title: dSync.phase === 'done' ? 'Hoàn tất đồng bộ dữ liệu' : 'Đồng bộ dữ liệu server', log: dSync.log, item: dSync.item, percent: dSync.percent, downloaded: dSync.downloaded, total: dSync.total, speed: dSync.speed, phase: dSync.phase }
+      ? { kind: 'dSync', title: dSync.phase === 'done' ? 'Hoàn tất đồng bộ dữ liệu' : 'Đồng bộ dữ liệu server', log: dSync.log, detail: dSync.detail, item: dSync.item, percent: dSync.percent, downloaded: dSync.downloaded, total: dSync.total, speed: dSync.speed, phase: dSync.phase, doneFiles: dSync.doneFiles, totalFiles: dSync.totalFiles }
       : repair?.active
         ? { kind: 'repair', title: repair.phase === 'done' ? 'Sửa chữa hoàn tất' : 'Đang sửa chữa profile', log: repair.log, item: repair.item, percent: repair.percent, downloaded: repair.downloaded, total: repair.total, speed: repair.speed, phase: repair.phase }
         : null
@@ -685,9 +771,9 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             <p className="text-[10px] text-white/35 mt-2">Tên Minecraft từ 3–16 ký tự, chỉ gồm chữ, số và dấu gạch dưới.</p>
           </section>
           <section className="w-full rounded-2xl blur-glass bg-black/25 backdrop-blur-md border border-white/10 p-5">
-            <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.18em] text-amber-300/70 font-bold">Kết nối máy chủ</p><h2 className="text-lg font-bold text-white mt-1">VinaMC Network</h2></div><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/></div>
-            <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">Địa chỉ máy chủ</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">vinamc.net</p></div>
-            <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => window.electronAPI?.openExternal?.('https://beacons.ai/kingjar')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => window.electronAPI?.openExternal?.('https://www.vinamc.net/')} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Trang VinaMC</button></div>
+            <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.18em] text-amber-300/70 font-bold">Kết nối máy chủ</p><h2 className="text-lg font-bold text-white mt-1">COBBLEMON SMP</h2></div><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/></div>
+            <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">IP chính</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">mineclubvn.com</p><p className="text-[10px] text-white/40 mt-3">IP dự phòng</p><p className="text-sm font-mono font-semibold tracking-wide text-white/80 mt-1">r9-2.ivnbyte.com:23043</p></div>
+            <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => openExternal('https://beacons.ai/kingjar').catch(error => setDlError({ type: 'data', message: `Không mở được Discord cộng đồng: ${error?.message || error}` }))} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => openExternal('https://mineclubvn.com/').catch(error => setDlError({ type: 'data', message: `Không mở được website máy chủ: ${error?.message || error}` }))} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Website máy chủ</button></div>
           </section>
           </div>
         </div>
@@ -715,7 +801,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 mt-1">
-              <span className="text-[10px] text-white/65 truncate">{taskStatus.item || taskStatus.log || 'Đang xử lý...'}</span>
+              <span className="text-[10px] text-white/65 truncate">{taskStatus.detail || taskStatus.item || taskStatus.log || 'Đang xử lý...'}</span>
               {taskStatus.eta && <span className="text-[10px] text-white/45 flex-shrink-0">Còn {taskStatus.eta}</span>}
               {taskStatus.downloaded != null && taskStatus.total != null && (
                 <span className="text-[10px] text-white/45 font-mono flex-shrink-0">{fmtBytes(taskStatus.downloaded)} / {fmtBytes(taskStatus.total)}</span>
@@ -836,7 +922,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                           </span>
                         </div>
                         <span className="text-left leading-tight">
-                          <span className="block text-xs font-bold text-white">Đang tải...</span>
+                          <span className="block text-xs font-bold text-white">Đang đồng bộ...</span>
                           {overallEta && <span className="block text-[10px] text-white/60">còn {overallEta}</span>}
                         </span>
                       </>

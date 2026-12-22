@@ -14,6 +14,7 @@
 
 import { useState } from 'react'
 import { useLang } from '../i18n/LangProvider'
+import { isTauri, tauriInvoke } from '../utils/desktopBridge'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
@@ -24,17 +25,21 @@ export default function CloseModal({ onClose }) {
   function saveBehavior(behavior) {
     if (remember && isElectron) {
       window.electronAPI.saveSettings({ closeBehavior: behavior })
+    } else if (remember && isTauri) {
+      tauriInvoke('save_settings', { patch: { closeBehavior: behavior } }).catch(console.error)
     }
   }
 
   function handleQuit() {
     saveBehavior('quit')
     if (isElectron) window.electronAPI.quitApp()
+    else if (isTauri) tauriInvoke('quit_app').catch(console.error)
   }
 
   function handleTray() {
-    saveBehavior('tray')
+    saveBehavior(isTauri ? 'quit' : 'tray')
     if (isElectron) window.electronAPI.closeWindow()
+    else if (isTauri) tauriInvoke('close_window').catch(console.error)
   }
 
   return (
@@ -62,7 +67,7 @@ export default function CloseModal({ onClose }) {
             onClick={handleTray}
             className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 bg-white/10 hover:bg-white/20 text-white/80 hover:text-white"
           >
-            {t('dialog.close.tray')}
+            {isTauri ? 'Đóng launcher' : t('dialog.close.tray')}
           </button>
         </div>
 

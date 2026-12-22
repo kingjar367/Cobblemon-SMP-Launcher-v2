@@ -1,8 +1,8 @@
 {
   "name": "cobblemon-smp-launcher",
   "private": true,
-  "version": "0.1.0",
-  "description": "Launcher tiếng Việt dành riêng cho máy chủ Cobblemon SMP",
+  "version": "0.2.1",
+  "description": "Launcher tiáº¿ng Viá»‡t dĂ nh riĂªng cho mĂ¡y chá»§ Cobblemon SMP",
   "author": "Cobblemon SMP",
   "type": "module",
   "main": "electron/main.cjs",
@@ -11,6 +11,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
     "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
     "electron:build": "npm run build && electron-builder",
     "gen:icon": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-cobblemon-icon.ps1",
@@ -19,11 +22,19 @@
     "postinstall": "node scripts/gen-app-secret.cjs"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "adm-zip": "^0.5.17",
     "discord-rpc": "^4.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@heroicons/react": "^2.2.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.0",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -36,19 +47,16 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
     "rcedit": "^5.0.2",
-    "vite": "^8.0.10",
-    "wait-on": "^9.0.5",
-    "@heroicons/react": "^2.2.0",
-    "@phosphor-icons/react": "^2.1.10",
-    "@tailwindcss/vite": "^4.3.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "vite": "^8.0.10",
+    "wait-on": "^9.0.5"
   },
   "build": {
     "appId": "com.kingjar.cobblemonsmp.launcher",
     "productName": "Cobblemon SMP Launcher",
-    "copyright": "Copyright © 2026 Cobblemon SMP Launcher contributors; portions © FoxStudio",
+    "copyright": "Copyright Â© 2026 Cobblemon SMP Launcher contributors; portions Â© FoxStudio",
     "asar": true,
     "directories": {
       "output": "dist-electron",

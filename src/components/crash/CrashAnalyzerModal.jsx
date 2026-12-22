@@ -295,7 +295,7 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
 
   if (!crashData) return null
 
-  const { gameVersion, loader, profileName, exitCode } = crashData
+  const { gameVersion, loader, profileName, exitCode, logPath } = crashData
 
   const crashType  = analyzeCrash(logs, loader, exitCode)
   const isFabric   = crashType === 'fabric_incompatible'
@@ -425,11 +425,11 @@ export default function CrashAnalyzerModal({ crashData, onClose }) {
 
         {}
         <div className="flex-shrink-0 flex items-center justify-between px-6 py-3.5 border-t border-white/5 bg-black/20">
-          {crashType === 'out_of_memory' ? (
-            <p className="text-xs text-amber-400/60">Tăng RAM trong Profile Settings → General</p>
-          ) : (
-            <p className="text-xs text-white/25">{t('crash.viewLog')}</p>
-          )}
+          <div className="min-w-0 pr-3">
+            {crashType === 'out_of_memory' && <p className="text-xs text-amber-400/60">Tăng RAM trong Profile Settings → General</p>}
+            {logPath && <p className="text-[10px] text-white/35 break-all">Log đầy đủ: {logPath}</p>}
+            {!logPath && crashType !== 'out_of_memory' && <p className="text-xs text-white/25">{t('crash.viewLog')}</p>}
+          </div>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-white/8 border border-white/10 text-white/60 hover:bg-white/12 hover:text-white/80 transition-all"

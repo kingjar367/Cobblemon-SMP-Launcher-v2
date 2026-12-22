@@ -1,14 +1,14 @@
-# VinaMC Modpack Distribution via GitHub Releases
+# Cobblemon SMP Modpack Distribution via GitHub Releases
 
 The launcher checks the latest **published, non-prerelease** release in
 `kingjar367/Cobblemon-SMP-Launcher-v2` and selects the first ZIP asset whose name
-starts with `Cobblemon-SMP-VinaMC-`.
+starts with `Cobblemon-SMP-` (legacy VinaMC-named assets remain accepted for upgrade compatibility).
 
 ## Release asset contract
 
 - Use a stable tag such as `v7.0.0`.
 - Attach exactly one client modpack ZIP named, for example,
-  `Cobblemon-SMP-VinaMC-7.0.0.zip`.
+  `Cobblemon-SMP-7.0.0.zip`.
 - Publish the release (do not leave it as a draft or prerelease).
 - GitHub's Releases API must expose a `sha256:<64 hex characters>` digest for
   the ZIP asset. The launcher refuses to install an asset without this digest

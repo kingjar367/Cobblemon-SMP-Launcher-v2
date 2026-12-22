@@ -14,6 +14,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { getFileExt } from '../utils/fileExt'
+import { isTauri, tauriInvoke } from '../utils/desktopBridge'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
@@ -61,7 +62,9 @@ export default function ProfileFilesModal({ profile, onClose }) {
     setLoading(true)
     setSelected({})
     try {
-      const r = await window.electronAPI.profileListDirFull(profile.id, '')
+      const r = isTauri
+        ? await tauriInvoke('profile_list_dir_full', { profileId: profile.id, subPath: '' })
+        : await window.electronAPI.profileListDirFull(profile.id, '')
       const list = r?.ok ? (r.entries || []) : []
       setEntries(list)
       setCurrentPath('')
@@ -78,11 +81,13 @@ export default function ProfileFilesModal({ profile, onClose }) {
   }
 
   const loadDir = useCallback(async (subPath = '') => {
-    if (!isElectron || !profile?.id) return
+    if ((!isElectron && !isTauri) || !profile?.id) return
     setLoading(true)
     setSelected({})
     try {
-      const r = await window.electronAPI.profileListDirFull(profile.id, subPath)
+      const r = isTauri
+        ? await tauriInvoke('profile_list_dir_full', { profileId: profile.id, subPath })
+        : await window.electronAPI.profileListDirFull(profile.id, subPath)
       setEntries(r?.ok ? (r.entries || []) : [])
       setCurrentPath(subPath)
     } finally {
@@ -91,6 +96,8 @@ export default function ProfileFilesModal({ profile, onClose }) {
   }, [profile?.id])
 
   useEffect(() => {
+    // Loading an external directory is an effect; loadDir updates the loading indicator before awaiting IPC.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDir('')
   }, [loadDir])
 
@@ -104,7 +111,8 @@ export default function ProfileFilesModal({ profile, onClose }) {
     const targets = entries.filter(e => selected[e.path])
     if (!targets.length) return
     for (const t of targets) {
-      await window.electronAPI.profileDeletePath(profile.id, t.path)
+      if (isTauri) await tauriInvoke('profile_delete_path', { profileId: profile.id, subPath: t.path })
+      else await window.electronAPI.profileDeletePath(profile.id, t.path)
     }
     loadDir(currentPath)
   }
@@ -112,6 +120,11 @@ export default function ProfileFilesModal({ profile, onClose }) {
   function onDrop(e) {
     e.preventDefault()
     setDragging(false)
+    if (isTauri) {
+      setDropToast('Tải file kéo-thả sẽ được hỗ trợ trong bản Tauri tiếp theo.')
+      setTimeout(() => setDropToast(''), 3000)
+      return
+    }
     const files = Array.from(e.dataTransfer?.files || [])
       .map(f => (window.electronAPI?.getFilePath ? window.electronAPI.getFilePath(f) : f.path))
       .filter(Boolean)
@@ -123,7 +136,6 @@ export default function ProfileFilesModal({ profile, onClose }) {
     setDropToast(`Đang tải ${files.length} file lên...`)
     window.electronAPI.profileUploadTo(profile.id, currentPath, files).then(r => {
       const okCount = (r?.results || []).filter(x => x.ok).length
-      const failCount = (r?.results || []).length - okCount
       if (okCount) {
         setDropToast(`Đã tải ${okCount} file thành công.`)
       } else {

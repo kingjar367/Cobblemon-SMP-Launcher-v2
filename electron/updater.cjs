@@ -20,14 +20,11 @@ const https = require('https')
 const fs = require('fs')
 const os = require('os')
 
-// Repository mã nguồn hiện ở chế độ riêng tư; không thể dùng làm nguồn cập nhật cho người chơi.
-const REPO = (process.env.COBBLEMON_LAUNCHER_RELEASE_REPO || '').replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '')
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
+const UPDATE_MANIFEST = 'https://raw.githubusercontent.com/kingjar367/Cobblemon-SMP-Launcher-v2/main/updates/stable/latest.json'
 
 function httpGetJson(url) {
   return new Promise((resolve, reject) => {
-    const headers = { 'User-Agent': 'Cobblemon-SMP-Launcher', Accept: 'application/vnd.github+json' }
-    if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`
+    const headers = { 'User-Agent': 'Cobblemon-SMP-Launcher', Accept: 'application/json' }
     const req = https.get(url, { headers }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume()
@@ -56,29 +53,23 @@ function compareVersions(a, b) {
   return 0
 }
 
-async function getLatestRelease() {
-  if (!REPO) throw new Error('Chưa cấu hình kho phát hành launcher công khai.')
-  return httpGetJson(`https://api.github.com/repos/${REPO}/releases/latest`)
-}
-
 async function checkUpdate() {
   if (process.platform !== 'win32') return { ok: true, supported: false }
-  if (!REPO) return { ok: true, supported: false, reason: 'Chưa cấu hình kho phát hành công khai.' }
   try {
-    const release = await getLatestRelease()
+    const release = await httpGetJson(UPDATE_MANIFEST)
     const current = app.getVersion() || '0.0.0'
-    const latest = String(release.tag_name || '').replace(/^v/i, '')
-    const asset = (release.assets || []).find(a => /Setup.*\.exe$/i.test(a.name))
+    const latest = String(release.version || '').replace(/^v/i, '')
+    const assetUrl = release.installer_url
     const hasUpdate = compareVersions(latest, current) > 0
     return {
       ok: true,
-      supported: true,
+      supported: Boolean(assetUrl),
       hasUpdate,
       current,
       latest,
-      assetName: asset?.name,
-      assetSize: asset?.size,
-      assetUrl: asset?.browser_download_url,
+      assetName: assetUrl ? 'Cobblemon SMP Launcher installer' : undefined,
+      assetSize: release.installer_size,
+      assetUrl,
     }
   } catch (e) {
     return { ok: false, error: e.message }
@@ -88,7 +79,6 @@ async function checkUpdate() {
 function downloadFile(url, destPath, onProgress) {
   return new Promise((resolve, reject) => {
     const headers = { 'User-Agent': 'Cobblemon-SMP-Launcher', Accept: 'application/octet-stream' }
-    if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`
     const req = https.get(url, { headers }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume()
@@ -123,10 +113,19 @@ async function downloadUpdateToTemp(url, onProgress) {
   return dest
 }
 
+function getInstallerArgs(executablePath = process.execPath) {
+  // Electron and Tauri use different default NSIS install directories on
+  // Windows. Pass the current Electron install directory explicitly so the
+  // Tauri migration installer replaces this installation instead of creating
+  // a second launcher beside it. NSIS requires /D=... to be the final argument.
+  const installDir = path.dirname(executablePath)
+  return ['/S', `/D=${installDir}`]
+}
+
 function installUpdate(installerPath) {
   const { spawn } = require('child_process')
-  const child = spawn(installerPath, [], { detached: true, stdio: 'ignore' })
+  const child = spawn(installerPath, getInstallerArgs(), { detached: true, stdio: 'ignore', windowsHide: true })
   child.unref()
 }
 
-module.exports = { checkUpdate, downloadUpdateToTemp, installUpdate }
+module.exports = { checkUpdate, downloadUpdateToTemp, getInstallerArgs, installUpdate }

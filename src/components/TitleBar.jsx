@@ -46,6 +46,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Gear } from '@phosphor-icons/react'
 import { useAccounts } from '../hooks/useAccounts'
+import { isTauri, tauriInvoke } from '../utils/desktopBridge'
 import PlayerHead from './ui/PlayerHead'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
@@ -168,9 +169,11 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
   }, [notifOpen])
 
   useEffect(() => {
-    if (!isElectron) return
-    window.electronAPI.getWindowState?.().then(state => setIsMaximized(!!state?.maximized)).catch(() => {})
-    return window.electronAPI.onWindowState?.(state => setIsMaximized(!!state?.maximized))
+    if (isElectron) {
+      window.electronAPI.getWindowState?.().then(state => setIsMaximized(!!state?.maximized)).catch(() => {})
+      return window.electronAPI.onWindowState?.(state => setIsMaximized(!!state?.maximized))
+    }
+    if (isTauri) tauriInvoke('get_window_state').then(setIsMaximized).catch(() => {})
   }, [])
 
   function handleAccept(fromUuid) {
@@ -180,9 +183,21 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
     setPending(p => p.filter(r => r.fromUuid !== fromUuid))
   }
 
-  const handleMinimize = () => isElectron && window.electronAPI.minimizeWindow()
-  const handleMaximize = () => isElectron && window.electronAPI.maximizeWindow()
-  const handleClose    = () => { if (isElectron) { if (onCloseRequest) onCloseRequest(); else window.electronAPI.closeWindow() } }
+  const handleMinimize = () => {
+    if (isElectron) window.electronAPI.minimizeWindow()
+    else if (isTauri) tauriInvoke('minimize_window').catch(console.error)
+  }
+  const handleMaximize = async () => {
+    if (isElectron) return window.electronAPI.maximizeWindow()
+    if (isTauri) {
+      try { setIsMaximized(await tauriInvoke('toggle_maximize_window')) } catch (error) { console.error(error) }
+    }
+  }
+  const handleClose = () => {
+    if (onCloseRequest) onCloseRequest()
+    else if (isElectron) window.electronAPI.closeWindow()
+    else if (isTauri) tauriInvoke('close_window').catch(console.error)
+  }
 
   const runningCount = instances.filter(i => i.state === 'running' || i.state === 'downloading').length
 
@@ -264,4 +279,4 @@ export default function TitleBar({ instances = [], onKillInstance, onCloseReques
     </>
   )
 }
-
+282

@@ -53,6 +53,7 @@ import TooltipProvider from './components/ui/TooltipProvider'
 import UpdateModal from './components/UpdateModal'
 import { AccountsProvider } from './hooks/useAccounts'
 import { loadAppSettings, applyAppSettings, isInitialSetupRequired } from './utils/appSettings'
+import { isTauri, tauriInvoke, tauriListen, launchTauriMinecraft } from './utils/desktopBridge'
 import { LangProvider } from './i18n/LangProvider'
 
 const SettingsPage = lazy(() => import('./components/settings/SettingsPage'))
@@ -89,6 +90,104 @@ function AppInner() {
   }, [])
 
   useEffect(() => {
+    if (isTauri) {
+      let disposed = false
+      let unlisteners = []
+      Promise.all([
+        tauriListen('launcher:progress', data => {
+          setProgress(data)
+          setActiveKey(currentKey => {
+            if (!currentKey) return currentKey
+            setInstances(prev => {
+              const next = new Map(prev)
+              const current = next.get(currentKey)
+              if (current) {
+                const logs = data.log ? [...(current.logs || []).slice(-1999), `[Launcher] ${data.log}`] : current.logs
+                next.set(currentKey, { ...current, progress: data, state: data.phase === 'error' ? 'error' : 'downloading', logs })
+              }
+              instancesRef.current = next
+              return next
+            })
+            return currentKey
+          })
+          if (data.phase === 'error') {
+            setLaunchState('error')
+            setLaunchError(data.error || data.log || 'Lỗi trong quá trình chuẩn bị Minecraft')
+          }
+        }),
+        tauriListen('game-log', line => {
+          const text = typeof line === 'string' ? line : String(line?.line || '')
+          if (!text) return
+          setActiveKey(currentKey => {
+            if (!currentKey) return currentKey
+            setInstances(prev => {
+              const next = new Map(prev)
+              const current = next.get(currentKey)
+              if (current) {
+                const logs = [...(current.logs || []).slice(-1999), text]
+                const launcherLogs = text.startsWith('[Launcher]')
+                  ? [...(current.launcherLogs || []).slice(-1999), text]
+                  : current.launcherLogs
+                next.set(currentKey, { ...current, logs, launcherLogs })
+              }
+              instancesRef.current = next
+              return next
+            })
+            return currentKey
+          })
+        }),
+        tauriListen('game-exited', result => {
+          const code = typeof result === 'number' ? result : Number(result?.code ?? -1)
+          const active = [...instancesRef.current.entries()].find(([, item]) =>
+            (item.state === 'running' || item.state === 'downloading')
+            && (!result?.pid || !item.pid || item.pid === result.pid)
+          )
+          if (active) {
+            const [key, item] = active
+            setInstances(prev => {
+              const next = new Map(prev)
+              const current = next.get(key)
+              if (current) next.set(key, { ...current, state: 'stopped', exitCode: code })
+              instancesRef.current = next
+              return next
+            })
+            if (code !== 0) {
+              setCrashData({
+                logs: result?.logs?.length ? result.logs : (item.logs || []),
+                profileId: item.profileId,
+                accountId: item.accountId || null,
+                instancePath: item.instancePath || null,
+                gameVersion: item.gameVersion || null,
+                loader: item.loader || null,
+                profileName: item.profileName || '',
+                exitCode: code,
+                logPath: result?.logPath || null,
+              })
+              setLaunchError(`Minecraft đã thoát với mã lỗi ${code}${result?.logPath ? ` · Log: ${result.logPath}` : ''}`)
+            }
+            setTimeout(() => setInstances(prev => {
+              const next = new Map(prev)
+              next.delete(key)
+              instancesRef.current = next
+              return next
+            }), 3000)
+          }
+          setLaunchState('idle')
+          setProgress(null)
+          setActiveKey(null)
+        }),
+      ]).then(unsubs => {
+        if (disposed) unsubs.forEach(unsub => unsub?.())
+        else unlisteners = unsubs
+      }).catch(error => {
+        console.error('[Tauri events] Không đăng ký được event:', error)
+      })
+      return () => {
+        disposed = true
+        unlisteners.forEach(unsub => unsub?.())
+      }
+    }
+
     if (!isElectron) return
 
     cleanupRef.current.forEach(fn => fn?.())
@@ -265,7 +364,7 @@ function AppInner() {
   }, [])
 
   const handleLaunch = useCallback(async (profileId, ramMb, profileName, accountName, serverAddress, accountId) => {
-    if (!isElectron) return
+    if (!isElectron && !isTauri) return
     setLaunchState('downloading')
     setLaunchError(null)
     setProgress({ phase: 'starting', log: 'Preparing...', percent: 0 })
@@ -285,15 +384,51 @@ function AppInner() {
       return next
     })
 
-    const result = await window.electronAPI.launchGame({ profileId, ramMb, serverAddress, accountId: aid })
-    if (result?.error) {
-      setLaunchError(result.error)
+    try {
+      if (isTauri) {
+        const [profilesData, accountsData] = await Promise.all([
+          tauriInvoke('get_profiles'),
+          tauriInvoke('get_accounts'),
+        ])
+        const profile = profilesData?.profiles?.find(item => item.id === profileId)
+        const account = accountsData?.accounts?.find(item => item.id === aid)
+        if (!profile) throw new Error('Không tìm thấy profile Cobblemon SMP')
+        if (!account) throw new Error('Không tìm thấy tài khoản đã chọn')
+        if (profile.loader !== 'fabric' || profile.gameVersion !== '1.21.1' || profile.loaderVersion !== '0.20.1') {
+          throw new Error('Tauri hiện chỉ hỗ trợ Cobblemon SMP: Minecraft 1.21.1 + Fabric 0.20.1')
+        }
+        const verification = await tauriInvoke('verify_modpack_instance', { instancePath: profile.instancePath })
+        if (!verification?.installed) {
+          throw new Error(verification?.error || 'Modpack Cobblemon SMP chưa được cài đặt hoặc chưa xác minh')
+        }
+        updateInstance(tempKey, {
+          instancePath: profile.instancePath,
+          gameVersion: profile.gameVersion,
+          loader: profile.loader,
+        })
+        const launched = await launchTauriMinecraft({
+          gameVersion: profile.gameVersion,
+          loaderVersion: profile.loaderVersion,
+          username: account.username,
+          uuid: account.uuid,
+          ramMb: ramMb || (profile.ramGb || 4) * 1024,
+          serverAddress: serverAddress || 'mineclubvn.com',
+          instancePath: profile.instancePath,
+        })
+        setLaunchState('running')
+        setProgress({ phase: 'running', log: `Minecraft đã khởi chạy (PID ${launched.pid})`, percent: 100 })
+        updateInstance(tempKey, { state: 'running', pid: launched.pid, logs: ['[Launcher] Đã tạo tiến trình Minecraft'] })
+        return
+      }
+
+      const result = await window.electronAPI.launchGame({ profileId, ramMb, serverAddress, accountId: aid })
+      if (result?.error) throw new Error(result.error)
+    } catch (error) {
+      const message = error?.message || String(error)
+      setLaunchError(message)
       setLaunchState('error')
-      setProgress({ phase: 'error', log: result.error, percent: 0 })
-      updateInstance(tempKey, {
-        state: 'error',
-        logs: [`[ERR] ${result.error}`],
-      })
+      setProgress({ phase: 'error', log: message, percent: 0 })
+      updateInstance(tempKey, { state: 'error', logs: [`[ERR] ${message}`] })
     }
   }, [updateInstance])
 
@@ -308,17 +443,32 @@ function AppInner() {
   }, [activeKey])
 
   const handleKillInstance = useCallback((key) => {
-    if (!isElectron) return
     const inst = instances.get(key)
     if (!inst) return
-    window.electronAPI.stopGame({ profileId: inst.profileId, accountId: inst.accountId })
-  }, [instances])
+    if (isTauri) {
+      tauriInvoke('stop_java_process').then(() => {
+        updateInstance(key, { state: 'stopped' })
+        setLaunchState('idle')
+        setProgress(null)
+        setActiveKey(null)
+      }).catch(error => setLaunchError(error?.message || String(error)))
+      return
+    }
+    if (isElectron) window.electronAPI.stopGame({ profileId: inst.profileId, accountId: inst.accountId })
+  }, [instances, updateInstance])
 
   const handleCloseRequest = useCallback(async () => {
-    if (!isElectron) return
-    const settings = await window.electronAPI.getSettings()
-    if (settings.closeBehavior === 'quit') { window.electronAPI.quitApp(); return }
-    if (settings.closeBehavior === 'tray') { window.electronAPI.closeWindow(); return }
+    if (isElectron) {
+      const settings = await window.electronAPI.getSettings()
+      if (settings.closeBehavior === 'quit') { window.electronAPI.quitApp(); return }
+      if (settings.closeBehavior === 'tray') { window.electronAPI.closeWindow(); return }
+    } else if (isTauri) {
+      const settings = await tauriInvoke('get_settings')
+      if (settings.closeBehavior === 'quit') { await tauriInvoke('quit_app'); return }
+      // Tray support is not implemented in Tauri yet; retain the confirmation flow.
+    } else {
+      return
+    }
     setShowCloseModal(true)
   }, [])
 
@@ -411,4 +561,4 @@ export default function App() {
     </LangProvider>
   )
 }
-
+564

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Cobblemon SMP Launcher",
+  "version": "0.2.1",
+  "identifier": "com.kingjar.cobblemonsmp.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Cobblemon SMP Launcher",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 980,
+        "minHeight": 640,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: http://asset.localhost; img-src 'self' asset: http://asset.localhost https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https: http://localhost:5173 ws://localhost:5173"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "../public/icon.ico",
+      "../public/icon.png"
+    ],
+    "category": "Game",
+    "shortDescription": "Launcher tiáº¿ng Viá»‡t dĂ nh riĂªng cho mĂ¡y chá»§ Cobblemon SMP",
+    "copyright": "Copyright Â© 2026 Cobblemon SMP Launcher contributors; portions Â© FoxStudio",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJBNUQ4MjExMkQ3RDA4OUIKUldTYkNIMHRFWUpkS25hYis1c09aQTkxa3JrNEpab1ErNkc4VE1IRzhxNG9IYXNJZ1Noa3M0eGcK",
+      "requireSignedVersion": true,
+      "endpoints": [
+        "https://raw.githubusercontent.com/kingjar367/Cobblemon-SMP-Launcher-v2/main/updates/stable/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

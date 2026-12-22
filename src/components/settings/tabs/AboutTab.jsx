@@ -46,6 +46,7 @@
 import { useState, useEffect } from 'react'
 import { useLang } from '../../../i18n/LangProvider'
 import cobblemonIcon from '../../../assets/cobblemon-smp-logo.svg'
+import { isTauri, tauriInvoke } from '../../../utils/desktopBridge'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
@@ -85,13 +86,17 @@ function LinkButton({ href, icon, label }) {
 
 export default function AboutTab() {
   const { t } = useLang()
-  const [version, setVersion] = useState('0.1.0-dev')
+  const [version, setVersion] = useState('0.2.0')
 
   useEffect(() => {
     if (isElectron) {
-      window.electronAPI.getVersion().then(setVersion)
+      window.electronAPI.getVersion().then(setVersion).catch(() => {})
+    } else if (isTauri) {
+      tauriInvoke('get_app_version').then(setVersion).catch(() => {})
     }
   }, [])
+
+  const engine = isTauri ? 'Rust + Tauri 2 + React' : isElectron ? 'Electron + React (legacy)' : 'React (Web preview)'
 
   return (
     <div className="px-6 py-5">
@@ -133,8 +138,8 @@ export default function AboutTab() {
         <div className="rounded-xl border border-white/5 bg-white/2 px-4">
           <InfoRow label={t('settings.about.developer')} value="Cobblemon SMP" />
           <InfoRow label="Nền tảng kế thừa" value="FoxStudio (MIT)" />
-          <InfoRow label="Engine"                        value="Electron + React" />
-          <InfoRow label={t('settings.about.renderer')} value="Vite 8" />
+          <InfoRow label="Engine" value={engine} />
+          <InfoRow label="Giao diện" value="React + Vite 8" />
           <InfoRow label={t('settings.about.license')}  value="MIT" mono />
           <InfoRow label={t('settings.about.version')}  value={version || '...'} mono />
         </div>
@@ -162,7 +167,7 @@ export default function AboutTab() {
             }
           />
           <LinkButton
-            href="https://www.vinamc.net/"
+            href="https://mineclubvn.com/"
             label="Website"
             icon={
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -181,4 +186,4 @@ export default function AboutTab() {
     </div>
   )
 }
-
+189

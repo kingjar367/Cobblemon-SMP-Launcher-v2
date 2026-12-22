@@ -16,6 +16,7 @@ import { useState, useEffect, useRef } from 'react'
 import JavaManagerModal from '../JavaManagerModal'
 import { isElectron, Icons } from './shared'
 import { useLang } from '../../../i18n/LangProvider'
+import { isTauri, tauriInvoke } from '../../../utils/desktopBridge'
 
 
 
@@ -56,7 +57,7 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
   }, [])
 
   async function handleSave() {
-    if (!isElectron || !profile?.id) return
+    if ((!isElectron && !isTauri) || !profile?.id) return
     setSaving(true)
     try {
       const patch = {
@@ -67,7 +68,8 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
         jvmArgs: jvmArgs.trim(),
         javaRuntime: javaRuntime.trim(),
       }
-      await window.electronAPI.profileUpdate(profile.id, patch)
+      if (isElectron) await window.electronAPI.profileUpdate(profile.id, patch)
+      else await tauriInvoke('update_profile_settings', { id: profile.id, patch })
       setSaved(true)
       onProfileUpdated?.({ ...profile, ...patch })
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
