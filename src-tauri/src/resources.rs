@@ -56,7 +56,7 @@ pub struct JavaRuntime {
 fn launcher_dir() -> Result<PathBuf, String> {
     let appdata = std::env::var_os("APPDATA")
         .map(PathBuf::from)
-        .ok_or_else(|| "Không tìm thấy thư mục APPDATA".to_string())?;
+        .ok_or_else(|| "KhĂ´ng tĂ¬m tháº¥y thÆ° má»¥c APPDATA".to_string())?;
     Ok(appdata.join(".CobblemonSMPLauncher").join("launcher"))
 }
 
@@ -67,7 +67,7 @@ fn safe_relative_path(value: &str) -> Result<PathBuf, String> {
             .components()
             .any(|part| !matches!(part, Component::Normal(_)))
     {
-        return Err(format!("Đường dẫn tài nguyên không an toàn: {value}"));
+        return Err(format!("ÄÆ°á»ng dáº«n tĂ i nguyĂªn khĂ´ng an toĂ n: {value}"));
     }
     Ok(path.to_path_buf())
 }
@@ -97,21 +97,21 @@ fn download_one(client: &Client, task: &DownloadTask) -> Result<bool, String> {
         return Ok(false);
     }
     let parsed =
-        reqwest::Url::parse(&task.url).map_err(|e| format!("URL tải không hợp lệ: {e}"))?;
+        reqwest::Url::parse(&task.url).map_err(|e| format!("URL táº£i khĂ´ng há»£p lá»‡: {e}"))?;
     if parsed.scheme() != "https" {
-        return Err(format!("Từ chối URL không dùng HTTPS: {}", task.url));
+        return Err(format!("Tá»« chá»‘i URL khĂ´ng dĂ¹ng HTTPS: {}", task.url));
     }
     let response = client
         .get(parsed)
         .send()
         .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("Tải {} thất bại: {e}", task.url))?;
+        .map_err(|e| format!("Táº£i {} tháº¥t báº¡i: {e}", task.url))?;
     let bytes = response
         .bytes()
-        .map_err(|e| format!("Không đọc được dữ liệu tải về: {e}"))?;
+        .map_err(|e| format!("KhĂ´ng Ä‘á»c Ä‘Æ°á»£c dá»¯ liá»‡u táº£i vá»: {e}"))?;
     if task.size.is_some_and(|size| bytes.len() as u64 != size) {
         return Err(format!(
-            "Kích thước file không khớp: {}",
+            "KĂ­ch thÆ°á»›c file khĂ´ng khá»›p: {}",
             task.path.display()
         ));
     }
@@ -120,20 +120,20 @@ fn download_one(client: &Client, task: &DownloadTask) -> Result<bool, String> {
         .as_deref()
         .is_some_and(|expected| !sha1_hex(&bytes).eq_ignore_ascii_case(expected))
     {
-        return Err(format!("SHA-1 không khớp: {}", task.path.display()));
+        return Err(format!("SHA-1 khĂ´ng khá»›p: {}", task.path.display()));
     }
-    let parent = task.path.parent().ok_or("Đường dẫn file không hợp lệ")?;
-    fs::create_dir_all(parent).map_err(|e| format!("Không tạo được thư mục: {e}"))?;
+    let parent = task.path.parent().ok_or("ÄÆ°á»ng dáº«n file khĂ´ng há»£p lá»‡")?;
+    fs::create_dir_all(parent).map_err(|e| format!("KhĂ´ng táº¡o Ä‘Æ°á»£c thÆ° má»¥c: {e}"))?;
     let temp = task.path.with_extension(format!("{}.tmp", task.kind));
-    let mut file = File::create(&temp).map_err(|e| format!("Không tạo được file tạm: {e}"))?;
+    let mut file = File::create(&temp).map_err(|e| format!("KhĂ´ng táº¡o Ä‘Æ°á»£c file táº¡m: {e}"))?;
     file.write_all(&bytes)
-        .map_err(|e| format!("Không ghi được file tạm: {e}"))?;
+        .map_err(|e| format!("KhĂ´ng ghi Ä‘Æ°á»£c file táº¡m: {e}"))?;
     file.sync_all()
-        .map_err(|e| format!("Không đồng bộ được file tạm: {e}"))?;
+        .map_err(|e| format!("KhĂ´ng Ä‘á»“ng bá»™ Ä‘Æ°á»£c file táº¡m: {e}"))?;
     if task.path.exists() {
-        fs::remove_file(&task.path).map_err(|e| format!("Không thay thế được file cũ: {e}"))?;
+        fs::remove_file(&task.path).map_err(|e| format!("KhĂ´ng thay tháº¿ Ä‘Æ°á»£c file cÅ©: {e}"))?;
     }
-    fs::rename(&temp, &task.path).map_err(|e| format!("Không hoàn tất lưu file: {e}"))?;
+    fs::rename(&temp, &task.path).map_err(|e| format!("KhĂ´ng hoĂ n táº¥t lÆ°u file: {e}"))?;
     Ok(true)
 }
 
@@ -144,6 +144,33 @@ fn current_os() -> &'static str {
         "osx"
     } else {
         "linux"
+    }
+}
+
+fn native_classifier() -> &'static str {
+    #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+    {
+        "natives-windows"
+    }
+    #[cfg(all(target_os = "windows", target_arch = "aarch64"))]
+    {
+        "natives-windows-arm64"
+    }
+    #[cfg(all(target_os = "windows", target_arch = "x86"))]
+    {
+        "natives-windows-x86"
+    }
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+    {
+        "natives-macos-arm64"
+    }
+    #[cfg(all(target_os = "macos", not(target_arch = "aarch64")))]
+    {
+        "natives-macos"
+    }
+    #[cfg(target_os = "linux")]
+    {
+        "natives-linux"
     }
 }
 
@@ -183,8 +210,8 @@ fn add_download(
 }
 
 fn extract_native(jar: &Path, destination: &Path, excludes: &[String]) -> Result<(), String> {
-    let file = File::open(jar).map_err(|e| format!("Không mở được native archive: {e}"))?;
-    let mut archive = zip::ZipArchive::new(file).map_err(|e| format!("Native archive lỗi: {e}"))?;
+    let file = File::open(jar).map_err(|e| format!("KhĂ´ng má»Ÿ Ä‘Æ°á»£c native archive: {e}"))?;
+    let mut archive = zip::ZipArchive::new(file).map_err(|e| format!("Native archive lá»—i: {e}"))?;
     fs::create_dir_all(destination).map_err(|e| e.to_string())?;
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).map_err(|e| e.to_string())?;
@@ -236,7 +263,7 @@ pub async fn install_minecraft_resources(
         install_minecraft_resources_blocking(app, game_version)
     })
     .await
-    .map_err(|error| format!("Worker tải Minecraft resources bị lỗi: {error}"))?
+    .map_err(|error| format!("Worker táº£i Minecraft resources bá»‹ lá»—i: {error}"))?
 }
 
 fn install_minecraft_resources_blocking(
@@ -249,21 +276,25 @@ fn install_minecraft_resources_blocking(
             .bytes()
             .all(|c| c.is_ascii_alphanumeric() || b"._-".contains(&c))
     {
-        return Err("Minecraft version ID không hợp lệ".into());
+        return Err("Minecraft version ID khĂ´ng há»£p lá»‡".into());
     }
     let root = launcher_dir()?;
     let version_dir = root.join("versions").join(&game_version);
     let metadata_path = version_dir.join(format!("{game_version}.json"));
     let metadata: Value = serde_json::from_slice(
         &fs::read(&metadata_path)
-            .map_err(|e| format!("Chưa có metadata Minecraft đã xác thực: {e}"))?,
+            .map_err(|e| format!("ChÆ°a cĂ³ metadata Minecraft Ä‘Ă£ xĂ¡c thá»±c: {e}"))?,
     )
-    .map_err(|e| format!("Metadata Minecraft không hợp lệ: {e}"))?;
+    .map_err(|e| format!("Metadata Minecraft khĂ´ng há»£p lá»‡: {e}"))?;
 
     let libraries_dir = root.join("libraries");
     let assets_dir = root.join("assets");
     let natives_dir = version_dir.join("natives");
     fs::create_dir_all(&version_dir).map_err(|e| e.to_string())?;
+    // Minecraft 1.21.x metadata represents native classifiers as ordinary
+    // artifacts whose Maven name ends in :natives-windows. Always create the
+    // directory even when a metadata variant contains no native archives.
+    fs::create_dir_all(&natives_dir).map_err(|e| e.to_string())?;
     let mut tasks = Vec::new();
     let mut native_archives: Vec<(PathBuf, Vec<String>)> = Vec::new();
     let mut classpath = Vec::new();
@@ -277,15 +308,49 @@ fn install_minecraft_resources_blocking(
                 {
                     let relative = safe_relative_path(relative)?;
                     let path = libraries_dir.join(relative);
-                    classpath.push(path.clone());
-                    add_download(
-                        &mut tasks,
-                        url,
-                        path,
-                        artifact["sha1"].as_str(),
-                        artifact["size"].as_u64(),
-                        "library",
-                    );
+                    let artifact_name = library
+                        .get("name")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default();
+                    let native_suffix = format!(":{}", native_classifier());
+                    if artifact_name.contains(&native_suffix)
+                        || Path::new(relative)
+                            .file_name()
+                            .and_then(|name| name.to_str())
+                            .is_some_and(|name| name.contains(native_classifier()))
+                    {
+                        let excludes = library
+                            .get("extract")
+                            .and_then(|v| v.get("exclude"))
+                            .and_then(Value::as_array)
+                            .map(|items| {
+                                items
+                                    .iter()
+                                    .filter_map(Value::as_str)
+                                    .map(str::to_string)
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        add_download(
+                            &mut tasks,
+                            url,
+                            path.clone(),
+                            artifact["sha1"].as_str(),
+                            artifact["size"].as_u64(),
+                            "native",
+                        );
+                        native_archives.push((path, excludes));
+                    } else {
+                        classpath.push(path.clone());
+                        add_download(
+                            &mut tasks,
+                            url,
+                            path,
+                            artifact["sha1"].as_str(),
+                            artifact["size"].as_u64(),
+                            "library",
+                        );
+                    }
                 }
             }
             if let Some(native_key) = library
@@ -331,9 +396,9 @@ fn install_minecraft_resources_blocking(
 
     let asset_index = metadata
         .get("assetIndex")
-        .ok_or("Metadata thiếu assetIndex")?;
-    let index_id = asset_index["id"].as_str().ok_or("Asset index thiếu ID")?;
-    let index_url = asset_index["url"].as_str().ok_or("Asset index thiếu URL")?;
+        .ok_or("Metadata thiáº¿u assetIndex")?;
+    let index_id = asset_index["id"].as_str().ok_or("Asset index thiáº¿u ID")?;
+    let index_url = asset_index["url"].as_str().ok_or("Asset index thiáº¿u URL")?;
     let index_path = assets_dir.join("indexes").join(format!("{index_id}.json"));
     add_download(
         &mut tasks,
@@ -351,13 +416,13 @@ fn install_minecraft_resources_blocking(
         .user_agent("CobblemonSMPLauncher/0.2.0")
         .build()
         .map_err(|e| e.to_string())?;
-    let index_task = tasks.pop().ok_or("Không tạo được tác vụ asset index")?;
+    let index_task = tasks.pop().ok_or("KhĂ´ng táº¡o Ä‘Æ°á»£c tĂ¡c vá»¥ asset index")?;
     emit_progress(
         &app,
         "libraries",
         0,
         tasks.len(),
-        "Đang tải Minecraft libraries...".into(),
+        "Äang táº£i Minecraft libraries...".into(),
     );
     let mut completed = 0usize;
     let mut downloaded = 0usize;
@@ -381,18 +446,18 @@ fn install_minecraft_resources_blocking(
 
     download_one(&client, &index_task)?;
     let index_bytes =
-        fs::read(&index_path).map_err(|e| format!("Không đọc được asset index: {e}"))?;
+        fs::read(&index_path).map_err(|e| format!("KhĂ´ng Ä‘á»c Ä‘Æ°á»£c asset index: {e}"))?;
     let index_json: Value =
-        serde_json::from_slice(&index_bytes).map_err(|e| format!("Asset index JSON lỗi: {e}"))?;
+        serde_json::from_slice(&index_bytes).map_err(|e| format!("Asset index JSON lá»—i: {e}"))?;
     let objects = index_json
         .get("objects")
         .and_then(Value::as_object)
-        .ok_or("Asset index thiếu objects")?;
+        .ok_or("Asset index thiáº¿u objects")?;
     let mut asset_tasks = Vec::with_capacity(objects.len());
     for object in objects.values() {
-        let hash = object["hash"].as_str().ok_or("Asset object thiếu SHA-1")?;
+        let hash = object["hash"].as_str().ok_or("Asset object thiáº¿u SHA-1")?;
         if hash.len() != 40 || !hash.bytes().all(|c| c.is_ascii_hexdigit()) {
-            return Err("Asset object có SHA-1 không hợp lệ".into());
+            return Err("Asset object cĂ³ SHA-1 khĂ´ng há»£p lá»‡".into());
         }
         let relative = PathBuf::from(&hash[..2]).join(hash);
         add_download(
@@ -410,7 +475,7 @@ fn install_minecraft_resources_blocking(
         "assets",
         0,
         asset_total,
-        format!("Đang kiểm tra {} assets...", asset_total),
+        format!("Äang kiá»ƒm tra {} assets...", asset_total),
     );
     run_download_queue(
         &client,
@@ -435,12 +500,12 @@ fn install_minecraft_resources_blocking(
     let client_download = metadata
         .get("downloads")
         .and_then(|v| v.get("client"))
-        .ok_or("Metadata thiếu client.jar")?;
+        .ok_or("Metadata thiáº¿u client.jar")?;
     let client_jar = version_dir.join(format!("{game_version}.jar"));
     let client_task = DownloadTask {
         url: client_download["url"]
             .as_str()
-            .ok_or("Client jar thiếu URL")?
+            .ok_or("Client jar thiáº¿u URL")?
             .to_string(),
         path: client_jar.clone(),
         sha1: client_download["sha1"].as_str().map(str::to_string),
@@ -458,7 +523,7 @@ fn install_minecraft_resources_blocking(
         "done",
         1,
         1,
-        "Minecraft libraries và assets đã sẵn sàng".into(),
+        "Minecraft libraries vĂ  assets Ä‘Ă£ sáºµn sĂ ng".into(),
     );
     Ok(InstalledResources {
         client_jar: client_jar.to_string_lossy().into_owned(),
@@ -534,7 +599,7 @@ pub async fn install_fabric_loader(
         install_fabric_loader_blocking(app, game_version, loader_version)
     })
     .await
-    .map_err(|error| format!("Worker cài Fabric bị lỗi: {error}"))?
+    .map_err(|error| format!("Worker cĂ i Fabric bá»‹ lá»—i: {error}"))?
 }
 
 fn install_fabric_loader_blocking(
@@ -549,7 +614,7 @@ fn install_fabric_loader_blocking(
                 .bytes()
                 .all(|c| c.is_ascii_alphanumeric() || b"._-+".contains(&c))
         {
-            return Err(format!("Phiên bản {label} không hợp lệ"));
+            return Err(format!("PhiĂªn báº£n {label} khĂ´ng há»£p lá»‡"));
         }
     }
     let client = Client::builder()
@@ -567,20 +632,20 @@ fn install_fabric_loader_blocking(
         "fabric",
         0,
         0,
-        format!("Đang lấy Fabric profile {game_version} / {loader_version}..."),
+        format!("Äang láº¥y Fabric profile {game_version} / {loader_version}..."),
     );
     let profile: Value = client
         .get(&profile_url)
         .send()
         .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("Không tải được Fabric profile: {e}"))?
+        .map_err(|e| format!("KhĂ´ng táº£i Ä‘Æ°á»£c Fabric profile: {e}"))?
         .json()
-        .map_err(|e| format!("Fabric profile JSON không hợp lệ: {e}"))?;
+        .map_err(|e| format!("Fabric profile JSON khĂ´ng há»£p lá»‡: {e}"))?;
     let main_class = profile
         .get("mainClass")
         .and_then(Value::as_str)
         .filter(|value| !value.is_empty())
-        .ok_or("Fabric profile thiếu mainClass")?
+        .ok_or("Fabric profile thiáº¿u mainClass")?
         .to_string();
     let root = launcher_dir()?.join("libraries");
     let mut tasks = Vec::new();
@@ -627,7 +692,7 @@ fn install_fabric_loader_blocking(
         "fabric",
         0,
         total,
-        format!("Đang cài {total} Fabric libraries..."),
+        format!("Äang cĂ i {total} Fabric libraries..."),
     );
     run_download_queue(
         &client,
@@ -659,7 +724,7 @@ pub async fn ensure_java_runtime(
 ) -> Result<JavaRuntime, String> {
     tauri::async_runtime::spawn_blocking(move || ensure_java_runtime_blocking(app, game_version))
         .await
-        .map_err(|error| format!("Worker cài Java bị lỗi: {error}"))?
+        .map_err(|error| format!("Worker cĂ i Java bá»‹ lá»—i: {error}"))?
 }
 
 fn ensure_java_runtime_blocking(
@@ -672,7 +737,7 @@ fn ensure_java_runtime_blocking(
             .bytes()
             .all(|c| c.is_ascii_alphanumeric() || b"._-".contains(&c))
     {
-        return Err("Minecraft version ID không hợp lệ".into());
+        return Err("Minecraft version ID khĂ´ng há»£p lá»‡".into());
     }
     let launcher = launcher_dir()?;
     let metadata_path = launcher
@@ -680,9 +745,9 @@ fn ensure_java_runtime_blocking(
         .join(&game_version)
         .join(format!("{game_version}.json"));
     let version: Value = serde_json::from_slice(
-        &fs::read(&metadata_path).map_err(|e| format!("Không đọc được metadata Minecraft: {e}"))?,
+        &fs::read(&metadata_path).map_err(|e| format!("KhĂ´ng Ä‘á»c Ä‘Æ°á»£c metadata Minecraft: {e}"))?,
     )
-    .map_err(|e| format!("Metadata Minecraft không hợp lệ: {e}"))?;
+    .map_err(|e| format!("Metadata Minecraft khĂ´ng há»£p lá»‡: {e}"))?;
     let major = version
         .get("javaVersion")
         .and_then(|v| v.get("majorVersion"))
@@ -690,7 +755,7 @@ fn ensure_java_runtime_blocking(
         .unwrap_or(21);
     if major != 21 {
         return Err(format!(
-            "Pipeline hiện chỉ cài Java 21; metadata yêu cầu Java {major}"
+            "Pipeline hiá»‡n chá»‰ cĂ i Java 21; metadata yĂªu cáº§u Java {major}"
         ));
     }
     let component = version
@@ -702,11 +767,11 @@ fn ensure_java_runtime_blocking(
         .bytes()
         .all(|c| c.is_ascii_alphanumeric() || c == b'-')
     {
-        return Err("Tên Java runtime component không hợp lệ".into());
+        return Err("TĂªn Java runtime component khĂ´ng há»£p lá»‡".into());
     }
     let java_dir = launcher
         .parent()
-        .ok_or("Không xác định được thư mục dữ liệu")?
+        .ok_or("KhĂ´ng xĂ¡c Ä‘á»‹nh Ä‘Æ°á»£c thÆ° má»¥c dá»¯ liá»‡u")?
         .join("runtimes")
         .join(component);
     let java_path = java_dir.join("bin").join("java.exe");
@@ -714,7 +779,7 @@ fn ensure_java_runtime_blocking(
         let output = std::process::Command::new(&java_path)
             .arg("-version")
             .output()
-            .map_err(|e| format!("Không chạy được Java hiện có: {e}"))?;
+            .map_err(|e| format!("KhĂ´ng cháº¡y Ä‘Æ°á»£c Java hiá»‡n cĂ³: {e}"))?;
         let text = format!(
             "{}{}",
             String::from_utf8_lossy(&output.stdout),
@@ -730,7 +795,7 @@ fn ensure_java_runtime_blocking(
                 total: 0,
             });
         }
-        return Err("Java runtime có sẵn không đúng phiên bản 21; từ chối sử dụng".into());
+        return Err("Java runtime cĂ³ sáºµn khĂ´ng Ä‘Ăºng phiĂªn báº£n 21; tá»« chá»‘i sá»­ dá»¥ng".into());
     }
 
     const RUNTIME_MANIFEST: &str = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json";
@@ -745,37 +810,37 @@ fn ensure_java_runtime_blocking(
         "java",
         0,
         0,
-        "Đang tải manifest Java 21 từ Mojang...".into(),
+        "Äang táº£i manifest Java 21 tá»« Mojang...".into(),
     );
     let all: Value = client
         .get(RUNTIME_MANIFEST)
         .send()
         .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("Không tải được Java runtime manifest: {e}"))?
+        .map_err(|e| format!("KhĂ´ng táº£i Ä‘Æ°á»£c Java runtime manifest: {e}"))?
         .json()
-        .map_err(|e| format!("Java runtime manifest JSON lỗi: {e}"))?;
+        .map_err(|e| format!("Java runtime manifest JSON lá»—i: {e}"))?;
     let component_entries = all
         .get("windows-x64")
         .and_then(|v| v.get(component))
         .and_then(Value::as_array)
-        .ok_or("Mojang không cung cấp Java runtime cho Windows x64")?;
+        .ok_or("Mojang khĂ´ng cung cáº¥p Java runtime cho Windows x64")?;
     let manifest_url = component_entries
         .first()
         .and_then(|v| v.get("manifest"))
         .and_then(|v| v.get("url"))
         .and_then(Value::as_str)
-        .ok_or("Java manifest thiếu URL")?;
+        .ok_or("Java manifest thiáº¿u URL")?;
     let file_manifest: Value = client
         .get(manifest_url)
         .send()
         .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("Không tải được danh sách file Java: {e}"))?
+        .map_err(|e| format!("KhĂ´ng táº£i Ä‘Æ°á»£c danh sĂ¡ch file Java: {e}"))?
         .json()
-        .map_err(|e| format!("Danh sách file Java không hợp lệ: {e}"))?;
+        .map_err(|e| format!("Danh sĂ¡ch file Java khĂ´ng há»£p lá»‡: {e}"))?;
     let files = file_manifest
         .get("files")
         .and_then(Value::as_object)
-        .ok_or("Java file manifest thiếu files")?;
+        .ok_or("Java file manifest thiáº¿u files")?;
     let mut tasks = Vec::new();
     for (relative, file) in files {
         if file.get("type").and_then(Value::as_str) != Some("file") {
@@ -787,7 +852,7 @@ fn ensure_java_runtime_blocking(
         let url = raw
             .get("url")
             .and_then(Value::as_str)
-            .ok_or("Java file thiếu URL")?;
+            .ok_or("Java file thiáº¿u URL")?;
         let path = java_dir.join(safe_relative_path(relative)?);
         add_download(
             &mut tasks,
@@ -805,7 +870,7 @@ fn ensure_java_runtime_blocking(
         "java",
         0,
         total,
-        format!("Đang cài Java 21 ({total} file)..."),
+        format!("Äang cĂ i Java 21 ({total} file)..."),
     );
     run_download_queue(
         &client,
@@ -824,14 +889,14 @@ fn ensure_java_runtime_blocking(
     )?;
     if !java_path.is_file() {
         return Err(format!(
-            "Thiếu java.exe sau khi cài đặt: {}",
+            "Thiáº¿u java.exe sau khi cĂ i Ä‘áº·t: {}",
             java_path.display()
         ));
     }
     let output = std::process::Command::new(&java_path)
         .arg("-version")
         .output()
-        .map_err(|e| format!("Không khởi chạy được Java vừa cài: {e}"))?;
+        .map_err(|e| format!("KhĂ´ng khá»Ÿi cháº¡y Ä‘Æ°á»£c Java vá»«a cĂ i: {e}"))?;
     let text = format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),
@@ -839,10 +904,10 @@ fn ensure_java_runtime_blocking(
     );
     if !output.status.success() || !(text.contains("21.") || text.contains("version \"21\"")) {
         return Err(format!(
-            "Java runtime tải về không vượt qua kiểm tra phiên bản: {text}"
+            "Java runtime táº£i vá» khĂ´ng vÆ°á»£t qua kiá»ƒm tra phiĂªn báº£n: {text}"
         ));
     }
-    emit_progress(&app, "java", total, total, "Java 21 đã sẵn sàng".into());
+    emit_progress(&app, "java", total, total, "Java 21 Ä‘Ă£ sáºµn sĂ ng".into());
     Ok(JavaRuntime {
         java_path: java_path.to_string_lossy().into_owned(),
         major_version: major,
@@ -866,3 +931,4 @@ mod tests {
         assert!(safe_relative_path("C:\\outside.jar").is_err());
     }
 }
+
