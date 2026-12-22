@@ -7,6 +7,8 @@ use std::{
     sync::{Arc, Mutex},
     thread,
 };
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
 use tauri::{AppHandle, Emitter, Manager, State};
 
 #[derive(Default)]
@@ -108,20 +110,25 @@ pub fn start_java_process(
     for (index, arg) in args.iter().enumerate() {
         append_log(&log, &format!("ARG[{index}]: {arg}"));
     }
-    let mut child = Command::new(&java)
+    let mut command = Command::new(&java);
+    command
         .args(&args)
         .current_dir(&cwd)
         .env_remove("JAVA_TOOL_OPTIONS")
         .env_remove("_JAVA_OPTIONS")
         .env_remove("JDK_JAVA_OPTIONS")
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| {
-            let message = format!("Không thể khởi chạy Java: {e}");
-            append_log(&log, &message);
-            message
-        })?;
+        .stderr(Stdio::piped());
+    // Java's console subsystem otherwise opens a second black console window.
+    // CREATE_NO_WINDOW hides only that console; Minecraft's LWJGL game window remains independent.
+    #[cfg(windows)]
+    command.creation_flags(0x08000000);
+
+    let mut child = command.spawn().map_err(|e| {
+        let message = format!("Không thể khởi chạy Java: {e}");
+        append_log(&log, &message);
+        message
+    })?;
     let pid = child.id();
     append_log(&log, &format!("Started Java process PID={pid}"));
     let stdout = child.stdout.take();
