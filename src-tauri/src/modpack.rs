@@ -440,27 +440,70 @@ fn resolve_cf_file(client: &Client, file: &CfFile) -> Result<String, String> {
         "https://api.curse.tools/v1/cf/mods/{}/files/{}/download-url",
         file.project_id, file.file_id
     );
-    let response: Value = client
+    let proxy_result = client
         .get(url)
+        .timeout(Duration::from_secs(12))
         .send()
         .and_then(|r| r.error_for_status())
+        .and_then(|response| response.json::<Value>());
+    if let Ok(response) = proxy_result {
+        if let Some(download) = response.get("data").and_then(Value::as_str) {
+            if let Ok(parsed) = reqwest::Url::parse(download) {
+                if parsed.scheme() == "https" {
+                    return Ok(download.to_string());
+                }
+            }
+        }
+    }
+
+    // The third-party curse.tools resolver is occasionally unavailable. Use
+    // CurseForge's public website download endpoint as a fallback; it responds
+    // with a 307 redirect to the official ForgeCDN URL and needs no API key.
+    let direct_url = format!(
+        "https://www.curseforge.com/api/v1/mods/{}/files/{}/download",
+        file.project_id, file.file_id
+    );
+    let direct_client = Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .connect_timeout(Duration::from_secs(12))
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|e| format!("KhĂ´ng khá»Ÿi táº¡o CurseForge fallback: {e}"))?;
+    let response = direct_client
+        .get(&direct_url)
+        .header(reqwest::header::USER_AGENT, "CobblemonSMP-Launcher/0.2")
+        .send()
         .map_err(|e| {
             format!(
-                "KhĂ´ng láº¥y Ä‘Æ°á»£c link CurseForge {} / {}: {e}",
+                "CurseForge resolver vĂ  fallback Ä‘á»u tháº¥t báº¡i cho {} / {}: {e}",
                 file.project_id, file.file_id
             )
-        })?
-        .json()
-        .map_err(|e| format!("CurseForge proxy tráº£ JSON lá»—i: {e}"))?;
-    let download = response
-        .get("data")
-        .and_then(Value::as_str)
-        .ok_or_else(|| format!("CurseForge khĂ´ng tráº£ link cho file {}", file.file_id))?;
-    let parsed = reqwest::Url::parse(download).map_err(|e| e.to_string())?;
-    if parsed.scheme() != "https" {
-        return Err("Tá»« chá»‘i link CurseForge khĂ´ng dĂ¹ng HTTPS".into());
+        })?;
+    if !response.status().is_redirection() {
+        return Err(format!(
+            "CurseForge fallback tráº£ HTTP {} cho file {}",
+            response.status(),
+            file.file_id
+        ));
     }
-    Ok(download.to_string())
+    let location = response
+        .headers()
+        .get(reqwest::header::LOCATION)
+        .and_then(|value| value.to_str().ok())
+        .ok_or("CurseForge fallback khĂ´ng tráº£ URL chuyá»ƒn hÆ°á»›ng")?;
+    let parsed = response
+        .url()
+        .join(location)
+        .map_err(|e| format!("CurseForge tráº£ redirect URL khĂ´ng há»£p lá»‡: {e}"))?;
+    let host = parsed.host_str().unwrap_or_default();
+    if parsed.scheme() != "https"
+        || !(host == "forgecdn.net" || host.ends_with(".forgecdn.net"))
+        || !parsed.username().is_empty()
+        || parsed.password().is_some()
+    {
+        return Err("CurseForge fallback tráº£ CDN URL khĂ´ng an toĂ n".into());
+    }
+    Ok(parsed.to_string())
 }
 
 fn download_mod(client: &Client, task: &ModDownload) -> Result<u64, String> {
