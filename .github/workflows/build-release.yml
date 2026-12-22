@@ -100,7 +100,10 @@ jobs:
             throw "Minisign archive SHA-256 mismatch: $archiveHash"
           }
           Expand-Archive -LiteralPath $toolArchive -DestinationPath $toolDirectory -Force
-          $minisign = Get-ChildItem -LiteralPath $toolDirectory -Filter 'minisign.exe' -File -Recurse | Select-Object -First 1
+          $minisign = Get-ChildItem -LiteralPath $toolDirectory -Filter 'minisign.exe' -File -Recurse |
+            Where-Object { $_.FullName -match '[\\/](x86_64|x64)[\\/]' } |
+            Select-Object -First 1
+          if (-not $minisign) { throw 'Verified Minisign archive does not contain an x86_64 Windows executable.' }
           if (-not $minisign) { throw 'Pinned minisign.exe was not found in the verified archive.' }
           & $minisign.FullName -Vm $installer.FullName -x $signature -P $publicKey
           if ($LASTEXITCODE -ne 0) { throw "Minisign verification failed with exit code $LASTEXITCODE." }
