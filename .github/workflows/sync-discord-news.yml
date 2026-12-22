@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/sync-discord-news.mjs'
+      - '.github/workflows/sync-discord-news.yml'
 
 permissions:
   contents: write
