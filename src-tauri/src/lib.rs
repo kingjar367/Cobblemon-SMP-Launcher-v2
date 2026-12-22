@@ -72,6 +72,7 @@ pub fn run() {
             storage::open_profile_folder,
             profile_files::profile_list_dir_full,
             profile_files::profile_delete_path,
+            profile_files::profile_upload_files,
             game_process::start_java_process,
             game_process::stop_java_process,
             minecraft::resolve_minecraft_version,
