@@ -92,8 +92,18 @@ jobs:
           $decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($config.plugins.updater.pubkey))
           $publicKey = (($decoded -split "`n") | Where-Object { $_ -match '^R' } | Select-Object -First 1).Trim()
           if (-not $publicKey) { throw 'Could not read updater public key from tauri.conf.json.' }
-          cargo install minisign --locked
-          minisign -Vm $installer.FullName -x $signature -P $publicKey
+          $toolArchive = Join-Path $env:RUNNER_TEMP 'minisign-2.0.1-win64.zip'
+          $toolDirectory = Join-Path $env:RUNNER_TEMP 'minisign-2.0.1'
+          Invoke-WebRequest -Uri 'https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-win64.zip' -OutFile $toolArchive
+          $archiveHash = (Get-FileHash -LiteralPath $toolArchive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($archiveHash -ne 'c96dba875b7b8ad9c0e5f1341182ee1854f03f8b0315dfd7faa39a9770297bf9') {
+            throw "Minisign archive SHA-256 mismatch: $archiveHash"
+          }
+          Expand-Archive -LiteralPath $toolArchive -DestinationPath $toolDirectory -Force
+          $minisign = Get-ChildItem -LiteralPath $toolDirectory -Filter 'minisign.exe' -File -Recurse | Select-Object -First 1
+          if (-not $minisign) { throw 'Pinned minisign.exe was not found in the verified archive.' }
+          & $minisign.FullName -Vm $installer.FullName -x $signature -P $publicKey
+          if ($LASTEXITCODE -ne 0) { throw "Minisign verification failed with exit code $LASTEXITCODE." }
           Get-ChildItem -LiteralPath $bundle -File | Select-Object Name,Length
 
       - name: Upload signed Tauri release files
