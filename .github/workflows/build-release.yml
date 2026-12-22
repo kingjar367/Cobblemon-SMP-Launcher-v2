@@ -88,6 +88,10 @@ jobs:
           if (-not $installer) { throw 'Tauri NSIS setup.exe was not generated.' }
           $signature = "$($installer.FullName).sig"
           if (-not (Test-Path -LiteralPath $signature)) { throw 'Tauri setup.exe updater signature is missing.' }
+          # Tauri stores the complete minisign signature as base64 text; decode it before verification.
+          $signatureBytes = [Convert]::FromBase64String((Get-Content -LiteralPath $signature -Raw).Trim())
+          $decodedSignature = Join-Path $env:RUNNER_TEMP 'tauri-installer.minisig'
+          [IO.File]::WriteAllBytes($decodedSignature, $signatureBytes)
           $config = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
           $decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($config.plugins.updater.pubkey))
           $publicKey = (($decoded -split "`n") | Where-Object { $_ -match '^R' } | Select-Object -First 1).Trim()
@@ -104,7 +108,7 @@ jobs:
             Where-Object { $_.FullName -match '[\\/](x86_64|x64)[\\/]' } |
             Select-Object -First 1
           if (-not $minisign) { throw 'Verified Minisign archive does not contain an x86_64 Windows executable.' }
-          & $minisign.FullName -Vm $installer.FullName -x $signature -P $publicKey
+          & $minisign.FullName -Vm $installer.FullName -x $decodedSignature -P $publicKey
           if ($LASTEXITCODE -ne 0) { throw "Minisign verification failed with exit code $LASTEXITCODE." }
           Get-ChildItem -LiteralPath $bundle -File | Select-Object Name,Length
 
