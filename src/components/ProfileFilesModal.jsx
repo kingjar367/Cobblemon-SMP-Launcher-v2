@@ -12,9 +12,10 @@
  *   - Minecraft is a trademark of Mojang Studios / Microsoft. This project is not affiliated with Mojang.
  */
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { getFileExt } from '../utils/fileExt'
 import { isTauri, tauriInvoke } from '../utils/desktopBridge'
+import { getCurrentWebview } from '@tauri-apps/api/webview'
 
 const isElectron = typeof window !== 'undefined' && window.electronAPI
 
@@ -49,6 +50,32 @@ export default function ProfileFilesModal({ profile, onClose }) {
   const [dropToast, setDropToast] = useState('')
   const [presetOpen, setPresetOpen] = useState(false)
   const [preset, setPreset] = useState(null)
+  const loadDirRef = useRef(null)
+
+  const showToast = useCallback((message) => {
+    setDropToast(message)
+    setTimeout(() => setDropToast(''), 4000)
+  }, [])
+
+  const uploadFiles = useCallback(async (files) => {
+    if (!files.length || !profile?.id) return
+    setDropToast(`Đang chép ${files.length} mục vào profile...`)
+    try {
+      const result = await tauriInvoke('profile_upload_files', {
+        profileId: profile.id,
+        subPath: currentPath,
+        sourcePaths: files,
+      })
+      const successful = (result?.results || []).filter(item => item.ok).length
+      const failed = (result?.results || []).length - successful
+      showToast(failed
+        ? `Đã chép ${successful} mục, ${failed} mục lỗi hoặc trùng tên.`
+        : `Đã chép ${successful} mục thành công.`)
+      await loadDirRef.current?.(currentPath)
+    } catch (error) {
+      showToast(`Không thể chép file: ${error?.message || error}`)
+    }
+  }, [profile?.id, currentPath, showToast])
 
   const PRESETS = [
     { key: 'mc', label: 'mods + config', targets: ['config', 'mods'] },
@@ -96,6 +123,34 @@ export default function ProfileFilesModal({ profile, onClose }) {
   }, [profile?.id])
 
   useEffect(() => {
+    loadDirRef.current = loadDir
+  }, [loadDir])
+
+  useEffect(() => {
+    if (!isTauri) return
+    let unlisten
+    let active = true
+    getCurrentWebview().onDragDropEvent(({ payload }) => {
+      if (!active) return
+      if (payload.type === 'enter' || payload.type === 'over') {
+        setDragging(true)
+      } else if (payload.type === 'leave') {
+        setDragging(false)
+      } else if (payload.type === 'drop') {
+        setDragging(false)
+        void uploadFiles(payload.paths || [])
+      }
+    }).then(fn => {
+      if (active) unlisten = fn
+      else fn()
+    }).catch(error => showToast(`Không thể bật kéo-thả: ${error?.message || error}`))
+    return () => {
+      active = false
+      unlisten?.()
+    }
+  }, [uploadFiles, showToast])
+
+  useEffect(() => {
     // Loading an external directory is an effect; loadDir updates the loading indicator before awaiting IPC.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDir('')
@@ -120,11 +175,7 @@ export default function ProfileFilesModal({ profile, onClose }) {
   function onDrop(e) {
     e.preventDefault()
     setDragging(false)
-    if (isTauri) {
-      setDropToast('Tải file kéo-thả sẽ được hỗ trợ trong bản Tauri tiếp theo.')
-      setTimeout(() => setDropToast(''), 3000)
-      return
-    }
+    if (isTauri) return // Tauri exposes native dropped paths through onDragDropEvent.
     const files = Array.from(e.dataTransfer?.files || [])
       .map(f => (window.electronAPI?.getFilePath ? window.electronAPI.getFilePath(f) : f.path))
       .filter(Boolean)
@@ -167,7 +218,21 @@ export default function ProfileFilesModal({ profile, onClose }) {
             <p className="text-[11px] text-white/40 mt-0.5">{profile?.name}</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            {}
+            <button
+              onClick={async () => {
+                try {
+                  if (isTauri) await tauriInvoke('open_profile_folder', { id: profile.id })
+                  else await window.electronAPI.openProfileFolder(profile.id)
+                } catch (error) {
+                  showToast(`Không mở được thư mục Minecraft: ${error?.message || error}`)
+                }
+              }}
+              className="flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-emerald-500/10 border border-emerald-400/15 text-emerald-300 hover:bg-emerald-500/20 transition-all"
+              title="Mở thư mục Minecraft trong File Explorer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+              <span className="text-[11px] font-bold">Mở vị trí tệp</span>
+            </button>
             <div className="relative">
               <button
                 onClick={() => setPresetOpen(v => !v)}
