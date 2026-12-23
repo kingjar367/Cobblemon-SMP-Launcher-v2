@@ -71,6 +71,7 @@ jobs:
         run: |
           npm run build
           cargo check --locked --manifest-path src-tauri/Cargo.toml
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
 
       - name: Build Tauri application and updater bundles
         if: startsWith(github.ref, 'refs/tags/launcher-v') || github.event_name == 'workflow_dispatch'
