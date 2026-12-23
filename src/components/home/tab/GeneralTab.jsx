@@ -131,47 +131,29 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
 
       {}
       <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <label className="text-xs font-medium text-white/50">{t('profileSettings.general.ramLabel')}</label>
-          <span className="text-xs font-bold text-amber-400">{ram} GB</span>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <label htmlFor="profile-ram-gb" className="text-xs font-medium text-white/50">{t('profileSettings.general.ramLabel')}</label>
+            <span className="text-xs font-bold text-amber-400">{ram || '—'} GB</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              id="profile-ram-gb"
+              type="number"
+              inputMode="decimal"
+              min="1"
+              max="64"
+              step="0.5"
+              value={ram}
+              onChange={e => { setRam(e.target.value); setRamError('') }}
+              placeholder="6"
+              className="w-full bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white/85 placeholder-white/20 outline-none focus:border-white/20 transition-all"
+            />
+            <span className="text-xs text-white/40">GB</span>
+          </div>
+          <p className="text-[10px] text-white/30">Nhập dung lượng RAM tối đa dành cho Minecraft (1–64 GB).</p>
+          {ramError && <p className="text-xs text-red-400">{ramError}</p>}
         </div>
-        <div className="relative flex items-center gap-0 h-6">
-          {ramMarks.map((m, i) => {
-            const isActive = m <= ram
-            const isCurrent = m === ram
-            const isLast = i === ramMarks.length - 1
-            return (
-              <button
-                key={m}
-                onClick={() => setRam(m)}
-                className="relative flex-1 flex flex-col items-center gap-1 group"
-                title={`${m} GB`}
-              >
-                <div className={`w-full h-1.5 transition-all ${
-                  isLast ? 'rounded-r-full' : i === 0 ? 'rounded-l-full' : ''
-                } ${isActive ? 'bg-amber-500' : 'bg-white/10 group-hover:bg-white/20'}`} />
-                {isCurrent && (
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-400 shadow-lg shadow-amber-500/40 ring-2 ring-amber-400/30 z-10" />
-                )}
-              </button>
-            )
-          })}
-        </div>
-        <div className="flex">
-          {ramMarks.map(m => (
-            <button
-              key={m}
-              onClick={() => setRam(m)}
-              className={`flex-1 text-center text-[9px] py-0.5 rounded transition-all ${
-                m === ram ? 'text-amber-400 font-bold' : 'text-white/20 hover:text-white/50'
-              }`}
-            >
-              {m}G
-            </button>
-          ))}
-        </div>
-      </div>
       </section>
 
       {}
