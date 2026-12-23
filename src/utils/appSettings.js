@@ -54,10 +54,10 @@ export const DEFAULT_SETTINGS = {
   hideLauncherOnLaunch: true,
   showLogWindow:        true,
   dataSyncEnabled:      true,
-  discordRPC:           false,
+  discordRPC:           true,
   starTrail:            true,
-  boostMode:            false,
-  bigCoreMode:          false,
+  boostMode:            true,
+  bigCoreMode:          true,
   borderRadius:         12,
   borderColor:          'rgba(255,255,255,0.08)',
   theme:                'default',
@@ -65,6 +65,7 @@ export const DEFAULT_SETTINGS = {
   agreedPrivacy:        false,
   language:             'vi',
   initialSetupCompleted: false,
+  gameOptionsDefaultsV1: false,
 }
 
 const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS)
@@ -116,13 +117,28 @@ function mergeStoredSettings(primary = {}, fallback = {}) {
   return sanitizeSettings(merged)
 }
 
+async function migrateGameOptionsDefaults(settings) {
+  if (settings.gameOptionsDefaultsV1 === true) return settings
+  const migrated = {
+    ...settings,
+    hideLauncherOnLaunch: true,
+    dataSyncEnabled: true,
+    discordRPC: true,
+    boostMode: true,
+    bigCoreMode: true,
+    gameOptionsDefaultsV1: true,
+  }
+  await saveAppSettings(migrated)
+  return migrated
+}
+
 export async function loadAppSettings() {
   const local = readLocalSettingsRaw()
 
   if (isElectron) {
     try {
       const remote = await window.electronAPI.getSettings()
-      return mergeStoredSettings(remote, local)
+      return migrateGameOptionsDefaults(mergeStoredSettings(remote, local))
     } catch {
       return sanitizeSettings(local)
     }
@@ -131,13 +147,13 @@ export async function loadAppSettings() {
   if (isTauri) {
     try {
       const remote = await tauriInvoke('get_settings')
-      return mergeStoredSettings(remote, local)
+      return migrateGameOptionsDefaults(mergeStoredSettings(remote, local))
     } catch {
-      return mergeStoredSettings(local, {})
+      return migrateGameOptionsDefaults(mergeStoredSettings(local, {}))
     }
   }
 
-  return sanitizeSettings(local)
+  return migrateGameOptionsDefaults(sanitizeSettings(local))
 }
 
 export async function isInitialSetupRequired() {
