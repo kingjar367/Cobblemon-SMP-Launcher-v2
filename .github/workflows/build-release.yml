@@ -238,14 +238,32 @@ jobs:
               branch: 'main',
               ...(sha ? { sha } : {}),
             });
-            const verify = await github.rest.repos.getContent({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              path: filePath,
-              ref: 'main',
-            });
-            const verifiedManifest = JSON.parse(Buffer.from(verify.data.content, 'base64').toString('utf8'));
-            if (verifiedManifest.version !== version || verifiedManifest.platforms?.['windows-x86_64']?.url !== installer.browser_download_url) {
-              throw new Error('Published updater manifest verification failed.');
+            // GitHub's Contents API can briefly return the previous blob immediately after a write.
+            // Poll the default branch until the committed manifest is visible, rather than
+            // marking a successful publication as failed due to read-after-write propagation.
+            let verifiedManifest;
+            let lastReadError;
+            for (let attempt = 0; attempt < 12; attempt++) {
+              try {
+                const verify = await github.rest.repos.getContent({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  path: filePath,
+                  ref: 'main',
+                });
+                verifiedManifest = JSON.parse(Buffer.from(verify.data.content, 'base64').toString('utf8'));
+                if (
+                  verifiedManifest.version === version &&
+                  verifiedManifest.platforms?.['windows-x86_64']?.url === installer.browser_download_url &&
+                  verifiedManifest.platforms?.['windows-x86_64']?.signature === signature
+                ) break;
+              } catch (error) {
+                lastReadError = error;
+              }
+              verifiedManifest = undefined;
+              await new Promise(resolve => setTimeout(resolve, 1500));
             }
-            core.info(`Published updater manifest for ${version}: ${installer.browser_download_url}`);
+            if (!verifiedManifest) {
+              throw new Error(`Published updater manifest was not visible after polling. Last read error: ${lastReadError?.message || 'content did not match expected release'}`);
+            }
+            core.info(`Published and verified updater manifest for ${version}: ${installer.browser_download_url}`);
