@@ -48,8 +48,6 @@ fn default_settings() -> Value {
         "autoCheckUpdate": true,
         "hideLauncherOnLaunch": true,
         "showLogWindow": true,
-        // Match the legacy Electron default. The verified GitHub modpack
-        // installer replaces the old ZIP sync path; never opt users into it.
         "dataSyncEnabled": true,
         "discordRPC": true,
         "starTrail": true,
