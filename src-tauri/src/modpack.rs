@@ -2099,9 +2099,39 @@ mod tests {
 
     #[test]
     fn rejects_paths_outside_managed_roots() {
-        assert!(safe_pack_path("options.txt").is_err());
+        assert!(safe_pack_path("options.txt").is_ok());
+        assert!(safe_pack_path("servers.dat").is_ok());
         assert!(safe_pack_path("saves/world/level.dat").is_err());
         assert!(safe_pack_path("mods/../../outside.jar").is_err());
+    }
+
+    #[test]
+    fn merges_cobblemon_servers_without_removing_existing_entries() {
+        let mut root = NbtValue::Compound(vec![(
+            "servers".into(),
+            NbtValue::List(10, vec![nbt_server_entry("Personal", "play.example.org")]),
+        )]);
+        nbt_merge_server_lists(&mut root, None).unwrap();
+        let NbtValue::Compound(fields) = &root else { panic!("root compound") };
+        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers") else { panic!("servers list") };
+        assert_eq!(servers.len(), 3);
+        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("play.example.org")));
+        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("mineclubvn.com")));
+        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("r9-2.ivnbyte.com:23043")));
+    }
+
+    #[test]
+    fn nbt_servers_list_round_trips() {
+        let root = NbtValue::Compound(vec![(
+            "servers".into(),
+            NbtValue::List(10, vec![nbt_server_entry("Cobblemon SMP", "mineclubvn.com")]),
+        )]);
+        let bytes = nbt_serialize_root("", &root).unwrap();
+        let (_, parsed) = nbt_parse_root(&bytes).unwrap();
+        let NbtValue::Compound(fields) = parsed else { panic!("root compound") };
+        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers") else { panic!("servers list") };
+        assert_eq!(servers.len(), 1);
+        assert_eq!(nbt_server_ip(&servers[0]), Some("mineclubvn.com"));
     }
 
     #[test]
