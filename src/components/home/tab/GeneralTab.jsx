@@ -23,7 +23,8 @@ import { isTauri, tauriInvoke } from '../../../utils/desktopBridge'
 export default function GeneralTab({ profile, onProfileUpdated, onRepair, repairing }) {
   const { t } = useLang()
   const [name, setName] = useState(profile?.name || '')
-  const [ram, setRam] = useState(profile?.ramGb || 2)
+  const [ram, setRam] = useState(String(profile?.ramGb || 6))
+  const [ramError, setRamError] = useState('')
   const [winWidth, setWinWidth] = useState(profile?.windowWidth || 854)
   const [winHeight, setWinHeight] = useState(profile?.windowHeight || 480)
   const [jvmArgs, setJvmArgs] = useState(profile?.jvmArgs || '')
@@ -40,7 +41,8 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
     Promise.resolve().then(() => {
       if (!active) return
       setName(profile?.name || '')
-      setRam(profile?.ramGb || 2)
+      setRam(String(profile?.ramGb || 6))
+      setRamError('')
       setWinWidth(profile?.windowWidth || 854)
       setWinHeight(profile?.windowHeight || 480)
       setJvmArgs(profile?.jvmArgs || '')
@@ -58,11 +60,17 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
 
   async function handleSave() {
     if ((!isElectron && !isTauri) || !profile?.id) return
+    const ramValue = Number(ram)
+    if (!Number.isFinite(ramValue) || ramValue < 1 || ramValue > 64) {
+      setRamError('RAM phải nằm trong khoảng 1–64 GB.')
+      return
+    }
+    setRamError('')
     setSaving(true)
     try {
       const patch = {
         name: name.trim() || profile.name,
-        ramGb: ram,
+        ramGb: ramValue,
         windowWidth: Number(winWidth) || 854,
         windowHeight: Number(winHeight) || 480,
         jvmArgs: jvmArgs.trim(),
@@ -84,8 +92,6 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
     setJavaRuntime(javaExe)
     setShowJavaModal(false)
   }
-
-  const ramMarks = [1, 2, 4, 6, 8, 12, 16, 24, 32]
 
   return (
     <div className="p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
@@ -170,37 +176,29 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
 
       {}
       <section className="rounded-2xl border border-white/8 bg-white/[.025] p-5 flex flex-col gap-3">
-      <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-medium text-white/50">Kích thước cửa sổ Minecraft</label>
-        <div className="flex items-center gap-2">
-          <input
-            type="number"
-            value={winWidth}
-            onChange={e => setWinWidth(e.target.value)}
-            placeholder="854"
-            className="flex-1 bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white/85 placeholder-white/20 outline-none focus:border-white/20 transition-all text-center"
-          />
-          <span className="text-white/20 text-xs">×</span>
-          <input
-            type="number"
-            value={winHeight}
-            onChange={e => setWinHeight(e.target.value)}
-            placeholder="480"
-            className="flex-1 bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white/85 placeholder-white/20 outline-none focus:border-white/20 transition-all text-center"
-          />
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <label htmlFor="profile-ram-gb" className="text-xs font-medium text-white/50">{t('profileSettings.general.ramLabel')}</label>
+            <span className="text-xs font-bold text-amber-400">{ram || '—'} GB</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              id="profile-ram-gb"
+              type="number"
+              inputMode="decimal"
+              min="1"
+              max="64"
+              step="0.5"
+              value={ram}
+              onChange={e => { setRam(e.target.value); setRamError('') }}
+              placeholder="6"
+              className="w-full bg-white/5 border border-white/8 rounded-xl px-3 py-2.5 text-sm text-white/85 placeholder-white/20 outline-none focus:border-white/20 transition-all"
+            />
+            <span className="text-xs text-white/40">GB</span>
+          </div>
+          <p className="text-[10px] text-white/30">Nhập dung lượng RAM tối đa dành cho Minecraft (1–64 GB).</p>
+          {ramError && <p className="text-xs text-red-400">{ramError}</p>}
         </div>
-        <div className="flex gap-1.5 flex-wrap">
-          {[['854×480', 854, 480], ['1280×720', 1280, 720], ['1920×1080', 1920, 1080]].map(([label, w, h]) => (
-            <button
-              key={label}
-              onClick={() => { setWinWidth(w); setWinHeight(h) }}
-              className={`text-[10px] px-2 py-1 rounded-lg border transition-all ${winWidth === w && winHeight === h ? 'border-amber-500/40 bg-amber-500/10 text-amber-400' : 'border-white/8 bg-white/3 text-white/30 hover:text-white/60 hover:border-white/15'}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
       </section>
 
       {}
