@@ -423,7 +423,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     const p = profiles.find(x => x.id === pid) || currentProfile
     if (!p) return
     const accId = explicitAccountId || selectedAccount?.id
-    onLaunch(pid, ramMb || (p.ramGb || 4) * 1024, profileName || p.name, accountName || selectedAccount?.username || '', serverAddress, accId)
+    onLaunch(pid, ramMb || (p.ramGb || 6) * 1024, profileName || p.name, accountName || selectedAccount?.username || '', serverAddress, accId)
   }
 
   function handleKill(profileId, accountId) {
@@ -737,7 +737,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
             <div className="grid grid-cols-3 gap-3 mt-5">
               <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">Loader</p><p className="text-sm font-semibold text-white mt-1 capitalize">{currentProfile?.loader || 'Fabric'}</p></div>
               <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">Java</p><p className="text-sm font-semibold text-white mt-1">21</p></div>
-              <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">RAM cấp</p><p className="text-sm font-semibold text-white mt-1">{currentProfile?.ramGb || 4} GB</p></div>
+              <div className="rounded-xl bg-black/20 border border-white/5 p-3"><p className="text-[10px] text-white/40">RAM cấp</p><p className="text-sm font-semibold text-white mt-1">{currentProfile?.ramGb || 6} GB</p></div>
             </div>
             <div className="h-px bg-white/10 my-4" />
           </section>
