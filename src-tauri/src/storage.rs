@@ -50,11 +50,11 @@ fn default_settings() -> Value {
         "showLogWindow": true,
         // Match the legacy Electron default. The verified GitHub modpack
         // installer replaces the old ZIP sync path; never opt users into it.
-        "dataSyncEnabled": false,
-        "discordRPC": false,
+        "dataSyncEnabled": true,
+        "discordRPC": true,
         "starTrail": true,
-        "boostMode": false,
-        "bigCoreMode": false,
+        "boostMode": true,
+        "bigCoreMode": true,
         "fontId": "system",
         "colorAccent": "#4ade80",
         "colorHover": "#86efac",
@@ -69,7 +69,8 @@ fn default_settings() -> Value {
         "language": "vi",
         "gamingMode": false,
         "initialSetupCompleted": false,
-        "closeBehavior": "ask"
+        "closeBehavior": "ask",
+        "gameOptionsDefaultsV1": false
     })
 }
 
@@ -99,6 +100,7 @@ fn setting_allowed(key: &str) -> bool {
             | "gamingMode"
             | "initialSetupCompleted"
             | "closeBehavior"
+            | "gameOptionsDefaultsV1"
     )
 }
 
