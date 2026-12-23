@@ -926,6 +926,26 @@ fn apply_managed_files(
             let source = stage.join(&safe);
             let destination = instance.join(&safe);
             assert_no_symlink_path(instance, &safe)?;
+
+            // Keep personal options when upgrading; seed the original pack options on first install.
+            if normalized.eq_ignore_ascii_case("options.txt") {
+                if !destination.exists() {
+                    fs::copy(&source, &destination).map_err(|e| e.to_string())?;
+                    created.push(destination.clone());
+                }
+                completed_steps += 1;
+                emit_pack_progress(app, "modpack-apply", completed_steps, total_steps,
+                    format!("Giữ hoặc khởi tạo options.txt ({completed_steps}/{total_steps})"));
+                continue;
+            }
+            // The server list is merged after managed files to preserve entries added by players.
+            if normalized.eq_ignore_ascii_case("servers.dat") {
+                completed_steps += 1;
+                emit_pack_progress(app, "modpack-apply", completed_steps, total_steps,
+                    format!("Chuẩn bị danh sách máy chủ ({completed_steps}/{total_steps})"));
+                continue;
+            }
+
             let next_hash = sha256_file(&source)?;
             if let Some(parent) = destination.parent() {
                 fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -933,10 +953,13 @@ fn apply_managed_files(
             if destination.exists() {
                 let current_hash = sha256_file(&destination)?;
                 if current_hash != next_hash {
+                    // Official config overrides are pack-owned; apply corrected pack defaults.
+                    // Iris preferences are excluded earlier and remain user-owned.
                     if old_files.get(&normalized).and_then(Value::as_str)
                         != Some(current_hash.as_str())
+                        && !normalized.starts_with("config/")
                     {
-                        return Err(format!("Tá»‡p ngÆ°á»i chÆ¡i Ä‘Ă£ tá»“n táº¡i hoáº·c bá»‹ chá»‰nh sá»a: {normalized}. KhĂ´ng ghi Ä‘Ă¨."));
+                        return Err(format!("File người chơi đã tồn tại hoặc bị chỉnh sửa: {normalized}. Không ghi đè."));
                     }
                     let backup = rollback.join(&safe);
                     if let Some(parent) = backup.parent() {
@@ -966,6 +989,23 @@ fn apply_managed_files(
                 format!("Áp dụng và xác minh tệp modpack ({completed_steps}/{total_steps})"),
             );
         }
+        // Merge the official pack server list and ensure the primary/fallback entries
+        // exist without deleting any server the player has already saved.
+        let servers_source = stage.join("servers.dat");
+        let servers_destination = instance.join("servers.dat");
+        assert_no_symlink_path(instance, Path::new("servers.dat"))?;
+        if servers_destination.exists() {
+            let backup = rollback.join("servers.dat");
+            fs::copy(&servers_destination, &backup).map_err(|e| e.to_string())?;
+            changed.push((servers_destination.clone(), backup));
+        } else {
+            created.push(servers_destination.clone());
+        }
+        merge_cobblemon_servers_dat(
+            servers_source.is_file().then_some(servers_source.as_path()),
+            &servers_destination,
+        )?;
+
         for (relative, old_hash) in &old_files {
             if is_user_owned_config(relative) {
                 continue;
