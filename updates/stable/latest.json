@@ -1,13 +1,13 @@
 {
-  "version": "0.2.6",
-  "notes": "Cobblemon SMP Launcher 0.2.6",
-  "pub_date": "2026-12-22T17:01:37.227Z",
+  "version": "0.2.7",
+  "notes": "Cobblemon SMP Launcher 0.2.7",
+  "pub_date": "2026-12-23T06:26:29.317Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTYkNIMHRFWUpkS3FibFJIMWRuMmlUSndPdFFOalZLKzRCaTRJVjhBbHpzd3JRRjBCUlFXYkM2VEg2b2ZNNTFOTkowWVRXVm1kOTZ5ekZObC8vSGMvQTdrbktsb3ozVHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTU4ODY4CWZpbGU6Q29iYmxlbW9uIFNNUCBMYXVuY2hlcl8wLjIuNl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjYKREUwalhRR254dXBzSnh2eVJ6YmR4a1UvZ3RmWlhkNjVEWVBadmhUSktoUFJOZUNSUHhBUnFFa082azFTL1RJQyt1RFFDcnZCWmh2Qnl1WEhBa2F0Qmc9PQo=",
-      "url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.6/Cobblemon.SMP.Launcher_0.2.6_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTYkNIMHRFWUpkS2xISm1Tb2tZUGloeHlzdmtRSWtDZW9sK045aUJCUUdrc2FOZUExRzQ1YkdhM0VBTjhYOTgwNWdLSzBZUEtjWTFXd1A0VGUzRVp2Y1lkQUUvbUc1ZXc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDA3MTUzCWZpbGU6Q29iYmxlbW9uIFNNUCBMYXVuY2hlcl8wLjIuN194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yLjcKZjViSHFoTXJGZEN3OHYrVU9hTDB4RkZGZmdyRUV6Nk1aWktnSnNHUmtjNWRJQkNianovRlVtNW5RSG9CdlA0UWhCZWhIbDQ5YTlSWkNrWEluTkhLQmc9PQo=",
+      "url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.7/Cobblemon.SMP.Launcher_0.2.7_x64-setup.exe"
     }
   },
-  "installer_url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.6/Cobblemon.SMP.Launcher_0.2.6_x64-setup.exe",
-  "installer_size": 4187107
+  "installer_url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.7/Cobblemon.SMP.Launcher_0.2.7_x64-setup.exe",
+  "installer_size": 4190358
 }
