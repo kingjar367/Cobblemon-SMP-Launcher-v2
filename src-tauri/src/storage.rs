@@ -251,6 +251,7 @@ pub fn get_profiles() -> Result<Value, String> {
             "loader": "fabric",
             "gameVersion": "1.21.1",
             "loaderVersion": "0.20.1",
+            "ramGb": 6,
             "jvmArgs": "",
             "instancePath": instance.to_string_lossy(),
             "isCustomPath": false,
