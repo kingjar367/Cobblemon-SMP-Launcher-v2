@@ -168,6 +168,11 @@ fn data_dir() -> Result<PathBuf, String> {
     Ok(appdata.join(".CobblemonSMPLauncher"))
 }
 
+// Iris persists per-user shader settings and must never be overwritten or removed by pack sync.
+fn is_user_owned_config(relative: &str) -> bool {
+    relative.replace('\\', "/").eq_ignore_ascii_case("config/iris.properties")
+}
+
 fn safe_pack_path(input: &str) -> Result<PathBuf, String> {
     let normalized = input.replace('\\', "/");
     let parts: Vec<&str> = normalized.split('/').collect();
@@ -714,6 +719,9 @@ fn collect_overrides(
             .name()
             .strip_prefix(&format!("{overrides_prefix}/"))
             .unwrap_or("");
+        if is_user_owned_config(relative) {
+            continue;
+        }
         let safe = match safe_pack_path(relative) {
             Ok(path) => path,
             Err(_) => continue,
@@ -779,6 +787,17 @@ fn apply_managed_files(
     let mut completed_steps = 0usize;
     let operation = (|| -> Result<(), String> {
         for relative in paths {
+            if is_user_owned_config(relative) {
+                completed_steps += 1;
+                emit_pack_progress(
+                    app,
+                    "modpack-apply",
+                    completed_steps,
+                    total_steps,
+                    format!("Giữ cấu hình cá nhân ({completed_steps}/{total_steps})"),
+                );
+                continue;
+            }
             let safe = safe_pack_path(relative)?;
             let normalized = safe.to_string_lossy().replace('\\', "/");
             if !unique.insert(normalized.clone()) {
@@ -830,6 +849,9 @@ fn apply_managed_files(
             );
         }
         for (relative, old_hash) in &old_files {
+            if is_user_owned_config(relative) {
+                continue;
+            }
             if next_files.contains_key(relative) {
                 completed_steps += 1;
                 emit_pack_progress(
@@ -1204,6 +1226,9 @@ fn apply_incremental_update(
         let Some(relative) = name.strip_prefix(&format!("{new_prefix}/")) else {
             continue;
         };
+        if is_user_owned_config(relative) {
+            continue;
+        }
         let safe = match safe_pack_path(relative) {
             Ok(path) => path,
             Err(_) => continue,
@@ -1806,7 +1831,7 @@ fn verify_with_progress(
     if files.is_empty() {
         return Err("Danh sĂ¡ch tá»‡p modpack trá»‘ng; khĂ´ng thá»ƒ xĂ¡c minh bá»™ cĂ i".into());
     }
-    let total = files.len();
+    let total = files.keys().filter(|path| !is_user_owned_config(path)).count();
     if let Some(app) = app {
         emit_pack_progress(
             app,
@@ -1816,7 +1841,12 @@ fn verify_with_progress(
             format!("Đang xác minh SHA-256 (0/{total})"),
         );
     }
-    for (index, (relative, expected)) in files.iter().enumerate() {
+    let mut verified = 0usize;
+    for (relative, expected) in files {
+        if is_user_owned_config(relative) {
+            continue;
+        }
+        verified += 1;
         let relative_path = safe_pack_path(relative)?;
         let expected = expected
             .as_str()
@@ -1846,13 +1876,13 @@ fn verify_with_progress(
             emit_pack_progress(
                 app,
                 phase,
-                index + 1,
+                verified,
                 total,
-                format!("Đang xác minh SHA-256 ({}/{total})", index + 1),
+                format!("Đang xác minh SHA-256 ({verified}/{total})"),
             );
         }
     }
-    Ok((version, files.len()))
+    Ok((version, verified))
 }
 
 fn verify_modpack_instance_blocking(instance_path: String) -> ModpackVerification {
@@ -1894,6 +1924,14 @@ pub async fn install_github_modpack(
 #[cfg(test)]
 mod tests {
     use super::{pack_progress_percent, safe_pack_path, set_all_resource_packs_enabled};
+
+    #[test]
+    fn preserves_user_owned_iris_configuration() {
+        assert!(super::is_user_owned_config("config/iris.properties"));
+        assert!(super::is_user_owned_config("CONFIG/IRIS.PROPERTIES"));
+        assert!(!super::is_user_owned_config("config/sodium-options.json"));
+        assert!(!super::is_user_owned_config("config/iris.properties.bak"));
+    }
 
     #[test]
     fn allows_managed_modpack_roots() {
