@@ -2081,7 +2081,7 @@ pub async fn install_github_modpack(
 
 #[cfg(test)]
 mod tests {
-    use super::{pack_progress_percent, safe_pack_path, set_all_resource_packs_enabled};
+    use super::{nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root, nbt_server_entry, nbt_server_ip, pack_progress_percent, safe_pack_path, set_all_resource_packs_enabled, NbtValue};
 
     #[test]
     fn preserves_user_owned_iris_configuration() {
