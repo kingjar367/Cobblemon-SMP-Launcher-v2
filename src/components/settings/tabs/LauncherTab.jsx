@@ -161,7 +161,7 @@ export default function LauncherTab({ settings, onChange }) {
           description={t('settings.launcher.discordRPCDesc')}
         >
           <Toggle
-            checked={settings.discordRPC ?? false}
+            checked={settings.discordRPC ?? true}
             onChange={v => onChange({ discordRPC: v })}
           />
         </SettingRow>
@@ -170,7 +170,7 @@ export default function LauncherTab({ settings, onChange }) {
           description={t('settings.launcher.boostModeDesc')}
         >
           <Toggle
-            checked={settings.boostMode ?? false}
+            checked={settings.boostMode ?? true}
             onChange={v => onChange({ boostMode: v })}
           />
         </SettingRow>
@@ -179,7 +179,7 @@ export default function LauncherTab({ settings, onChange }) {
           description={t('settings.launcher.bigCoreModeDesc')}
         >
           <Toggle
-            checked={settings.bigCoreMode ?? false}
+            checked={settings.bigCoreMode ?? true}
             onChange={v => onChange({ bigCoreMode: v })}
           />
         </SettingRow>
