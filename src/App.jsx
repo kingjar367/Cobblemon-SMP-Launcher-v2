@@ -411,7 +411,7 @@ function AppInner() {
           loaderVersion: profile.loaderVersion,
           username: account.username,
           uuid: account.uuid,
-          ramMb: ramMb || (profile.ramGb || 4) * 1024,
+          ramMb: ramMb || (profile.ramGb || 6) * 1024,
           serverAddress: serverAddress || 'mineclubvn.com',
           instancePath: profile.instancePath,
         })
