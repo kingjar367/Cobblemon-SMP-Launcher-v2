@@ -140,7 +140,7 @@ export async function loadAppSettings() {
       const remote = await window.electronAPI.getSettings()
       return migrateGameOptionsDefaults(mergeStoredSettings(remote, local))
     } catch {
-      return sanitizeSettings(local)
+      return migrateGameOptionsDefaults(sanitizeSettings(local))
     }
   }
 
