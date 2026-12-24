@@ -1831,8 +1831,12 @@ fn install_github_modpack_blocking(
     let instance = PathBuf::from(&instance_path)
         .canonicalize()
         .map_err(|e| format!("Instance khĂ´ng tá»“n táº¡i: {e}"))?;
-    if !instance.starts_with(&instances_root) {
-        return Err("Instance náº±m ngoĂ i thÆ° má»¥c launcher quáº£n lĂ½".into());
+    if instance.parent() != Some(instances_root.as_path())
+        || instance.file_name().and_then(|name| name.to_str()) != Some("cobblemon-smp")
+    {
+        return Err(
+            "Chỉ cho phép cài đặt lại đúng instance instances/cobblemon-smp của launcher".into(),
+        );
     }
 
     emit_pack_progress(
@@ -1965,34 +1969,21 @@ fn install_github_modpack_blocking(
         }
     }
 
-    let old_version = fs::read_to_string(instance.join(".cobblemon-smp-pack-version"))
-        .ok()
-        .map(|value| value.trim().to_string())
-        .filter(|value| {
-            !value.is_empty()
-                && value.len() <= 80
-                && value
-                    .bytes()
-                    .all(|byte| byte.is_ascii_alphanumeric() || b"._-+".contains(&byte))
-        });
-    if let Some(old_version) = old_version {
-        let cache_dir = instance
-            .join(".cobblemon-smp-sync-cache")
-            .join(format!("delta-{}", asset_id));
-        fs::create_dir_all(&cache_dir).map_err(|error| error.to_string())?;
-        return apply_incremental_update(
-            &app,
-            &client,
-            &instance,
-            IncrementalUpdateRequest {
-                old_version: &old_version,
-                version: &version,
-                latest_url: download_url,
-                latest_size: expected_size,
-                cache_dir: &cache_dir,
-            },
-        );
-    }
+    // A different release (or an invalid local installation) requires a clean
+    // instance. The launcher intentionally removes every file in this profile,
+    // including player-added files and personal settings, before downloading
+    // the replacement pack. Do not attempt a delta update or preserve old data.
+    emit_pack_progress(
+        &app,
+        "modpack-apply",
+        0,
+        1,
+        format!("Phát hiện modpack cần cài lại ({version}); đang xóa toàn bộ instance cũ..."),
+    );
+    fs::remove_dir_all(&instance)
+        .map_err(|error| format!("Không thể xóa instance modpack cũ: {error}"))?;
+    fs::create_dir_all(&instance)
+        .map_err(|error| format!("Không thể tạo lại thư mục instance: {error}"))?;
 
     let cache_dir = instance
         .join(".cobblemon-smp-sync-cache")

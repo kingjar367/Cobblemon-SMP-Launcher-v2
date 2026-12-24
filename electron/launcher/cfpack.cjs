@@ -350,6 +350,22 @@ async function runCfPackInstall(profile, onProgress) {
     onProgress({ phase: 'check', item: 'Kiểm tra cập nhật', percent: 100, log: `Có bản modpack mới: ${latest.tag} (${latest.fileName})` })
     checkAbort()
 
+    // The Cobblemon SMP profile is intentionally disposable on every pack
+    // update. Remove the complete instance before downloading the new archive;
+    // player-added files and personal settings inside this folder are not kept.
+    const resolvedInstance = path.resolve(instancePath)
+    if (path.basename(resolvedInstance).toLowerCase() !== 'cobblemon-smp'
+      || path.basename(path.dirname(resolvedInstance)).toLowerCase() !== 'instances') {
+      throw new Error('Từ chối xóa instance: đường dẫn không phải instances/cobblemon-smp.')
+    }
+    if (fs.existsSync(resolvedInstance) && fs.lstatSync(resolvedInstance).isSymbolicLink()) {
+      throw new Error('Từ chối xóa instance vì đường dẫn là symbolic link.')
+    }
+    onProgress({ phase: 'apply', item: 'Làm sạch Modpack', percent: 0, log: 'Đã phát hiện bản mới — đang xóa toàn bộ thư mục Minecraft cũ...' })
+    fs.rmSync(resolvedInstance, { recursive: true, force: true })
+    fs.mkdirSync(resolvedInstance, { recursive: true })
+    onProgress({ phase: 'apply', item: 'Làm sạch Modpack', percent: 100, log: 'Đã xóa sạch instance cũ. Bắt đầu tải Modpack mới...' })
+
     cacheDir = packCacheDir(instancePath, latest.fileId)
     fs.mkdirSync(cacheDir, { recursive: true })
     const zipPath = path.join(cacheDir, 'modpack.zip')
