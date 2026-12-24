@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:18:17.484Z",
+  "generatedAt": "2026-12-24T15:46:35.779Z",
   "source": "Discord",
   "channels": [
     {
@@ -40,6 +40,35 @@
   ],
   "failedChannels": [],
   "posts": [
+    {
+      "id": "1585633347038609563",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "# 📢 THÔNG BÁO CẬP NHẬT COBBLEMON SMP LAUNCHER – PHIÊN BẢN 0.2.11\n@everyone \nSau quá trình rà soát và cải tiến, **Cobblemon SMP Launcher đã chính thức phát hành phiên bản 0.2.11** với nhiều thay đổi nhằm nâng cao trải nghiệm cài đặt, cập nhật và quản lý Minecraft của người chơi.\n\n### 🔧 Những cải cách đáng chú ý\n\n- **Cải thiện hệ thống cài đặt và cập nhật Modpack:** Tiếp tục hoàn thiện quy trình tải và đồng bộ dữ liệu, hạn chế những lỗi phát sinh trong quá trình cài đặt.\n- **Dọn dẹp dữ liệu cũ:** Bổ sung cơ chế xử lý các tệp và tham chiếu thương hiệu cũ còn sót lại trong hồ sơ Minecraft.\n- **Loại bỏ nhận diện không còn phù hợp:** Giao diện và thông tin launcher được điều chỉnh theo định hướng độc lập của Cobblemon SMP.\n- **Cải thiện thông tin bản quyền:** Cập nhật thông tin nhà phát triển và giấy phép phần mềm rõ ràng hơn.\n- **Hoàn thiện quy trình phát hành:** Launcher đã có hệ thống phát hành và cập nhật phiên bản mới thông qua GitHub.\n\n### 📥 Tải phiên bản mới\n\n**Phiên bản:** `0.2.11`\n\n🔗 **[TẢI COBBLEMON SMP LAUNCHER 0.2.11](https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/launcher-v0.2.11/Cobblemon.SMP.Launcher_0.2.11_x64-setup.exe)**\n\n📋 [Xem chi tiết bản phát hành](https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/tag/launcher-v0.2.11)\n\n### ⚠️ Lưu ý\nNgười chơi đang sử dụng phiên bản cũ nên cập nhật lên phiên bản mới để sử dụng các cải tiến mới nhất. Nếu gặp lỗi trong quá trình cài đặt, cập nhật hoặc khởi chạy Minecraft, hãy gửi ảnh chụp màn hình và tệp log để đội ngũ kỹ thuật kiểm tra.\n\n**Cobblemon SMP – Không ngừng cải tiến để mang đến trải nghiệm chơi game ổn định và thuận tiện hơn.**",
+      "timestamp": "2026-12-24T12:20:49.577000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "Release Cobblemon SMP Launcher v0.2.11 · kingjar367/Cobblemon-SMP-...",
+          "description": "Cobblemon SMP Launcher v0.2.11\n\nLauncher Windows 10/11 x64, built with Tauri 2 + Rust.\nMinecraft 1.21.1, Fabric and Java 21.\nMain server: mineclubvn.com.\nFallback server: r9-2.ivnbyte.com:23043.",
+          "url": "https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/tag/launcher-v0.2.11",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "1585628142934954035",
+      "channelId": "1529468998482264115",
+      "category": "Thông báo",
+      "author": "KingJar",
+      "content": "@everyone\n**Đã có IP chính thức**\n\n🌐 **IP SERVER COBBLEMON SMP**\n\n> IP : `play.mineclubvn.com`",
+      "timestamp": "2026-12-24T12:00:08.822000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
     {
       "id": "1585233499646988310",
       "channelId": "1529468998482264115",
@@ -466,7 +495,7 @@
       "attachments": [
         {
           "name": "IMG_20261115_195518.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b2dbf36&is=6b2c6db6&hm=605245552adaf09271bc3468ffcff26f497af244c2ce9a218e245cb05b442dc8&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b2e67f6&is=6b2d1676&hm=42900379ed0ee4f3d21a2b21d8f0ad06fb0b1b3eb1baf6041524829c7da7daa2&",
           "contentType": "image/png"
         }
       ],
@@ -788,28 +817,6 @@
       "embeds": []
     },
     {
-      "id": "1569232709786538065",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "🎉 COBBLEMON SMP | VINAMC.NET CHÍNH THỨC MỞ LẠI!\n\n@everyone \n\n🐉 Tin vui dành cho toàn thể Nhà Huấn Luyện!\n\nSau một thời gian bảo trì và khắc phục sự cố kết nối đến máy chủ, Cobblemon SMP – VinaMC đã chính thức hoạt động trở lại!\n\nChúng tôi chân thành xin lỗi toàn thể người chơi vì thời gian sửa lỗi kéo dài, khiến mọi người phải chờ đợi và ảnh hưởng đến trải nghiệm chơi game. Cảm ơn mọi người đã kiên nhẫn, thông cảm và tiếp tục đồng hành cùng server trong suốt thời gian vừa qua. ❤️\n\n🎁 QUÀ ĐỀN BÙ – KINGVIPPRO\n\nĐể thay lời xin lỗi và tri ân cộng đồng, server gửi tặng mọi người mã quà:\n\n🎟️ Mã Code: \"KINGVIPPRO\"\n🎁 Phần thưởng: 1 Master Ball\n👥 Giới hạn: 20 lượt nhập trên toàn server.\n\n⚠️ Lưu ý: Code chỉ có thể sử dụng tối đa 20 lượt trên toàn máy chủ. Hãy nhanh tay nhập code để nhận quà nhé!\n\n🔥 Server đã mở cửa trở lại! Hãy đăng nhập, tiếp tục hành trình thu phục Pokémon, khám phá thế giới và xây dựng đội hình của riêng mình!\n\nMột lần nữa, cảm ơn mọi người đã đồng hành cùng COBBLEMON SMP – VINAMC.NET!\n\nChúc mọi người chơi game vui vẻ! 🐉💙",
-      "timestamp": "2026-11-09T06:10:32.947000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
-      "id": "1569223127936794696",
-      "channelId": "1529468998482264115",
-      "category": "Thông báo",
-      "author": "KingJar",
-      "content": "@everyone \nLỗi khá nghiêm trọng nên mong mọi người chờ thêm nhé\n\nFix xong sẽ có code đền bù",
-      "timestamp": "2026-11-09T05:32:28.456000+00:00",
-      "editedTimestamp": null,
-      "attachments": [],
-      "embeds": []
-    },
-    {
       "id": "1569007277585997955",
       "channelId": "1554114432701833246",
       "category": "Cập nhật máy chủ",
@@ -875,7 +882,7 @@
       "attachments": [
         {
           "name": "2026-11-04_20.59.23_3.png",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b2dd543&is=6b2c83c3&hm=6c1f105b8d28298e679d97d912e605004583f1f23b60129e038015c6149fc16e&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b2e7e03&is=6b2d2c83&hm=3aee98df310d93fe770deb613d467bf783c2291627ab62f5a88a214d61506f59&",
           "contentType": "image/png"
         }
       ],
@@ -1024,7 +1031,7 @@
       "attachments": [
         {
           "name": "image-29.webp",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b2d871d&is=6b2c359d&hm=84253d181c144761f9b16cbc958c80f02f88924d553e26866c702fc131beef54&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b2e2fdd&is=6b2cde5d&hm=06a52364feedd9b6f0ace6c238ac7011e0932ca30236f933df2399ae2cafe7bf&",
           "contentType": "image/png"
         }
       ],
@@ -1091,32 +1098,32 @@
       "attachments": [
         {
           "name": "74-png.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b2d9365&is=6b2c41e5&hm=a34ea786963e2deab44bf44951570570620b94a7aaf867b58a56e2778d3e2491&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b2e3c25&is=6b2ceaa5&hm=bb3fbd97fd9896f34e6c5af41f07327d9fffde92b835bc5b49d704e8a56b1f32&",
           "contentType": "image/png"
         },
         {
           "name": "913ccbef79b3324016d8792cb5f04f9a9630fc15.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b2d9366&is=6b2c41e6&hm=3f2ce4b8fffba8b46ceed2f3f1e4341746e29b35f7a4c5d0419f0062a1c8f472&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b2e3c26&is=6b2ceaa6&hm=8afb932d8e0d46d61fc0bb5fcf4710e0f93a60073aee7b9ab42f10bd8dcb42ae&",
           "contentType": "image/png"
         },
         {
           "name": "2028b2065a2eb902b4c573c3170f39f2fc6aea13.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b2d9366&is=6b2c41e6&hm=f488a4334d5cfcd1cfaa0e3c1c52bf12d03ed8adeff4c39c86f80470b1b72da1&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b2e3c26&is=6b2ceaa6&hm=613186ee8f35d28b1f8a4346f1787d1dd9846eb939966a7bea252adeb5cfed7c&",
           "contentType": "image/png"
         },
         {
           "name": "d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b2d9366&is=6b2c41e6&hm=6d16364af52154403974b1e6bdb70254a701de2ee0d3c9fdfe7247ea5d9b6018&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b2e3c26&is=6b2ceaa6&hm=9e19b8ea67d09eb94a848c82ad477fac410867487fd7ba80084fb3ca2d0bf1df&",
           "contentType": "image/png"
         },
         {
           "name": "5908a1734c84e74fddd14dd07755594d1f64ce9f.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b2d9366&is=6b2c41e6&hm=a71525c7e17a722e71f0304d3efac854a13aaeac3980456ed56896d09f4393a4&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b2e3c26&is=6b2ceaa6&hm=e73a20635b48a351dc995372a16ce6e215ddd11f98a5966f4aefe3ebfea874cb&",
           "contentType": "image/png"
         },
         {
           "name": "53d1d01579fb272bd48d01e69720134786e42d59.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b2d9366&is=6b2c41e6&hm=fd003d72fa9656c0effc8d21d97b1b000fca0edb809e31d97f894fb1f6c92ba7&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b2e3c26&is=6b2ceaa6&hm=942479b6130102f5b8e202daacf482e3b19b85048409218c12ce215d6b12f94e&",
           "contentType": "image/png"
         }
       ],
