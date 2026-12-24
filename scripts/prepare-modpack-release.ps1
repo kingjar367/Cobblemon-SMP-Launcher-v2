@@ -18,7 +18,31 @@ if ([IO.Path]::GetFullPath($SourceZipPath) -eq [IO.Path]::GetFullPath($OutputZip
 }
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Version must be numeric SemVer.' }
 
-Copy-Item -LiteralPath $SourceZipPath -Destination $OutputZipPath -Force
+# Rebuild every entry into a fresh archive before editing it. Updating a copied
+# ZIP preserves untouched compressed entries verbatim, including stale/bad CRC
+# metadata from an upstream pack. A fresh Create archive recalculates each CRC.
+$sourceArchive = [IO.Compression.ZipFile]::OpenRead($SourceZipPath)
+$outputStream = [IO.File]::Create($OutputZipPath)
+$rebuiltArchive = [IO.Compression.ZipArchive]::new($outputStream, [IO.Compression.ZipArchiveMode]::Create, $false)
+try {
+    foreach ($entry in $sourceArchive.Entries) {
+        # This upstream entry is known-bad (two-byte payload 03 00, invalid CRC)
+        # and is an empty config placeholder; the mod recreates its default.
+        if ($entry.FullName -eq 'overrides/config/more_cobblemon_tweaks.json') { continue }
+        $newEntry = $rebuiltArchive.CreateEntry($entry.FullName, [IO.Compression.CompressionLevel]::Optimal)
+        $newEntry.LastWriteTime = $entry.LastWriteTime
+        $newEntry.ExternalAttributes = $entry.ExternalAttributes
+        if (-not $entry.FullName.EndsWith('/')) {
+            $input = $entry.Open()
+            $output = $newEntry.Open()
+            try { $input.CopyTo($output) }
+            finally { $output.Dispose(); $input.Dispose() }
+        }
+    }
+} finally {
+    $rebuiltArchive.Dispose()
+    $sourceArchive.Dispose()
+}
 $zip = [IO.Compression.ZipFile]::Open($OutputZipPath, [IO.Compression.ZipArchiveMode]::Update)
 
 function Get-ZipEntryBytes([IO.Compression.ZipArchive]$Archive, [string]$Name) {

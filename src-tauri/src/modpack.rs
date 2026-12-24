@@ -1134,7 +1134,12 @@ fn collect_overrides(
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
         let mut output = File::create(&dest).map_err(|e| e.to_string())?;
-        std::io::copy(&mut entry, &mut output).map_err(|e| e.to_string())?;
+        let entry_name = entry.name().to_string();
+        std::io::copy(&mut entry, &mut output).map_err(|e| {
+            format!(
+                "Không giải nén/kiểm tra CRC entry {entry_name} trong ZIP modpack: {e}"
+            )
+        })?;
         staged.push(safe.to_string_lossy().replace('\\', "/"));
         emit_pack_progress(
             app,
@@ -2033,7 +2038,9 @@ fn install_github_modpack_blocking(
     let mut manifest_text = String::new();
     manifest_entry
         .read_to_string(&mut manifest_text)
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| {
+            format!("Không đọc/kiểm tra CRC entry {manifest_path} trong ZIP modpack: {e}")
+        })?;
     drop(manifest_entry);
     let manifest: Value = serde_json::from_str(&manifest_text)
         .map_err(|e| format!("manifest.json khĂ´ng há»£p lá»‡: {e}"))?;
