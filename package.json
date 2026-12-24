@@ -1,7 +1,7 @@
 {
   "name": "cobblemon-smp-launcher",
   "private": true,
-  "version": "0.2.8",
+  "version": "0.2.11",
   "description": "Launcher tiáº¿ng Viá»‡t dĂ nh riĂªng cho mĂ¡y chá»§ Cobblemon SMP",
   "author": "Cobblemon SMP",
   "type": "module",
@@ -56,7 +56,7 @@
   "build": {
     "appId": "com.kingjar.cobblemonsmp.launcher",
     "productName": "Cobblemon SMP Launcher",
-    "copyright": "Copyright Â© 2026 Cobblemon SMP Launcher contributors; portions Â© FoxStudio",
+    "copyright": "Copyright ? 2026 Cobblemon SMP Launcher contributors",
     "asar": true,
     "directories": {
       "output": "dist-electron",
@@ -120,8 +120,7 @@
         }
       ],
       "icon": "public/icon.png",
-      "category": "Game",
-      "maintainer": "FoxStudio <contact@foxstudio.dev>"
+      "category": "Game"
     },
     "mac": {
       "target": [

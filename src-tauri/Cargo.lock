@@ -489,10 +489,10 @@ dependencies = [
 
 [[package]]
 name = "cobblemon-smp-launcher"
-version = "0.2.8"
+version = "0.2.11"
 dependencies = [
- "flate2",
  "chrono",
+ "flate2",
  "reqwest 0.12.28",
  "serde",
  "serde_json",

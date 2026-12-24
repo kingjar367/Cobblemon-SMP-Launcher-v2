@@ -1,8 +1,8 @@
 [package]
 name = "cobblemon-smp-launcher"
-version = "0.2.8"
+version = "0.2.11"
 description = "Cobblemon SMP Launcher desktop application"
-authors = ["Cobblemon SMP", "FoxStudio"]
+authors = ["Cobblemon SMP"]
 edition = "2021"
 rust-version = "1.77.2"
 

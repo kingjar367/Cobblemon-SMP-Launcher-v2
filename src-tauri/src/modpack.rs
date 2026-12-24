@@ -171,7 +171,9 @@ fn data_dir() -> Result<PathBuf, String> {
 
 // Iris persists per-user shader settings and must never be overwritten or removed by pack sync.
 fn is_user_owned_config(relative: &str) -> bool {
-    relative.replace('\\', "/").eq_ignore_ascii_case("config/iris.properties")
+    relative
+        .replace('\\', "/")
+        .eq_ignore_ascii_case("config/iris.properties")
 }
 
 fn safe_pack_path(input: &str) -> Result<PathBuf, String> {
@@ -209,116 +211,313 @@ fn safe_pack_path(input: &str) -> Result<PathBuf, String> {
     Ok(parts.iter().collect())
 }
 
-
 #[derive(Clone, Debug)]
 enum NbtValue {
-    Byte(i8), Short(i16), Int(i32), Long(i64), Float(f32), Double(f64),
-    ByteArray(Vec<i8>), String(String), List(u8, Vec<NbtValue>),
-    Compound(Vec<(String, NbtValue)>), IntArray(Vec<i32>), LongArray(Vec<i64>),
+    Byte(i8),
+    Short(i16),
+    Int(i32),
+    Long(i64),
+    Float(f32),
+    Double(f64),
+    ByteArray(Vec<i8>),
+    String(String),
+    List(u8, Vec<NbtValue>),
+    Compound(Vec<(String, NbtValue)>),
+    IntArray(Vec<i32>),
+    LongArray(Vec<i64>),
 }
 fn nbt_take<'a>(bytes: &'a [u8], pos: &mut usize, len: usize) -> Result<&'a [u8], String> {
     let end = (*pos).checked_add(len).ok_or("NBT length overflow")?;
     let value = bytes.get(*pos..end).ok_or("NBT data truncated")?;
-    *pos = end; Ok(value)
+    *pos = end;
+    Ok(value)
 }
-fn nbt_u8(b:&[u8],p:&mut usize)->Result<u8,String>{Ok(nbt_take(b,p,1)?[0])}
-fn nbt_i16(b:&[u8],p:&mut usize)->Result<i16,String>{Ok(i16::from_be_bytes(nbt_take(b,p,2)?.try_into().unwrap()))}
-fn nbt_i32(b:&[u8],p:&mut usize)->Result<i32,String>{Ok(i32::from_be_bytes(nbt_take(b,p,4)?.try_into().unwrap()))}
-fn nbt_i64(b:&[u8],p:&mut usize)->Result<i64,String>{Ok(i64::from_be_bytes(nbt_take(b,p,8)?.try_into().unwrap()))}
-fn nbt_string(b:&[u8],p:&mut usize)->Result<String,String>{
-    let len=nbt_i16(b,p)? as u16 as usize;
-    String::from_utf8(nbt_take(b,p,len)?.to_vec()).map_err(|e|format!("NBT string UTF-8 invalid: {e}"))
+fn nbt_u8(b: &[u8], p: &mut usize) -> Result<u8, String> {
+    Ok(nbt_take(b, p, 1)?[0])
 }
-fn nbt_len(b:&[u8],p:&mut usize)->Result<usize,String>{
-    let len=nbt_i32(b,p)?;
-    if !(0..=1_000_000).contains(&len){return Err("NBT collection length outside safe limits".into())}
+fn nbt_i16(b: &[u8], p: &mut usize) -> Result<i16, String> {
+    Ok(i16::from_be_bytes(nbt_take(b, p, 2)?.try_into().unwrap()))
+}
+fn nbt_i32(b: &[u8], p: &mut usize) -> Result<i32, String> {
+    Ok(i32::from_be_bytes(nbt_take(b, p, 4)?.try_into().unwrap()))
+}
+fn nbt_i64(b: &[u8], p: &mut usize) -> Result<i64, String> {
+    Ok(i64::from_be_bytes(nbt_take(b, p, 8)?.try_into().unwrap()))
+}
+fn nbt_string(b: &[u8], p: &mut usize) -> Result<String, String> {
+    let len = nbt_i16(b, p)? as u16 as usize;
+    String::from_utf8(nbt_take(b, p, len)?.to_vec())
+        .map_err(|e| format!("NBT string UTF-8 invalid: {e}"))
+}
+fn nbt_len(b: &[u8], p: &mut usize) -> Result<usize, String> {
+    let len = nbt_i32(b, p)?;
+    if !(0..=1_000_000).contains(&len) {
+        return Err("NBT collection length outside safe limits".into());
+    }
     Ok(len as usize)
 }
-fn nbt_read_payload(kind:u8,b:&[u8],p:&mut usize,depth:usize)->Result<NbtValue,String>{
-    if depth>64{return Err("NBT nesting too deep".into())}
+fn nbt_read_payload(kind: u8, b: &[u8], p: &mut usize, depth: usize) -> Result<NbtValue, String> {
+    if depth > 64 {
+        return Err("NBT nesting too deep".into());
+    }
     Ok(match kind {
-        1=>NbtValue::Byte(nbt_u8(b,p)? as i8),
-        2=>NbtValue::Short(nbt_i16(b,p)?),
-        3=>NbtValue::Int(nbt_i32(b,p)?),
-        4=>NbtValue::Long(nbt_i64(b,p)?),
-        5=>NbtValue::Float(f32::from_bits(u32::from_be_bytes(nbt_take(b,p,4)?.try_into().unwrap()))),
-        6=>NbtValue::Double(f64::from_bits(u64::from_be_bytes(nbt_take(b,p,8)?.try_into().unwrap()))),
-        7=>{let n=nbt_len(b,p)?;NbtValue::ByteArray(nbt_take(b,p,n)?.iter().map(|v|*v as i8).collect())},
-        8=>NbtValue::String(nbt_string(b,p)?),
-        9=>{let child=nbt_u8(b,p)?;let n=nbt_len(b,p)?;if child==0&&n>0{return Err("Invalid NBT end-tag list".into())}let mut v=Vec::with_capacity(n);for _ in 0..n{v.push(nbt_read_payload(child,b,p,depth+1)?)}NbtValue::List(child,v)},
-        10=>{let mut v=Vec::new();loop{let child=nbt_u8(b,p)?;if child==0{break}let name=nbt_string(b,p)?;v.push((name,nbt_read_payload(child,b,p,depth+1)?))}NbtValue::Compound(v)},
-        11=>{let n=nbt_len(b,p)?;let mut v=Vec::with_capacity(n);for _ in 0..n{v.push(nbt_i32(b,p)?)}NbtValue::IntArray(v)},
-        12=>{let n=nbt_len(b,p)?;let mut v=Vec::with_capacity(n);for _ in 0..n{v.push(nbt_i64(b,p)?)}NbtValue::LongArray(v)},
-        _=>return Err(format!("Unsupported NBT tag type: {kind}")),
+        1 => NbtValue::Byte(nbt_u8(b, p)? as i8),
+        2 => NbtValue::Short(nbt_i16(b, p)?),
+        3 => NbtValue::Int(nbt_i32(b, p)?),
+        4 => NbtValue::Long(nbt_i64(b, p)?),
+        5 => NbtValue::Float(f32::from_bits(u32::from_be_bytes(
+            nbt_take(b, p, 4)?.try_into().unwrap(),
+        ))),
+        6 => NbtValue::Double(f64::from_bits(u64::from_be_bytes(
+            nbt_take(b, p, 8)?.try_into().unwrap(),
+        ))),
+        7 => {
+            let n = nbt_len(b, p)?;
+            NbtValue::ByteArray(nbt_take(b, p, n)?.iter().map(|v| *v as i8).collect())
+        }
+        8 => NbtValue::String(nbt_string(b, p)?),
+        9 => {
+            let child = nbt_u8(b, p)?;
+            let n = nbt_len(b, p)?;
+            if child == 0 && n > 0 {
+                return Err("Invalid NBT end-tag list".into());
+            }
+            let mut v = Vec::with_capacity(n);
+            for _ in 0..n {
+                v.push(nbt_read_payload(child, b, p, depth + 1)?)
+            }
+            NbtValue::List(child, v)
+        }
+        10 => {
+            let mut v = Vec::new();
+            loop {
+                let child = nbt_u8(b, p)?;
+                if child == 0 {
+                    break;
+                }
+                let name = nbt_string(b, p)?;
+                v.push((name, nbt_read_payload(child, b, p, depth + 1)?))
+            }
+            NbtValue::Compound(v)
+        }
+        11 => {
+            let n = nbt_len(b, p)?;
+            let mut v = Vec::with_capacity(n);
+            for _ in 0..n {
+                v.push(nbt_i32(b, p)?)
+            }
+            NbtValue::IntArray(v)
+        }
+        12 => {
+            let n = nbt_len(b, p)?;
+            let mut v = Vec::with_capacity(n);
+            for _ in 0..n {
+                v.push(nbt_i64(b, p)?)
+            }
+            NbtValue::LongArray(v)
+        }
+        _ => return Err(format!("Unsupported NBT tag type: {kind}")),
     })
 }
-fn nbt_put_string(out:&mut Vec<u8>,v:&str)->Result<(),String>{
-    let n=u16::try_from(v.len()).map_err(|_|"NBT string too long")?;
-    out.extend_from_slice(&n.to_be_bytes());out.extend_from_slice(v.as_bytes());Ok(())
-}
-fn nbt_put_len(out:&mut Vec<u8>,n:usize)->Result<(),String>{
-    out.extend_from_slice(&i32::try_from(n).map_err(|_|"NBT collection too large")?.to_be_bytes());Ok(())
-}
-fn nbt_kind(v:&NbtValue)->u8{match v{NbtValue::Byte(_)=>1,NbtValue::Short(_)=>2,NbtValue::Int(_)=>3,NbtValue::Long(_)=>4,NbtValue::Float(_)=>5,NbtValue::Double(_)=>6,NbtValue::ByteArray(_)=>7,NbtValue::String(_)=>8,NbtValue::List(_,_)=>9,NbtValue::Compound(_)=>10,NbtValue::IntArray(_)=>11,NbtValue::LongArray(_)=>12}}
-fn nbt_write_payload(kind:u8,v:&NbtValue,out:&mut Vec<u8>,depth:usize)->Result<(),String>{
-    if depth>64{return Err("NBT nesting too deep".into())}
-    match(kind,v){
-        (1,NbtValue::Byte(x))=>out.push(*x as u8),
-        (2,NbtValue::Short(x))=>out.extend_from_slice(&x.to_be_bytes()),
-        (3,NbtValue::Int(x))=>out.extend_from_slice(&x.to_be_bytes()),
-        (4,NbtValue::Long(x))=>out.extend_from_slice(&x.to_be_bytes()),
-        (5,NbtValue::Float(x))=>out.extend_from_slice(&x.to_bits().to_be_bytes()),
-        (6,NbtValue::Double(x))=>out.extend_from_slice(&x.to_bits().to_be_bytes()),
-        (7,NbtValue::ByteArray(x))=>{nbt_put_len(out,x.len())?;out.extend(x.iter().map(|b|*b as u8))},
-        (8,NbtValue::String(x))=>nbt_put_string(out,x)?,
-        (9,NbtValue::List(child,x))=>{out.push(*child);nbt_put_len(out,x.len())?;for item in x{nbt_write_payload(*child,item,out,depth+1)?}},
-        (10,NbtValue::Compound(x))=>{for(name,item)in x{let id=nbt_kind(item);out.push(id);nbt_put_string(out,name)?;nbt_write_payload(id,item,out,depth+1)?}out.push(0)},
-        (11,NbtValue::IntArray(x))=>{nbt_put_len(out,x.len())?;for n in x{out.extend_from_slice(&n.to_be_bytes())}},
-        (12,NbtValue::LongArray(x))=>{nbt_put_len(out,x.len())?;for n in x{out.extend_from_slice(&n.to_be_bytes())}},
-        _=>return Err("NBT tag/value mismatch".into()),
-    }Ok(())
-}
-fn nbt_parse_root(raw:&[u8])->Result<(String,NbtValue),String>{
-    let mut p=0;if nbt_u8(raw,&mut p)?!=10{return Err("servers.dat root is not an NBT compound".into())}
-    let name=nbt_string(raw,&mut p)?;let root=nbt_read_payload(10,raw,&mut p,0)?;
-    if p!=raw.len(){return Err("Unexpected trailing bytes in NBT".into())}Ok((name,root))
-}
-fn nbt_serialize_root(name:&str,root:&NbtValue)->Result<Vec<u8>,String>{
-    let mut out=vec![10];nbt_put_string(&mut out,name)?;nbt_write_payload(10,root,&mut out,0)?;Ok(out)
-}
-fn nbt_read_servers(path:&Path)->Result<(String,NbtValue),String>{
-    let bytes=fs::read(path).map_err(|e|format!("Cannot read {}: {e}",path.display()))?;
-    let raw=if bytes.starts_with(&[0x1f,0x8b]){let mut d=GzDecoder::new(bytes.as_slice());let mut out=Vec::new();d.read_to_end(&mut out).map_err(|e|format!("Invalid gzip servers.dat: {e}"))?;out}else{bytes};
-    nbt_parse_root(&raw)
-}
-fn nbt_server_ip(v:&NbtValue)->Option<&str>{
-    if let NbtValue::Compound(fields)=v{fields.iter().find_map(|(k,v)|if k=="ip"{if let NbtValue::String(s)=v{Some(s.as_str())}else{None}}else{None})}else{None}
-}
-fn nbt_server_entry(name:&str,ip:&str)->NbtValue{
-    NbtValue::Compound(vec![("name".into(),NbtValue::String(name.into())),("ip".into(),NbtValue::String(ip.into())),("acceptTextures".into(),NbtValue::Byte(1))])
-}
-fn nbt_merge_server_lists(target:&mut NbtValue,source:Option<NbtValue>)->Result<(),String>{
-    let fields=match target{NbtValue::Compound(v)=>v,_=>return Err("Invalid servers.dat root".into())};
-    let mut incoming=Vec::new();
-    if let Some(NbtValue::Compound(src))=source{if let Some((_,NbtValue::List(10,items)))=src.iter().find(|(k,_)|k=="servers"){incoming.extend(items.clone())}}
-    let idx=match fields.iter().position(|(k,_)|k=="servers"){Some(i)=>i,None=>{fields.push(("servers".into(),NbtValue::List(10,Vec::new())));fields.len()-1}};
-    let items=match &mut fields[idx].1{NbtValue::List(10,v)=>v,_=>return Err("servers.dat has an invalid servers list".into())};
-    incoming.extend([nbt_server_entry("Cobblemon SMP","mineclubvn.com"),nbt_server_entry("Cobblemon SMP (Dự phòng)","r9-2.ivnbyte.com:23043")]);
-    for entry in incoming{let Some(ip)=nbt_server_ip(&entry)else{continue};if !items.iter().any(|old|nbt_server_ip(old).is_some_and(|v|v.eq_ignore_ascii_case(ip))){items.push(entry)}}
+fn nbt_put_string(out: &mut Vec<u8>, v: &str) -> Result<(), String> {
+    let n = u16::try_from(v.len()).map_err(|_| "NBT string too long")?;
+    out.extend_from_slice(&n.to_be_bytes());
+    out.extend_from_slice(v.as_bytes());
     Ok(())
 }
-fn merge_cobblemon_servers_dat(pack_file:Option<&Path>,destination:&Path)->Result<(),String>{
-    let(name,mut target)=if destination.is_file(){nbt_read_servers(destination)?}else{("".into(),NbtValue::Compound(Vec::new()))};
-    let source=if let Some(path)=pack_file.filter(|p|p.is_file()){Some(nbt_read_servers(path)?.1)}else{None};
-    nbt_merge_server_lists(&mut target,source)?;
-    let raw=nbt_serialize_root(&name,&target)?;
-    let temp=destination.with_extension("dat.cobblemon-tmp");
-    let file=File::create(&temp).map_err(|e|e.to_string())?;
-    let mut encoder=GzEncoder::new(file,Compression::default());
-    encoder.write_all(&raw).map_err(|e|e.to_string())?;
-    encoder.finish().map_err(|e|e.to_string())?;
-    if destination.exists(){fs::remove_file(destination).map_err(|e|e.to_string())?}
-    fs::rename(&temp,destination).map_err(|e|e.to_string())
+fn nbt_put_len(out: &mut Vec<u8>, n: usize) -> Result<(), String> {
+    out.extend_from_slice(
+        &i32::try_from(n)
+            .map_err(|_| "NBT collection too large")?
+            .to_be_bytes(),
+    );
+    Ok(())
+}
+fn nbt_kind(v: &NbtValue) -> u8 {
+    match v {
+        NbtValue::Byte(_) => 1,
+        NbtValue::Short(_) => 2,
+        NbtValue::Int(_) => 3,
+        NbtValue::Long(_) => 4,
+        NbtValue::Float(_) => 5,
+        NbtValue::Double(_) => 6,
+        NbtValue::ByteArray(_) => 7,
+        NbtValue::String(_) => 8,
+        NbtValue::List(_, _) => 9,
+        NbtValue::Compound(_) => 10,
+        NbtValue::IntArray(_) => 11,
+        NbtValue::LongArray(_) => 12,
+    }
+}
+fn nbt_write_payload(
+    kind: u8,
+    v: &NbtValue,
+    out: &mut Vec<u8>,
+    depth: usize,
+) -> Result<(), String> {
+    if depth > 64 {
+        return Err("NBT nesting too deep".into());
+    }
+    match (kind, v) {
+        (1, NbtValue::Byte(x)) => out.push(*x as u8),
+        (2, NbtValue::Short(x)) => out.extend_from_slice(&x.to_be_bytes()),
+        (3, NbtValue::Int(x)) => out.extend_from_slice(&x.to_be_bytes()),
+        (4, NbtValue::Long(x)) => out.extend_from_slice(&x.to_be_bytes()),
+        (5, NbtValue::Float(x)) => out.extend_from_slice(&x.to_bits().to_be_bytes()),
+        (6, NbtValue::Double(x)) => out.extend_from_slice(&x.to_bits().to_be_bytes()),
+        (7, NbtValue::ByteArray(x)) => {
+            nbt_put_len(out, x.len())?;
+            out.extend(x.iter().map(|b| *b as u8))
+        }
+        (8, NbtValue::String(x)) => nbt_put_string(out, x)?,
+        (9, NbtValue::List(child, x)) => {
+            out.push(*child);
+            nbt_put_len(out, x.len())?;
+            for item in x {
+                nbt_write_payload(*child, item, out, depth + 1)?
+            }
+        }
+        (10, NbtValue::Compound(x)) => {
+            for (name, item) in x {
+                let id = nbt_kind(item);
+                out.push(id);
+                nbt_put_string(out, name)?;
+                nbt_write_payload(id, item, out, depth + 1)?
+            }
+            out.push(0)
+        }
+        (11, NbtValue::IntArray(x)) => {
+            nbt_put_len(out, x.len())?;
+            for n in x {
+                out.extend_from_slice(&n.to_be_bytes())
+            }
+        }
+        (12, NbtValue::LongArray(x)) => {
+            nbt_put_len(out, x.len())?;
+            for n in x {
+                out.extend_from_slice(&n.to_be_bytes())
+            }
+        }
+        _ => return Err("NBT tag/value mismatch".into()),
+    }
+    Ok(())
+}
+fn nbt_parse_root(raw: &[u8]) -> Result<(String, NbtValue), String> {
+    let mut p = 0;
+    if nbt_u8(raw, &mut p)? != 10 {
+        return Err("servers.dat root is not an NBT compound".into());
+    }
+    let name = nbt_string(raw, &mut p)?;
+    let root = nbt_read_payload(10, raw, &mut p, 0)?;
+    if p != raw.len() {
+        return Err("Unexpected trailing bytes in NBT".into());
+    }
+    Ok((name, root))
+}
+fn nbt_serialize_root(name: &str, root: &NbtValue) -> Result<Vec<u8>, String> {
+    let mut out = vec![10];
+    nbt_put_string(&mut out, name)?;
+    nbt_write_payload(10, root, &mut out, 0)?;
+    Ok(out)
+}
+fn nbt_read_servers(path: &Path) -> Result<(String, NbtValue), String> {
+    let bytes = fs::read(path).map_err(|e| format!("Cannot read {}: {e}", path.display()))?;
+    let raw = if bytes.starts_with(&[0x1f, 0x8b]) {
+        let mut d = GzDecoder::new(bytes.as_slice());
+        let mut out = Vec::new();
+        d.read_to_end(&mut out)
+            .map_err(|e| format!("Invalid gzip servers.dat: {e}"))?;
+        out
+    } else {
+        bytes
+    };
+    nbt_parse_root(&raw)
+}
+fn nbt_server_ip(v: &NbtValue) -> Option<&str> {
+    if let NbtValue::Compound(fields) = v {
+        fields.iter().find_map(|(k, v)| {
+            if k == "ip" {
+                if let NbtValue::String(s) = v {
+                    Some(s.as_str())
+                } else {
+                    None
+                }
+            } else {
+                None
+            }
+        })
+    } else {
+        None
+    }
+}
+fn nbt_server_entry(name: &str, ip: &str) -> NbtValue {
+    NbtValue::Compound(vec![
+        ("name".into(), NbtValue::String(name.into())),
+        ("ip".into(), NbtValue::String(ip.into())),
+        ("acceptTextures".into(), NbtValue::Byte(1)),
+    ])
+}
+fn nbt_merge_server_lists(target: &mut NbtValue, source: Option<NbtValue>) -> Result<(), String> {
+    let fields = match target {
+        NbtValue::Compound(v) => v,
+        _ => return Err("Invalid servers.dat root".into()),
+    };
+    let mut incoming = Vec::new();
+    if let Some(NbtValue::Compound(src)) = source {
+        if let Some((_, NbtValue::List(10, items))) = src.iter().find(|(k, _)| k == "servers") {
+            incoming.extend(items.clone())
+        }
+    }
+    let idx = match fields.iter().position(|(k, _)| k == "servers") {
+        Some(i) => i,
+        None => {
+            fields.push(("servers".into(), NbtValue::List(10, Vec::new())));
+            fields.len() - 1
+        }
+    };
+    let items = match &mut fields[idx].1 {
+        NbtValue::List(10, v) => v,
+        _ => return Err("servers.dat has an invalid servers list".into()),
+    };
+    incoming.extend([
+        nbt_server_entry("Cobblemon SMP", "mineclubvn.com"),
+        nbt_server_entry("Cobblemon SMP (Dự phòng)", "r9-2.ivnbyte.com:23043"),
+    ]);
+    for entry in incoming {
+        let Some(ip) = nbt_server_ip(&entry) else {
+            continue;
+        };
+        if !items
+            .iter()
+            .any(|old| nbt_server_ip(old).is_some_and(|v| v.eq_ignore_ascii_case(ip)))
+        {
+            items.push(entry)
+        }
+    }
+    Ok(())
+}
+fn merge_cobblemon_servers_dat(pack_file: Option<&Path>, destination: &Path) -> Result<(), String> {
+    let (name, mut target) = if destination.is_file() {
+        nbt_read_servers(destination)?
+    } else {
+        ("".into(), NbtValue::Compound(Vec::new()))
+    };
+    let source = if let Some(path) = pack_file.filter(|p| p.is_file()) {
+        Some(nbt_read_servers(path)?.1)
+    } else {
+        None
+    };
+    nbt_merge_server_lists(&mut target, source)?;
+    let raw = nbt_serialize_root(&name, &target)?;
+    let temp = destination.with_extension("dat.cobblemon-tmp");
+    let file = File::create(&temp).map_err(|e| e.to_string())?;
+    let mut encoder = GzEncoder::new(file, Compression::default());
+    encoder.write_all(&raw).map_err(|e| e.to_string())?;
+    encoder.finish().map_err(|e| e.to_string())?;
+    if destination.exists() {
+        fs::remove_file(destination).map_err(|e| e.to_string())?
+    }
+    fs::rename(&temp, destination).map_err(|e| e.to_string())
 }
 
 fn resource_pack_ids(resourcepacks_dir: &Path) -> Result<Vec<String>, String> {
@@ -395,6 +594,106 @@ fn ensure_all_resource_packs_enabled(instance: &Path) -> Result<usize, String> {
             .map_err(|e| format!("Không thể áp dụng options.txt: {e}"))?;
     }
     Ok(packs.len().saturating_sub(1))
+}
+
+fn remove_legacy_vinamc_artifacts(profile: &Path) -> Result<Vec<String>, String> {
+    let legacy_files = [
+        "mods/vinamc-coin-gui-1.0.0.jar",
+        "mods/vinamc-coin-ui-1.0.0.jar",
+        "mods/vinamc-premium-keys-client-0.1.0.jar",
+        "resourcepacks/VinaMC-Premium-Keys-1.21.1.zip",
+    ];
+    let mut removed = Vec::new();
+    for relative in legacy_files {
+        let path = profile.join(relative);
+        let metadata = match fs::symlink_metadata(&path) {
+            Ok(metadata) => metadata,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(format!("Không thể kiểm tra tệp cũ {relative}: {error}")),
+        };
+        if !metadata.file_type().is_file() {
+            return Err(format!(
+                "Từ chối xóa {relative}: đây không phải tệp thông thường."
+            ));
+        }
+        fs::remove_file(&path)
+            .map_err(|error| format!("Không thể xóa thành phần VinaMC {relative}: {error}"))?;
+        removed.push(relative.to_string());
+    }
+
+    let options_path = profile.join("options.txt");
+    if options_path.is_file() {
+        let original = fs::read_to_string(&options_path)
+            .map_err(|error| format!("Không thể đọc options.txt: {error}"))?;
+        let mut updated = String::with_capacity(original.len());
+        let mut changed = false;
+        for line in original.split_inclusive('\n') {
+            let ending = if line.ends_with("\r\n") {
+                "\r\n"
+            } else if line.ends_with('\n') {
+                "\n"
+            } else {
+                ""
+            };
+            let content = line.trim_end_matches(['\r', '\n']);
+            if let Some(value) = content.strip_prefix("resourcePacks:") {
+                if let Ok(mut packs) = serde_json::from_str::<Vec<String>>(value) {
+                    let old_len = packs.len();
+                    packs.retain(|pack| {
+                        !pack.eq_ignore_ascii_case("file/VinaMC-Premium-Keys-1.21.1.zip")
+                    });
+                    if packs.len() != old_len {
+                        updated.push_str("resourcePacks:");
+                        updated.push_str(
+                            &serde_json::to_string(&packs).map_err(|error| error.to_string())?,
+                        );
+                        updated.push_str(ending);
+                        changed = true;
+                        continue;
+                    }
+                }
+            }
+            updated.push_str(line);
+        }
+        if changed {
+            fs::write(&options_path, updated).map_err(|error| {
+                format!("Không thể cập nhật resourcePacks trong options.txt: {error}")
+            })?;
+        }
+    }
+
+    let favorites_path = profile.join("config/roughlyenoughitems/favorites.json5");
+    if favorites_path.is_file() {
+        let original = fs::read_to_string(&favorites_path)
+            .map_err(|error| format!("Không thể đọc REI favorites: {error}"))?;
+        let mut lines = original
+            .lines()
+            .filter(|line| !line.to_ascii_lowercase().contains("vinamc:"))
+            .map(str::to_string)
+            .collect::<Vec<_>>();
+        for index in 0..lines.len() {
+            if lines[index].trim() == "]" {
+                if let Some(previous) = lines[..index]
+                    .iter_mut()
+                    .rev()
+                    .find(|line| !line.trim().is_empty())
+                {
+                    if let Some(comma) = previous.rfind(',') {
+                        if previous[comma + 1..].trim().is_empty() {
+                            previous.remove(comma);
+                        }
+                    }
+                }
+            }
+        }
+        let updated = lines.join("\n");
+        if updated != original.trim_end_matches(['\r', '\n']) {
+            fs::write(&favorites_path, format!("{updated}\n"))
+                .map_err(|error| format!("Không thể xóa mục VinaMC khỏi REI favorites: {error}"))?;
+        }
+    }
+
+    Ok(removed)
 }
 
 fn sha256_file(path: &Path) -> Result<String, String> {
@@ -934,15 +1233,25 @@ fn apply_managed_files(
                     created.push(destination.clone());
                 }
                 completed_steps += 1;
-                emit_pack_progress(app, "modpack-apply", completed_steps, total_steps,
-                    format!("Giữ hoặc khởi tạo options.txt ({completed_steps}/{total_steps})"));
+                emit_pack_progress(
+                    app,
+                    "modpack-apply",
+                    completed_steps,
+                    total_steps,
+                    format!("Giữ hoặc khởi tạo options.txt ({completed_steps}/{total_steps})"),
+                );
                 continue;
             }
             // The server list is merged after managed files to preserve entries added by players.
             if normalized.eq_ignore_ascii_case("servers.dat") {
                 completed_steps += 1;
-                emit_pack_progress(app, "modpack-apply", completed_steps, total_steps,
-                    format!("Chuẩn bị danh sách máy chủ ({completed_steps}/{total_steps})"));
+                emit_pack_progress(
+                    app,
+                    "modpack-apply",
+                    completed_steps,
+                    total_steps,
+                    format!("Chuẩn bị danh sách máy chủ ({completed_steps}/{total_steps})"),
+                );
                 continue;
             }
 
@@ -1493,6 +1802,7 @@ fn apply_incremental_update(
         "Đang áp dụng phần thay đổi và đối chiếu tệp đã xóa...".into(),
     );
     let installed_files = apply_managed_files(app, instance, &stage, &all_paths, version)?;
+    remove_legacy_vinamc_artifacts(instance)?;
     let (_, verified_files) = verify_with_progress(instance, Some(app), "modpack-final-verify")?;
     if verified_files != installed_files {
         return Err(format!(
@@ -1883,7 +2193,9 @@ fn install_github_modpack_blocking(
         1,
         "Äang trĂch xuáº¥t overrides an toĂ n...".into(),
     );
-    let override_paths = collect_overrides(&app, &zip_path, &overrides_prefix, &stage_dir)?;
+    let mut override_paths = collect_overrides(&app, &zip_path, &overrides_prefix, &stage_dir)?;
+    let removed_legacy = remove_legacy_vinamc_artifacts(&stage_dir)?;
+    override_paths.retain(|path| !removed_legacy.contains(path));
     for path in override_paths {
         if !unique_paths.insert(path.clone()) {
             return Err(format!(
@@ -1910,6 +2222,7 @@ fn install_github_modpack_blocking(
     );
     let installed_files =
         apply_managed_files(&app, &instance, &stage_dir, &staged_paths, &version)?;
+    remove_legacy_vinamc_artifacts(&instance)?;
     emit_pack_progress(
         &app,
         "modpack-apply",
@@ -1989,7 +2302,10 @@ fn verify_with_progress(
     if files.is_empty() {
         return Err("Danh sĂ¡ch tá»‡p modpack trá»‘ng; khĂ´ng thá»ƒ xĂ¡c minh bá»™ cĂ i".into());
     }
-    let total = files.keys().filter(|path| !is_user_owned_config(path)).count();
+    let total = files
+        .keys()
+        .filter(|path| !is_user_owned_config(path))
+        .count();
     if let Some(app) = app {
         emit_pack_progress(
             app,
@@ -2081,7 +2397,53 @@ pub async fn install_github_modpack(
 
 #[cfg(test)]
 mod tests {
-    use super::{nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root, nbt_server_entry, nbt_server_ip, pack_progress_percent, safe_pack_path, set_all_resource_packs_enabled, NbtValue};
+    use super::{
+        nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root, nbt_server_entry,
+        nbt_server_ip, pack_progress_percent, remove_legacy_vinamc_artifacts, safe_pack_path,
+        set_all_resource_packs_enabled, NbtValue,
+    };
+
+    #[test]
+    fn strips_legacy_vinamc_client_files_and_references() {
+        let dir =
+            std::env::temp_dir().join(format!("cobblemon-legacy-cleanup-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mods = dir.join("mods");
+        let packs = dir.join("resourcepacks");
+        let favorites = dir.join("config/roughlyenoughitems/favorites.json5");
+        std::fs::create_dir_all(&mods).unwrap();
+        std::fs::create_dir_all(&packs).unwrap();
+        std::fs::create_dir_all(favorites.parent().unwrap()).unwrap();
+        for name in [
+            "vinamc-coin-gui-1.0.0.jar",
+            "vinamc-coin-ui-1.0.0.jar",
+            "vinamc-premium-keys-client-0.1.0.jar",
+        ] {
+            std::fs::write(mods.join(name), b"legacy mod").unwrap();
+        }
+        std::fs::write(packs.join("VinaMC-Premium-Keys-1.21.1.zip"), b"legacy pack").unwrap();
+        std::fs::write(
+            dir.join("options.txt"),
+            "resourcePacks:[\"vanilla\",\"file/VinaMC-Premium-Keys-1.21.1.zip\",\"file/keep.zip\"]\n",
+        ).unwrap();
+        std::fs::write(
+            &favorites,
+            "{\n  \"favorites\": [\n    \"minecraft:iron_ore\",\n    \"vinamc:basic_crate_key\"\n  ]\n}\n",
+        ).unwrap();
+
+        let removed = remove_legacy_vinamc_artifacts(&dir).unwrap();
+        assert_eq!(removed.len(), 4);
+        assert!(!mods.join("vinamc-coin-gui-1.0.0.jar").exists());
+        assert!(!packs.join("VinaMC-Premium-Keys-1.21.1.zip").exists());
+        let options = std::fs::read_to_string(dir.join("options.txt")).unwrap();
+        assert!(!options.contains("VinaMC"));
+        assert!(options.contains("file/keep.zip"));
+        let favorites_text = std::fs::read_to_string(&favorites).unwrap();
+        assert!(!favorites_text.contains("vinamc:"));
+        assert!(favorites_text.contains("minecraft:iron_ore"));
+        serde_json::from_str::<serde_json::Value>(&favorites_text).unwrap();
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 
     #[test]
     fn preserves_user_owned_iris_configuration() {
@@ -2112,24 +2474,43 @@ mod tests {
             NbtValue::List(10, vec![nbt_server_entry("Personal", "play.example.org")]),
         )]);
         nbt_merge_server_lists(&mut root, None).unwrap();
-        let NbtValue::Compound(fields) = &root else { panic!("root compound") };
-        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers") else { panic!("servers list") };
+        let NbtValue::Compound(fields) = &root else {
+            panic!("root compound")
+        };
+        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers")
+        else {
+            panic!("servers list")
+        };
         assert_eq!(servers.len(), 3);
-        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("play.example.org")));
-        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("mineclubvn.com")));
-        assert!(servers.iter().any(|v| nbt_server_ip(v) == Some("r9-2.ivnbyte.com:23043")));
+        assert!(servers
+            .iter()
+            .any(|v| nbt_server_ip(v) == Some("play.example.org")));
+        assert!(servers
+            .iter()
+            .any(|v| nbt_server_ip(v) == Some("mineclubvn.com")));
+        assert!(servers
+            .iter()
+            .any(|v| nbt_server_ip(v) == Some("r9-2.ivnbyte.com:23043")));
     }
 
     #[test]
     fn nbt_servers_list_round_trips() {
         let root = NbtValue::Compound(vec![(
             "servers".into(),
-            NbtValue::List(10, vec![nbt_server_entry("Cobblemon SMP", "mineclubvn.com")]),
+            NbtValue::List(
+                10,
+                vec![nbt_server_entry("Cobblemon SMP", "mineclubvn.com")],
+            ),
         )]);
         let bytes = nbt_serialize_root("", &root).unwrap();
         let (_, parsed) = nbt_parse_root(&bytes).unwrap();
-        let NbtValue::Compound(fields) = parsed else { panic!("root compound") };
-        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers") else { panic!("servers list") };
+        let NbtValue::Compound(fields) = parsed else {
+            panic!("root compound")
+        };
+        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers")
+        else {
+            panic!("servers list")
+        };
         assert_eq!(servers.len(), 1);
         assert_eq!(nbt_server_ip(&servers[0]), Some("mineclubvn.com"));
     }

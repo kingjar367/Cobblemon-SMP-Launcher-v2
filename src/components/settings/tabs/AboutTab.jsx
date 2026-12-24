@@ -1,14 +1,11 @@
 /**
  * Cobblemon SMP — Minecraft Launcher
- * Created by FoxStudio. AI-assisted development.
  *
- * Based on FoxStudio's MIT-licensed launcher; see LICENSE.
 
  *
  * NOTICE:
  *   - This software is provided as-is without warranty of any kind.
 
- *   - If you use or reference this code, please credit FoxStudio.
  *   - Minecraft is a trademark of Mojang Studios / Microsoft. This project is not affiliated with Mojang.
  */
 
@@ -137,7 +134,6 @@ export default function AboutTab() {
         <p className="text-xs uppercase tracking-widest text-white/40 mb-2 px-1">{t('settings.about.techInfo')}</p>
         <div className="rounded-xl border border-white/5 bg-white/2 px-4">
           <InfoRow label={t('settings.about.developer')} value="Cobblemon SMP" />
-          <InfoRow label="Nền tảng kế thừa" value="FoxStudio (MIT)" />
           <InfoRow label="Engine" value={engine} />
           <InfoRow label="Giao diện" value="React + Vite 8" />
           <InfoRow label={t('settings.about.license')}  value="MIT" mono />
@@ -181,7 +177,6 @@ export default function AboutTab() {
       {}
       <div className="text-center py-4 border-t border-white/5">
         <p className="text-[11px] text-white/20">© 2026 Cobblemon SMP Launcher contributors.</p>
-        <p className="text-[10px] text-white/12 mt-1">Có sử dụng mã nguồn MIT của FoxStudio.</p>
       </div>
     </div>
   )
