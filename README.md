@@ -3,8 +3,7 @@
 Launcher Windows do đội ngũ Cobblemon SMP phát triển riêng cho người chơi máy chủ.
 
 > **Ngôn ngữ mặc định:** Tiếng Việt
-> **IP chính:** `mineclubvn.com`
-> **IP dự phòng:** `r9-2.ivnbyte.com:23043`
+> **IP chính:** `play.mineclubvn.com`
 > **Minecraft:** `1.21.1`
 > **Mod loader:** Fabric `0.20.1`
 > **Java:** 21
@@ -15,7 +14,7 @@ Launcher Windows do đội ngũ Cobblemon SMP phát triển riêng cho người 
 - Cài đặt và cập nhật bộ modpack Cobblemon SMP tự động.
 - Kiểm tra tệp, phát hiện tệp thiếu hoặc sai mã SHA-256 và hỗ trợ sửa chữa an toàn.
 - Tải Java 21 khi máy chưa có môi trường phù hợp.
-- Khởi chạy Minecraft 1.21.1 với Fabric và kết nối máy chủ `mineclubvn.com` (IP dự phòng: `r9-2.ivnbyte.com:23043`).
+- Khởi chạy Minecraft 1.21.1 với Fabric và kết nối máy chủ `play.mineclubvn.com`.
 - Giữ nguyên thế giới lưu, ảnh chụp màn hình, thiết lập cá nhân và dữ liệu không do launcher quản lý.
 - Hiển thị tiến trình, nhật ký, trạng thái máy chủ và thông báo bằng tiếng Việt.
 

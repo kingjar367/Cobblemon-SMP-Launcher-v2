@@ -1,9 +1,9 @@
 param(
-    [string]$ZipPath = 'C:\Users\admin\Downloads\modpack\Cobblemon SMP VinaMC-7.0.0.zip',
+    [string]$ZipPath = 'C:\Users\admin\AppData\Local\Temp\Cobblemon-SMP-7.0.4.zip',
     [string]$Owner = 'kingjar367',
     [string]$Repository = 'Cobblemon-SMP-Launcher-v2',
-    [string]$Tag = 'modpack-v7.0.0',
-    [string]$ReleaseName = 'Cobblemon SMP 7.0.0'
+    [string]$Tag = 'modpack-v7.0.4',
+    [string]$ReleaseName = 'Cobblemon SMP Modpack 7.0.4'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +18,10 @@ if ($file.Length -lt 1MB) {
     throw "ZIP file is unexpectedly small ($($file.Length) bytes); refusing to publish."
 }
 
-$assetName = 'Cobblemon-SMP-7.0.0.zip'
+$assetName = [IO.Path]::GetFileName($ZipPath)
+if ($assetName -notmatch '^Cobblemon-SMP-\d+\.\d+\.\d+\.zip$') {
+    throw "Unexpected modpack asset name: $assetName"
+}
 $sha256 = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 Write-Host "File:   $($file.FullName)"
 Write-Host "Size:   $($file.Length) bytes"
@@ -27,14 +30,13 @@ Write-Host "Repo:   https://github.com/$Owner/$Repository"
 Write-Host "Tag:    $Tag"
 Write-Host ''
 
-$secureToken = Read-Host 'GitHub fine-grained PAT (Contents: Read and write; this repository only)' -AsSecureString
-$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
-try {
-    $token = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
-} finally {
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+$ghPath = (Get-Command gh.exe -ErrorAction SilentlyContinue).Source
+if (-not $ghPath) {
+    $portableGh = 'C:\Users\admin\AppData\Local\Programs\GitHubCLI\bin\gh.exe'
+    if (Test-Path -LiteralPath $portableGh) { $ghPath = $portableGh }
 }
-if ([string]::IsNullOrWhiteSpace($token)) { throw 'GitHub token is empty.' }
+$token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($ghPath) { (& $ghPath auth token 2>$null | Select-Object -First 1) }
+if ([string]::IsNullOrWhiteSpace($token)) { throw 'Authenticate with gh auth login or set GITHUB_TOKEN.' }
 
 $headers = @{
     Authorization = "Bearer $token"
@@ -48,17 +50,10 @@ try {
     $repoInfo = Invoke-RestMethod -Method Get -Uri $api -Headers $headers
     if ($repoInfo.private) { throw 'Repository is private; refusing to publish a public modpack release.' }
 
-    $existing = $null
-    try {
-        $existing = Invoke-RestMethod -Method Get -Uri "$api/releases/tags/$Tag" -Headers $headers
-    } catch {
-        $statusCode = 0
-        if ($_.Exception.Response -and $_.Exception.Response.StatusCode) {
-            $statusCode = [int]$_.Exception.Response.StatusCode
-        }
-        if ($statusCode -ne 404) { throw }
-        # A 404 here means the release tag does not exist yet, which is expected.
-    }
+    # Use the releases collection instead of /releases/tags/{tag}; the latter
+    # can return 404 for a tag that is still visible in the collection.
+    $allReleases = Invoke-RestMethod -Method Get -Uri "$api/releases?per_page=100" -Headers $headers
+    $existing = @($allReleases | Where-Object { $_.tag_name -eq $Tag }) | Select-Object -First 1
     if ($existing) { throw "Tag/release '$Tag' already exists; refusing to overwrite or duplicate it." }
 
     $releaseBody = @{
@@ -112,5 +107,4 @@ try {
 } finally {
     $token = $null
     $headers = $null
-    $secureToken = $null
 }

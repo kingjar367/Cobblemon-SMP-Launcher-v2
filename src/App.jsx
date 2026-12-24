@@ -412,7 +412,7 @@ function AppInner() {
           username: account.username,
           uuid: account.uuid,
           ramMb: ramMb || (profile.ramGb || 6) * 1024,
-          serverAddress: serverAddress || 'mineclubvn.com',
+          serverAddress: serverAddress || 'play.mineclubvn.com',
           instancePath: profile.instancePath,
         })
         setLaunchState('running')

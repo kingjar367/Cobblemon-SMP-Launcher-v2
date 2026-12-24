@@ -457,7 +457,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       await selectAccount(accId)
     }
 
-    syncThenLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'mineclubvn.com', accId)
+    syncThenLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'play.mineclubvn.com', accId)
   }
 
   
@@ -772,7 +772,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
           </section>
           <section className="w-full rounded-2xl blur-glass bg-black/25 backdrop-blur-md border border-white/10 p-5">
             <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] uppercase tracking-[.18em] text-amber-300/70 font-bold">Kết nối máy chủ</p><h2 className="text-lg font-bold text-white mt-1">COBBLEMON SMP</h2></div><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/></div>
-            <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">IP chính</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">mineclubvn.com</p><p className="text-[10px] text-white/40 mt-3">IP dự phòng</p><p className="text-sm font-mono font-semibold tracking-wide text-white/80 mt-1">r9-2.ivnbyte.com:23043</p></div>
+            <div className="mt-4 rounded-xl bg-black/25 border border-white/5 p-3"><p className="text-[10px] text-white/40">Địa chỉ máy chủ</p><p className="text-base font-mono font-bold tracking-wide text-white mt-1">play.mineclubvn.com</p></div>
             <div className="grid grid-cols-2 gap-2 mt-3"><button onClick={() => openExternal('https://beacons.ai/kingjar').catch(error => setDlError({ type: 'data', message: `Không mở được Discord cộng đồng: ${error?.message || error}` }))} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Discord cộng đồng</button><button onClick={() => openExternal('https://mineclubvn.com/').catch(error => setDlError({ type: 'data', message: `Không mở được website máy chủ: ${error?.message || error}` }))} className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-white/75 transition-colors">Website máy chủ</button></div>
           </section>
           </div>

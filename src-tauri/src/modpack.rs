@@ -479,10 +479,22 @@ fn nbt_merge_server_lists(target: &mut NbtValue, source: Option<NbtValue>) -> Re
         NbtValue::List(10, v) => v,
         _ => return Err("servers.dat has an invalid servers list".into()),
     };
-    incoming.extend([
-        nbt_server_entry("Cobblemon SMP", "mineclubvn.com"),
-        nbt_server_entry("Cobblemon SMP (Dự phòng)", "r9-2.ivnbyte.com:23043"),
-    ]);
+    // Remove the retired public hostname and the temporary fallback from both
+    // the existing profile and the incoming pack list. The new official entry
+    // is then added exactly once, while unrelated user servers are preserved.
+    items.retain(|entry| {
+        !matches!(
+            nbt_server_ip(entry),
+            Some("mineclubvn.com" | "r9-2.ivnbyte.com:23043" | "play.mineclubvn.com")
+        )
+    });
+    incoming.retain(|entry| {
+        !matches!(
+            nbt_server_ip(entry),
+            Some("mineclubvn.com" | "r9-2.ivnbyte.com:23043" | "play.mineclubvn.com")
+        )
+    });
+    incoming.push(nbt_server_entry("Cobblemon SMP", "play.mineclubvn.com"));
     for entry in incoming {
         let Some(ip) = nbt_server_ip(&entry) else {
             continue;
@@ -600,8 +612,7 @@ fn remove_legacy_vinamc_artifacts(profile: &Path) -> Result<Vec<String>, String>
     let legacy_files = [
         "mods/vinamc-coin-gui-1.0.0.jar",
         "mods/vinamc-coin-ui-1.0.0.jar",
-        "mods/vinamc-premium-keys-client-0.1.0.jar",
-        "resourcepacks/VinaMC-Premium-Keys-1.21.1.zip",
+        "mods/cobbleauction-1.0.0.jar",
     ];
     let mut removed = Vec::new();
     for relative in legacy_files {
@@ -621,44 +632,19 @@ fn remove_legacy_vinamc_artifacts(profile: &Path) -> Result<Vec<String>, String>
         removed.push(relative.to_string());
     }
 
+    // The key texture pack is still required for the five crate-key items.
+    // Keep it installed and migrate its display filename instead of deleting it.
     let options_path = profile.join("options.txt");
     if options_path.is_file() {
         let original = fs::read_to_string(&options_path)
             .map_err(|error| format!("Không thể đọc options.txt: {error}"))?;
-        let mut updated = String::with_capacity(original.len());
-        let mut changed = false;
-        for line in original.split_inclusive('\n') {
-            let ending = if line.ends_with("\r\n") {
-                "\r\n"
-            } else if line.ends_with('\n') {
-                "\n"
-            } else {
-                ""
-            };
-            let content = line.trim_end_matches(['\r', '\n']);
-            if let Some(value) = content.strip_prefix("resourcePacks:") {
-                if let Ok(mut packs) = serde_json::from_str::<Vec<String>>(value) {
-                    let old_len = packs.len();
-                    packs.retain(|pack| {
-                        !pack.eq_ignore_ascii_case("file/VinaMC-Premium-Keys-1.21.1.zip")
-                    });
-                    if packs.len() != old_len {
-                        updated.push_str("resourcePacks:");
-                        updated.push_str(
-                            &serde_json::to_string(&packs).map_err(|error| error.to_string())?,
-                        );
-                        updated.push_str(ending);
-                        changed = true;
-                        continue;
-                    }
-                }
-            }
-            updated.push_str(line);
-        }
-        if changed {
-            fs::write(&options_path, updated).map_err(|error| {
-                format!("Không thể cập nhật resourcePacks trong options.txt: {error}")
-            })?;
+        let updated = original.replace(
+            "file/VinaMC-Premium-Keys-1.21.1.zip",
+            "file/Cobblemon-SMP-Premium-Keys-1.21.1.zip",
+        );
+        if updated != original {
+            fs::write(&options_path, updated)
+                .map_err(|error| format!("Không thể cập nhật tên resource pack: {error}"))?;
         }
     }
 
@@ -1298,8 +1284,8 @@ fn apply_managed_files(
                 format!("Áp dụng và xác minh tệp modpack ({completed_steps}/{total_steps})"),
             );
         }
-        // Merge the official pack server list and ensure the primary/fallback entries
-        // exist without deleting any server the player has already saved.
+        // Merge the official pack server list, replace retired server addresses,
+        // and preserve unrelated servers the player has already saved.
         let servers_source = stage.join("servers.dat");
         let servers_destination = instance.join("servers.dat");
         assert_no_symlink_path(instance, Path::new("servers.dat"))?;
@@ -2404,7 +2390,7 @@ mod tests {
     };
 
     #[test]
-    fn strips_legacy_vinamc_client_files_and_references() {
+    fn removes_old_coin_ui_and_disabled_cobbleauction_but_preserves_premium_key_assets() {
         let dir =
             std::env::temp_dir().join(format!("cobblemon-legacy-cleanup-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
@@ -2417,10 +2403,15 @@ mod tests {
         for name in [
             "vinamc-coin-gui-1.0.0.jar",
             "vinamc-coin-ui-1.0.0.jar",
-            "vinamc-premium-keys-client-0.1.0.jar",
+            "cobbleauction-1.0.0.jar",
         ] {
             std::fs::write(mods.join(name), b"legacy mod").unwrap();
         }
+        std::fs::write(
+            mods.join("vinamc-premium-keys-client-0.1.0.jar"),
+            b"required premium key assets",
+        )
+        .unwrap();
         std::fs::write(packs.join("VinaMC-Premium-Keys-1.21.1.zip"), b"legacy pack").unwrap();
         std::fs::write(
             dir.join("options.txt"),
@@ -2432,11 +2423,15 @@ mod tests {
         ).unwrap();
 
         let removed = remove_legacy_vinamc_artifacts(&dir).unwrap();
-        assert_eq!(removed.len(), 4);
+        assert_eq!(removed.len(), 3);
         assert!(!mods.join("vinamc-coin-gui-1.0.0.jar").exists());
-        assert!(!packs.join("VinaMC-Premium-Keys-1.21.1.zip").exists());
+        assert!(!mods.join("vinamc-coin-ui-1.0.0.jar").exists());
+        assert!(!mods.join("cobbleauction-1.0.0.jar").exists());
+        assert!(mods.join("vinamc-premium-keys-client-0.1.0.jar").exists());
+        assert!(packs.join("VinaMC-Premium-Keys-1.21.1.zip").exists());
         let options = std::fs::read_to_string(dir.join("options.txt")).unwrap();
-        assert!(!options.contains("VinaMC"));
+        assert!(options.contains("file/Cobblemon-SMP-Premium-Keys-1.21.1.zip"));
+        assert!(!options.contains("file/VinaMC-Premium-Keys-1.21.1.zip"));
         assert!(options.contains("file/keep.zip"));
         let favorites_text = std::fs::read_to_string(&favorites).unwrap();
         assert!(!favorites_text.contains("vinamc:"));
@@ -2468,10 +2463,17 @@ mod tests {
     }
 
     #[test]
-    fn merges_cobblemon_servers_without_removing_existing_entries() {
+    fn replaces_old_cobblemon_ips_and_preserves_personal_servers() {
         let mut root = NbtValue::Compound(vec![(
             "servers".into(),
-            NbtValue::List(10, vec![nbt_server_entry("Personal", "play.example.org")]),
+            NbtValue::List(
+                10,
+                vec![
+                    nbt_server_entry("Personal", "play.example.org"),
+                    nbt_server_entry("Old primary", "mineclubvn.com"),
+                    nbt_server_entry("Fallback", "r9-2.ivnbyte.com:23043"),
+                ],
+            ),
         )]);
         nbt_merge_server_lists(&mut root, None).unwrap();
         let NbtValue::Compound(fields) = &root else {
@@ -2481,14 +2483,17 @@ mod tests {
         else {
             panic!("servers list")
         };
-        assert_eq!(servers.len(), 3);
+        assert_eq!(servers.len(), 2);
         assert!(servers
             .iter()
             .any(|v| nbt_server_ip(v) == Some("play.example.org")));
         assert!(servers
             .iter()
+            .any(|v| nbt_server_ip(v) == Some("play.mineclubvn.com")));
+        assert!(!servers
+            .iter()
             .any(|v| nbt_server_ip(v) == Some("mineclubvn.com")));
-        assert!(servers
+        assert!(!servers
             .iter()
             .any(|v| nbt_server_ip(v) == Some("r9-2.ivnbyte.com:23043")));
     }
@@ -2499,7 +2504,7 @@ mod tests {
             "servers".into(),
             NbtValue::List(
                 10,
-                vec![nbt_server_entry("Cobblemon SMP", "mineclubvn.com")],
+                vec![nbt_server_entry("Cobblemon SMP", "play.mineclubvn.com")],
             ),
         )]);
         let bytes = nbt_serialize_root("", &root).unwrap();
@@ -2512,7 +2517,7 @@ mod tests {
             panic!("servers list")
         };
         assert_eq!(servers.len(), 1);
-        assert_eq!(nbt_server_ip(&servers[0]), Some("mineclubvn.com"));
+        assert_eq!(nbt_server_ip(&servers[0]), Some("play.mineclubvn.com"));
     }
 
     #[test]

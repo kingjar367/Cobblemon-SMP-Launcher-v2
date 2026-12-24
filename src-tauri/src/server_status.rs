@@ -16,28 +16,20 @@ fn get_server_status_blocking() -> Result<Value, String> {
         .build()
         .map_err(|error| error.to_string())?;
     let started = Instant::now();
-    let mut selected_ip = "mineclubvn.com";
-    let mut status = None;
-    for address in ["mineclubvn.com", "r9-2.ivnbyte.com:23043"] {
-        let response = client
-            .get(format!("https://api.mcsrvstat.us/3/{address}"))
-            .send()
-            .and_then(|response| response.error_for_status());
-        if let Ok(response) = response {
-            if let Ok(value) = response.json::<Value>() {
-                if value.get("online").and_then(Value::as_bool) == Some(true) {
-                    selected_ip = address;
-                    status = Some(value);
-                    break;
-                }
-            }
+    let selected_ip = "play.mineclubvn.com";
+    let status_result = client
+        .get(format!("https://api.mcsrvstat.us/3/{selected_ip}"))
+        .send()
+        .and_then(|response| response.error_for_status())
+        .and_then(|response| response.json::<Value>());
+    let status = match status_result {
+        Ok(value) if value.get("online").and_then(Value::as_bool) == Some(true) => value,
+        _ => {
+            return Ok(serde_json::json!({
+                "server": {"ip":selected_ip, "name":"Cobblemon SMP"},
+                "error":"Máy chủ hiện chưa phản hồi tại play.mineclubvn.com."
+            }));
         }
-    }
-    let Some(status) = status else {
-        return Ok(serde_json::json!({
-            "server": {"ip":"r9-2.ivnbyte.com:23043", "name":"Cobblemon SMP"},
-            "error":"Máy chủ hiện chưa phản hồi trên cả hai địa chỉ; launcher đã chọn IP dự phòng."
-        }));
     };
 
     let online = status

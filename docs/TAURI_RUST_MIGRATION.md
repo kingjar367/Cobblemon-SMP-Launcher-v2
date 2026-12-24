@@ -10,7 +10,7 @@ Replace the Electron desktop runtime with Tauri 2 and a native Rust backend whil
 - App identifier: com.kingjar.cobblemonsmp.launcher
 - Existing Windows user data: %APPDATA%\.CobblemonSMPLauncher
 - Existing profile baseline: Minecraft 1.21.1, Fabric Loader 0.20.1, Java 21
-- Server: mineclubvn.com:25565 (backup: r9-2.ivnbyte.com:23043)
+- Server: play.mineclubvn.com (DNS SRV port 23043)
 - Modpack release source: kingjar367/Cobblemon-SMP-Launcher-v2
 - Preserve accounts.json, settings.json, profiles.json, instance folders, Java runtimes, modpack state, backups, logs, and user-managed files. Do not silently create a parallel Tauri data directory or reset a player's profile.
 - Preserve the FoxStudio MIT license notice and copyright attribution in redistributed substantial portions.

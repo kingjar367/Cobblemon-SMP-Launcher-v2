@@ -53,7 +53,7 @@ const { registerProfileHandlers, registerProfileContentHandlers, registerJavaDis
 const { registerLauncherHandlers } = require('./launcher.cjs')
 const { pingServer } = require('./launcher/serverPing.cjs')
 const { checkUpdate, downloadUpdateToTemp, installUpdate } = require('./updater.cjs')
-const { APP_ID, APP_NAME, APP_DATA_DIR, SERVER_ADDRESS, SERVER_ADDRESS_FALLBACK } = require('./launcher/launcherConfig.cjs')
+const { APP_ID, APP_NAME, APP_DATA_DIR, SERVER_ADDRESS } = require('./launcher/launcherConfig.cjs')
 
 
 const isDev = process.env.NODE_ENV === 'development'
@@ -457,18 +457,11 @@ app.whenReady().then(() => {
 
   ipcMain.handle('server:status', async () => {
     try {
-      const addresses = [SERVER_ADDRESS, SERVER_ADDRESS_FALLBACK].filter(Boolean)
-      let lastError
-      for (const address of addresses) {
-        try {
-          const [host, portStr] = address.split(':')
-          const res = await pingServer(host, parseInt(portStr, 10) || 25565, 5000)
-          return { server: { ip: address, name: 'Cobblemon SMP' }, ...res }
-        } catch (err) { lastError = err }
-      }
+      const res = await pingServer(SERVER_ADDRESS, 25565, 5000)
+      if (!res.error) return { server: { ip: SERVER_ADDRESS, name: 'Cobblemon SMP' }, ...res }
       return {
-        server: { ip: SERVER_ADDRESS_FALLBACK || SERVER_ADDRESS, name: 'Cobblemon SMP' },
-        error: lastError?.message || 'Máy chủ hiện chưa phản hồi; đang chọn IP dự phòng để khởi chạy.',
+        server: { ip: SERVER_ADDRESS, name: 'Cobblemon SMP' },
+        error: res.error || 'Máy chủ hiện chưa phản hồi tại play.mineclubvn.com.',
       }
     } catch (err) {
       return { error: err.message }

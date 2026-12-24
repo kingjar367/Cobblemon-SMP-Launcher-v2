@@ -16,7 +16,12 @@ $assetNamePattern = "$([regex]::Escape($Version)).*x64-setup\.exe$"
 $signaturePath = "$($installer.FullName).sig"
 if (-not (Test-Path -LiteralPath $signaturePath)) { throw 'Missing NSIS updater signature; refusing to publish unsigned update.' }
 $signature = (Get-Content -LiteralPath $signaturePath -Raw).Trim()
-$token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } else { (& gh auth token 2>$null | Select-Object -First 1) }
+$ghPath = (Get-Command gh.exe -ErrorAction SilentlyContinue).Source
+if (-not $ghPath) {
+    $portableGh = 'C:\Users\admin\AppData\Local\Programs\GitHubCLI\bin\gh.exe'
+    if (Test-Path -LiteralPath $portableGh) { $ghPath = $portableGh }
+}
+$token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($ghPath) { (& $ghPath auth token 2>$null | Select-Object -First 1) }
 if (-not $token) { throw 'Authenticate with gh auth login or set GITHUB_TOKEN.' }
 $headers = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28'; 'User-Agent' = 'Cobblemon-SMP-Launcher-ReleasePublisher' }
 $api = "https://api.github.com/repos/$Owner/$Repository"
