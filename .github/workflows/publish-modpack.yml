@@ -1,0 +1,81 @@
+name: Publish Cobblemon SMP Modpack
+on:
+  push:
+    branches:
+      - publish-modpack-v7.0.2
+    paths:
+      - 'release-config/READY'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release inputs
+        uses: actions/checkout@v4
+      - name: Rebuild modpack with supplied client settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-all-errors \
+            'https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases/download/modpack-v7.0.1/Cobblemon-SMP-7.0.1.zip' \
+            -o source.zip
+          echo '6c90e248344fcf37962b5201a16cddfdf418fc5adcd9fdbe90fb82eaea1b95ee  source.zip' | sha256sum --check
+          mkdir pack
+          unzip -q source.zip -d pack
+          python3 - <<'PY'
+          import base64, glob, hashlib, json, pathlib, zipfile
+          root = pathlib.Path('release-config')
+          pack = pathlib.Path('pack')
+          for name in ('servers.dat', 'options.txt'):
+              parts = sorted(glob.glob(str(root / (name + '.part*'))))
+              if not parts:
+                  raise SystemExit(f'Missing base64 parts for {name}')
+              encoded = ''.join(pathlib.Path(p).read_text(encoding='ascii').strip() for p in parts)
+              data = base64.b64decode(encoded, validate=True)
+              target = pack / 'overrides' / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(f'{name}: {len(data)} bytes, sha256={hashlib.sha256(data).hexdigest()}')
+          manifest_path = pack / 'manifest.json'
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
+          if str(manifest.get('version')) != '7.0.1':
+              raise SystemExit(f"Unexpected source manifest version: {manifest.get('version')}")
+          manifest['version'] = '7.0.2'
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          output = pathlib.Path('Cobblemon-SMP-7.0.2.zip')
+          with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              for path in sorted(pack.rglob('*')):
+                  if path.is_file():
+                      z.write(path, path.relative_to(pack).as_posix())
+          with zipfile.ZipFile(output) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f'Corrupt ZIP entry: {bad}')
+              m = json.loads(z.read('manifest.json'))
+              assert str(m['version']) == '7.0.2', m
+              assert z.read('overrides/servers.dat') == (pack / 'overrides/servers.dat').read_bytes()
+              assert z.read('overrides/options.txt') == (pack / 'overrides/options.txt').read_bytes()
+              print(f'ZIP verified: {len(z.namelist())} entries')
+          print(f'Archive size: {output.stat().st_size} bytes')
+          PY
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Cobblemon SMP Modpack 7.0.2
+          tag_name: modpack-v7.0.2
+          target_commitish: main
+          draft: false
+          prerelease: false
+          body: |
+            ## Cobblemon SMP Modpack 7.0.2
+
+            ### Cập nhật
+            - Cập nhật servers.dat với hai địa chỉ máy chủ chính và dự phòng.
+            - Cập nhật options.txt theo cấu hình client đã được cung cấp.
+            - Giữ nguyên các thành phần còn lại của modpack 7.0.1.
+
+            ### Cài đặt
+            Sử dụng Cobblemon SMP Launcher để tải và cập nhật modpack tự động.
+          files: Cobblemon-SMP-7.0.2.zip
