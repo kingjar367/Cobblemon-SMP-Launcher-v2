@@ -1,5 +1,5 @@
 param(
-    [string]$ZipPath = 'C:\Users\admin\AppData\Local\Temp\Cobblemon-SMP-7.0.4.zip',
+    [string]$ZipPath = 'C:\Users\admin\AppData\Local\Temp\cobblemon-prepared\Cobblemon-SMP-7.0.4.zip',
     [string]$Owner = 'kingjar367',
     [string]$Repository = 'Cobblemon-SMP-Launcher-v2',
     [string]$Tag = 'modpack-v7.0.4',
