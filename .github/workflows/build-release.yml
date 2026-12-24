@@ -165,8 +165,8 @@ jobs:
 
             - Launcher Windows 10/11 x64, built with Tauri 2 + Rust.
             - Minecraft 1.21.1, Fabric and Java 21.
-            - Main server: `mineclubvn.com`.
-            - Fallback server: `r9-2.ivnbyte.com:23043`.
+            - Server: `play.mineclubvn.com`.
+            - When a new Modpack version is detected, the launcher removes the complete `cobblemon-smp` instance before downloading and installing the new pack.
           files: release-files/**/*
           draft: false
           prerelease: false
