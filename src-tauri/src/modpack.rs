@@ -220,6 +220,24 @@ fn safe_archive_path(raw: &str) -> Result<PathBuf, String> {
     Ok(path)
 }
 
+fn is_sensitive_archive_path(path: &Path) -> bool {
+    let full = path.to_string_lossy().to_lowercase();
+    let name = path
+        .file_name()
+        .and_then(|value| value.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    full.contains("_ias_accounts_do_not_send_to_anyone")
+        || matches!(
+            name.as_str(),
+            "launcher_accounts.json"
+                | "accounts.json"
+                | "msa_credentials.json"
+                | "credentials.json"
+                | "auth.json"
+        )
+}
+
 fn detect_common_root(names: &[String]) -> Option<String> {
     let mut common: Option<&str> = None;
     let mut has_nested_instance_content = false;
@@ -275,23 +293,29 @@ fn extract_full_instance_zip(
         let entry = archive
             .by_index(index)
             .map_err(|error| format!("Không đọc được entry ZIP #{index}: {error}"))?;
-        if entry.is_dir() {
-            continue;
-        }
-        let raw_name = entry.name().to_string();
-        let path = safe_archive_path(&raw_name)?;
-        let normalized = path.to_string_lossy().replace('\\', "/");
-        if !seen.insert(normalized.to_lowercase()) {
-            return Err(format!(
-                "ZIP có hai tệp trùng đường dẫn trên Windows: {normalized}"
-            ));
-        }
         if entry
             .unix_mode()
             .is_some_and(|mode| mode & 0o170000 == 0o120000)
         {
             return Err(format!(
-                "ZIP chứa symbolic link không được hỗ trợ: {raw_name}"
+                "ZIP chứa symbolic link không được hỗ trợ: {}",
+                entry.name()
+            ));
+        }
+        if entry.is_dir() {
+            continue;
+        }
+        let raw_name = entry.name().to_string();
+        let path = safe_archive_path(&raw_name)?;
+        if is_sensitive_archive_path(&path) {
+            return Err(format!(
+                "ZIP chứa tệp có thể lưu thông tin đăng nhập: {raw_name}"
+            ));
+        }
+        let normalized = path.to_string_lossy().replace('\\', "/");
+        if !seen.insert(normalized.to_lowercase()) {
+            return Err(format!(
+                "ZIP có hai tệp trùng đường dẫn trên Windows: {normalized}"
             ));
         }
         if entry.size() > MAX_ENTRY_UNPACKED_BYTES {
@@ -617,7 +641,7 @@ pub async fn check_and_update_github_modpack(
 mod tests {
     use super::{
         detect_common_root, extract_full_instance_zip, install_staged_instance,
-        installed_pack_version, progress_percent, safe_archive_path,
+        installed_pack_version, is_sensitive_archive_path, progress_percent, safe_archive_path,
     };
     use std::io::Write;
 
@@ -655,6 +679,24 @@ mod tests {
                 "unsafe path accepted: {path}"
             );
         }
+    }
+
+    #[test]
+    fn rejects_account_and_session_files_in_public_archives() {
+        for path in [
+            "launcher_accounts.json",
+            "config/accounts.json",
+            "config/msa_credentials.json",
+            "_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE",
+        ] {
+            assert!(
+                is_sensitive_archive_path(std::path::Path::new(path)),
+                "sensitive path accepted: {path}"
+            );
+        }
+        assert!(!is_sensitive_archive_path(std::path::Path::new(
+            "config/sodium-options.json"
+        )));
     }
 
     #[test]
