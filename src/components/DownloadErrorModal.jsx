@@ -19,8 +19,8 @@ export default function DownloadErrorModal({ error, onClose }) {
   const [copied, setCopied] = useState(false)
   if (!error) return null
   const isResource = error.type === 'resource'
-  const title = isResource ? 'Lỗi tải tài nguyên' : 'Lỗi tải dữ liệu server'
-  const subtitle = isResource ? 'Tải tài nguyên không thành công' : 'Đồng bộ dữ liệu không thành công'
+  const title = isResource ? 'Lỗi tải tài nguyên' : 'Lỗi kiểm tra/cập nhật modpack'
+  const subtitle = isResource ? 'Tải tài nguyên không thành công' : 'Kiểm tra/cập nhật modpack không thành công'
   const fullText = [
     error.message || 'Lỗi không xác định',
     error.stack ? `\n\n${error.stack}` : '',

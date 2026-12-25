@@ -12,7 +12,7 @@
  *   - Minecraft is a trademark of Mojang Studios / Microsoft. This project is not affiliated with Mojang.
  */
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { useAccounts } from '../hooks/useAccounts'
 import { useLang } from '../i18n/LangProvider'
 import { Gear, PlayCircle, Check, X, Sword, Campfire, Mountains, ArrowClockwise, FolderOpen, SlidersHorizontal } from '@phosphor-icons/react'
@@ -101,17 +101,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   const [persistedLauncherLogs, setPersistedLauncherLogs] = useState([])
   const [predownload, setPredownload] = useState(null)
   const [preDl, setPreDl] = useState(null)
-  const [dSync, setDSync] = useState(null)
+  const [modpackUpdate, setModpackUpdate] = useState(null)
   const [repair, setRepair] = useState(null)
-  const dSyncChecked = useRef(false)
+  const modpackCheckStarted = useRef(false)
+  const [modpackCheckComplete, setModpackCheckComplete] = useState(!isTauri)
   const preDlStarted = useRef(false)
-  const preDlRef = useRef(null)
-  const dSyncRef = useRef(null)
   const [checkingUpdates, setCheckingUpdates] = useState(false)
   const checkingUpdatesRef = useRef(false)
-  const [dataUpdate, setDataUpdate] = useState(false)
-  const [dataUpdateVer, setDataUpdateVer] = useState('')
-  const packReadyRef = useRef(false)
   const [usernameInput, setUsernameInput] = useState('')
   const [usernameError, setUsernameError] = useState('')
   const [serverStatus, setServerStatus] = useState(null)
@@ -127,19 +123,16 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     tauriListen('launcher:progress', data => {
       if (!String(data?.phase || '').startsWith('modpack-')) return
       const phaseLabels = {
-        'modpack-check': 'Kiểm tra GitHub Release',
-        'modpack-verify': 'Xác minh modpack hiện có',
-        'modpack-delta-index': 'Đối chiếu phiên bản cũ và mới',
+        'modpack-check': 'Kiểm tra bản modpack mới trên GitHub',
         'modpack-zip-download': 'Tải gói modpack',
         'modpack-download': 'Tải modpack và mods',
-        'modpack-delta-download': 'Chỉ tải tệp thay đổi',
         'modpack-resolve': 'Lấy link dependency',
         'modpack-extract': 'Giải nén dữ liệu',
         'modpack-apply': 'Áp dụng modpack an toàn',
-        'modpack-final-verify': 'Xác minh SHA-256 sau cài đặt',
+        'modpack-final-verify': 'Kiểm tra tệp sau khi cài đặt',
         'modpack-done': 'Hoàn tất',
       }
-      setDSync(prev => ({
+      setModpackUpdate(prev => ({
         ...(prev || {}),
         active: data.phase !== 'modpack-done',
         closing: false,
@@ -215,21 +208,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   }, [])
 
   useEffect(() => {
-    if (!isElectron || !window.electronAPI.onDataSyncProgress) return
-    return window.electronAPI.onDataSyncProgress(data => {
-      if (data.phase === 'paused') setPausedOp('dSync')
-      else if (data.phase === 'cancelled') setPausedOp(null)
-      setDSync(prev => ({ ...(prev || {}), active: true, closing: false, ...data }))
-      if (data.phase === 'done') {
-        setTimeout(() => {
-          setDSync(prev => prev ? { ...prev, closing: true } : prev)
-          setTimeout(() => setDSync(prev => prev ? { ...prev, active: false, closing: false } : prev), 450)
-        }, 2500)
-      }
-    })
-  }, [])
-
-  useEffect(() => {
     if (!isElectron || !window.electronAPI.onRepairProgress) return
     return window.electronAPI.onRepairProgress(data => {
       if (data.phase === 'paused') setPausedOp('repair')
@@ -246,85 +224,49 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
   
   
-  async function checkDataVersions({ toast = false } = {}) {
-    if (!isElectron || !window.electronAPI.checkDataSync) return
+  const checkModpackUpdates = useCallback(async () => {
+    if (!isTauri) return
+    const instancePath = profiles[0]?.instancePath
+    if (!instancePath) throw new Error('Không tìm thấy đường dẫn instance Cobblemon SMP.')
     if (checkingUpdatesRef.current) return
-    if (preDlRef.current?.active && !preDlRef.current?.closing) return
     checkingUpdatesRef.current = true
     setCheckingUpdates(true)
-    const result = { dataUpdate: false, dataLatest: '', dataError: null }
-    setDSync({ active: true, closing: false, phase: 'check', item: 'Dữ liệu', percent: 0, log: 'Đang kiểm tra phiên bản dữ liệu...' })
-    const closeModal = () => {
-      setDSync(prev => {
-        if (!prev?.active || prev.closing) return prev
-        return { ...prev, phase: 'done', item: 'Dữ liệu', percent: 100, log: 'Đã kiểm tra phiên bản dữ liệu' }
-      })
-      setTimeout(() => setDSync(prev => prev && !prev.closing ? { ...prev, closing: true } : prev), 1500)
-      setTimeout(() => setDSync(prev => prev ? { ...prev, active: false, closing: false } : prev), 2000)
-    }
-    const closeAndMaybeToast = (msg) => {
-      closeModal()
-      if (toast && msg) showSuccessToast(msg)
-    }
+    setModpackCheckComplete(false)
+    setModpackUpdate({ active: true, closing: false, phase: 'modpack-check', item: 'Kiểm tra phiên bản modpack trên GitHub', percent: 0, log: 'Đang lấy bản modpack mới nhất từ GitHub Releases...' })
     try {
-      await window.electronAPI.checkDataSync().then(async (r) => {
-        if (!r?.ok) {
-          packReadyRef.current = false
-          result.dataError = r?.error || 'Không kiểm tra được bản cập nhật dữ liệu'
-          return
-        }
-        result.dataLatest = r.latest || ''
-        const needsSync = !r.installed || (r.installed && r.hasUpdate)
-        if (needsSync) {
-          packReadyRef.current = false
-          setDataUpdate(true)
-          setDataUpdateVer(r.latest || '')
-          if (!r.installed) {
-            setDSync({ active: true, closing: false, phase: 'check', item: 'Dữ liệu gốc', percent: 0, log: 'Chưa có dữ liệu — đang tải lần đầu...' })
-          } else {
-            setDSync({ active: true, closing: false, phase: 'check', item: 'Dữ liệu gốc', percent: 0, log: `Có bản dữ liệu mới (${r.latest}) — đang cập nhật...` })
-          }
-          const syncRes = await window.electronAPI.runDataSync().catch(() => null)
-          if (syncRes && syncRes.ok === true) {
-            packReadyRef.current = true
-            result.dataUpdate = false
-            setDataUpdate(false)
-            if (syncRes.skipped) {
-              closeAndMaybeToast(`Dữ liệu đã mới nhất (${r.latest})`)
-            } else {
-              closeAndMaybeToast(`Đã cập nhật dữ liệu (${r.latest})`)
-            }
-          } else if (syncRes && syncRes.ok === false && !syncRes.paused && !syncRes.cancelled) {
-            packReadyRef.current = false
-            setDlError({ type: 'data', message: syncRes.error || 'Lỗi tải dữ liệu', stack: syncRes.stack })
-            closeModal()
-          } else {
-            result.dataUpdate = true
-            closeModal()
-          }
-        } else {
-          packReadyRef.current = true
-          result.dataUpdate = false
-          closeAndMaybeToast(`Dữ liệu đã mới nhất (${r.latest || 'đã kiểm tra'})`)
-        }
-      }).catch(() => { packReadyRef.current = false; result.dataError = 'Không kết nối được để kiểm tra cập nhật.'; closeModal() })
+      const result = await tauriInvoke('check_and_update_github_modpack', {
+        instancePath,
+      })
+      if (!result?.version) throw new Error('GitHub không trả về phiên bản modpack hợp lệ.')
+      setModpackCheckComplete(true)
+      const updated = Number(result.downloadedBytes || 0) > 0
+      setModpackUpdate({
+        active: true,
+        closing: false,
+        phase: 'done',
+        item: updated ? 'Đã cập nhật modpack' : 'Modpack đã mới nhất',
+        percent: 100,
+        log: updated
+          ? `Đã cài modpack ${result.version} từ GitHub.`
+          : `Đang sử dụng modpack ${result.version}; không có bản mới trên GitHub.`,
+      })
+      setTimeout(() => setModpackUpdate(prev => prev ? { ...prev, active: false, closing: false } : prev), 1400)
     } finally {
       checkingUpdatesRef.current = false
       setCheckingUpdates(false)
     }
-  }
-
-  
-  useEffect(() => {
-    if (!isElectron || !window.electronAPI.checkDataSync) return
-    if (dSyncChecked.current || profiles.length === 0) return
-    dSyncChecked.current = true
-    checkDataVersions()
   }, [profiles])
 
-  
-  
-  
+  useEffect(() => {
+    if (!isTauri || profiles.length === 0 || modpackCheckStarted.current) return
+    modpackCheckStarted.current = true
+    checkModpackUpdates().catch(error => {
+      const message = error?.message || String(error)
+      setModpackUpdate({ active: false, closing: false, phase: 'error', item: 'Không kiểm tra được modpack', percent: 0, log: message })
+      setDlError({ type: 'data', message: `Không thể kiểm tra phiên bản modpack trên GitHub: ${message}` })
+    })
+  }, [profiles, checkModpackUpdates])
+
   useEffect(() => {
     if (!isElectron || !window.electronAPI.preDownload) return
     if (preDlStarted.current || profiles.length === 0) return
@@ -332,10 +274,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     const pid = profiles[0]?.id
     if (!pid) return
     const checkReadyAndRun = () => {
-      if (dSyncRef.current?.active && !dSyncRef.current?.closing) {
-        setTimeout(checkReadyAndRun, 2000)
-        return
-      }
       window.electronAPI.hasGameResources?.({ profileId: pid })
         .then(st => {
           if (st?.ready) return
@@ -457,87 +395,18 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       await selectAccount(accId)
     }
 
-    syncThenLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'play.mineclubvn.com', accId)
+    handleLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'play.mineclubvn.com', accId)
   }
 
-  
-  async function syncThenLaunch(profileId, ramMb, profileName, accountName, serverAddress, accId) {
-    let packReady = packReadyRef.current
-    if (isTauri) {
-      const profile = profiles.find(item => item.id === (profileId || currentProfile?.id)) || currentProfile
-      if (!profile?.instancePath) {
-        setDlError({ type: 'data', message: 'Không tìm thấy thư mục instance Cobblemon SMP.' })
-        return
-      }
-      setDSync({ active: true, closing: false, phase: 'check', item: 'Xác minh modpack', percent: 0, log: 'Đang kiểm tra tính toàn vẹn modpack...' })
-      try {
-        const installation = await tauriInvoke('install_github_modpack', { instancePath: profile.instancePath })
-        if (!installation?.version || !Number.isInteger(installation.installedFiles) || installation.installedFiles < 1) {
-          throw new Error('Backend không xác nhận được kết quả cài đặt modpack')
-        }
-        packReady = true
-        packReadyRef.current = true
-        setDSync(prev => prev ? { ...prev, phase: 'done', item: 'Modpack hợp lệ', percent: 100, log: `Đã xác minh ${installation.installedFiles} tệp (${installation.version})` } : prev)
-      } catch (error) {
-        packReadyRef.current = false
-        const message = error?.message || String(error)
-        setDSync(prev => prev ? { ...prev, phase: 'error', item: 'Không thể cài modpack', percent: 0, log: message } : prev)
-        setDlError({ type: 'data', message })
-        return
-      } finally {
-        setTimeout(() => setDSync(prev => prev ? { ...prev, active: false, closing: false } : prev), 700)
-      }
-    }
-    if (isElectron && window.electronAPI.runDataSync && dataUpdate) {
-      setDSync({ active: true, closing: false, phase: 'check', item: 'Kiểm tra cập nhật', percent: 0, log: 'Có bản cập nhật — đang tải về temp...' })
-      const res = await window.electronAPI.runDataSync().catch(() => null)
-      if (res && res.ok === false) {
-        packReadyRef.current = false
-        if (res.paused) return 
-        setDataUpdate(false)
-        setDlError({ type: 'data', message: res.error || 'Lỗi tải dữ liệu server', stack: res.stack })
-        return 
-      }
-      if (res?.ok === true) {
-        packReady = true
-        packReadyRef.current = true
-      }
-      setDataUpdate(false)
-      
-      if (res && res.skippedFiles && res.skippedFiles.length) {
-        const list = res.skippedFiles.slice(0, 20).map(s => `• ${s.file} (${s.error})`).join('\n')
-        const more = res.skippedFiles.length > 20 ? `\n... còn ${res.skippedFiles.length - 20} file nữa` : ''
-        setDlError({ type: 'data', message: `Một số file bị lỗi quyền và đã được bỏ qua (${res.skippedFiles.length}):\n${list}${more}` })
-      }
-    }
-    if (!packReady) {
-      setDlError({ type: 'data', message: 'Chưa xác minh được bộ modpack Cobblemon SMP. Launcher sẽ không khởi chạy Minecraft khi thiếu hoặc chưa kiểm tra bộ modpack.' })
-      return
-    }
-    await waitForDSyncClosed()
-    handleLaunch(profileId, ramMb, profileName, accountName, serverAddress, accId)
-  }
-
-  function waitForDSyncClosed() {
-    return new Promise(resolve => {
-      const check = () => {
-        if (!dSyncRef.current?.active) resolve()
-        else setTimeout(check, 150)
-      }
-      check()
-    })
-  }
-
-  
-  const busyDownloading = (preDl?.active && !preDl.closing) || (dSync?.active && !dSync.closing) || (repair?.active && !repair.closing)
+  const busyDownloading = (preDl?.active && !preDl.closing) || (modpackUpdate?.active && !modpackUpdate.closing) || (repair?.active && !repair.closing) || checkingUpdates
 
   
   const preDlPhases = preDl?.phases ? Object.values(preDl.phases) : []
   const preDlTotal = preDlPhases.length
     ? preDlPhases.reduce((s, p) => s + (p.percent || 0), 0) / preDlPhases.length
     : (preDl?.percent || 0)
-  const overallPct = dSync?.active && !dSync.closing
-    ? (dSync.percent || 0)
+  const overallPct = modpackUpdate?.active && !modpackUpdate.closing
+    ? (modpackUpdate.percent || 0)
     : (repair?.active && !repair.closing
         ? (repair.percent || 0)
         : (preDl?.active && !preDl.closing ? preDlTotal : 0))
@@ -545,10 +414,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   const [pausedOp, setPausedOp] = useState(null)
   const [dlError, setDlError] = useState(null)
   const [successToast, setSuccessToast] = useState(null)
-  useEffect(() => {
-    preDlRef.current = preDl
-    dSyncRef.current = dSync
-  }, [preDl, dSync])
   useEffect(() => {
     if (busyDownloading && !busyStartRef.current) busyStartRef.current = Date.now()
     if (!busyDownloading) { busyStartRef.current = null; setPausedOp(null) }
@@ -560,7 +425,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   }
 
   const activeOp = pausedOp
-    || (dSync?.active && !dSync.closing ? 'dSync' : null)
+    || (modpackUpdate?.active && !modpackUpdate.closing ? 'modpackUpdate' : null)
     || (repair?.active && !repair.closing ? 'repair' : null)
     || (preDl?.active && !preDl.closing ? 'preDl' : null)
   const isPaused = pausedOp && busyDownloading
@@ -592,8 +457,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
       setPausedOp(null)
       if (pausedOp === 'preDl' && window.electronAPI.preDownload) {
         window.electronAPI.preDownload({ profileId: currentProfile?.id }).catch(() => {})
-      } else if (pausedOp === 'dSync' && window.electronAPI.runDataSync) {
-        window.electronAPI.runDataSync().catch(() => {})
       }
       return
     }
@@ -605,6 +468,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   function handlePlayClick() {
     if (busyDownloading) return
     playClickSound()
+    if (isTauri && !modpackCheckComplete) {
+      checkModpackUpdates().catch(error => {
+        const message = error?.message || String(error)
+        setDlError({ type: 'data', message: `Không thể xác nhận phiên bản modpack trên GitHub: ${message}` })
+      })
+      return
+    }
     if (playing) {
       handleKill(currentProfile?.id, selectedAccount?.id)
       return
@@ -652,8 +522,8 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
   const taskStatus = preDl?.active
     ? { kind: 'preDl', title: preDl.phase === 'done' ? 'Hoàn tất tải tài nguyên' : 'Đang tải tài nguyên', log: preDl.log, item: preDl.item, percent: preDl.percent, eta: preDl.eta }
-    : dSync?.active
-      ? { kind: 'dSync', title: dSync.phase === 'done' ? 'Hoàn tất đồng bộ dữ liệu' : 'Đồng bộ dữ liệu server', log: dSync.log, detail: dSync.detail, item: dSync.item, percent: dSync.percent, downloaded: dSync.downloaded, total: dSync.total, speed: dSync.speed, phase: dSync.phase, doneFiles: dSync.doneFiles, totalFiles: dSync.totalFiles }
+    : modpackUpdate?.active
+      ? { kind: 'modpackUpdate', title: modpackUpdate.phase === 'done' ? 'Kiểm tra modpack hoàn tất' : 'Kiểm tra/cập nhật modpack Cobblemon SMP', log: modpackUpdate.log, detail: modpackUpdate.detail, item: modpackUpdate.item, percent: modpackUpdate.percent, downloaded: modpackUpdate.downloaded, total: modpackUpdate.total, speed: modpackUpdate.speed, phase: modpackUpdate.phase, doneFiles: modpackUpdate.doneFiles, totalFiles: modpackUpdate.totalFiles }
       : repair?.active
         ? { kind: 'repair', title: repair.phase === 'done' ? 'Sửa chữa hoàn tất' : 'Đang sửa chữa profile', log: repair.log, item: repair.item, percent: repair.percent, downloaded: repair.downloaded, total: repair.total, speed: repair.speed, phase: repair.phase }
         : null
@@ -663,7 +533,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     window.electronAPI.dataControl?.({ op: taskStatus.kind, action: 'cancel' })
     setPausedOp(null)
     if (taskStatus.kind === 'preDl') setPreDl(prev => prev ? { ...prev, active: false } : prev)
-    if (taskStatus.kind === 'dSync') setDSync(prev => prev ? { ...prev, active: false } : prev)
+    if (taskStatus.kind === 'modpackUpdate') setModpackUpdate(prev => prev ? { ...prev, active: false } : prev)
     if (taskStatus.kind === 'repair') setRepair(prev => prev ? { ...prev, active: false } : prev)
   }
 
@@ -861,10 +731,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               onClick={() => {
                 if (busyDownloading || checkingUpdates) return
                 playClickSound()
-                checkDataVersions({ toast: true })
+                checkModpackUpdates().catch(error => {
+                  const message = error?.message || String(error)
+                  setDlError({ type: 'data', message: `Không thể kiểm tra modpack trên GitHub: ${message}` })
+                })
               }}
               className="w-14 h-14 flex items-center justify-center transition-colors text-emerald-400 hover:text-white"
-              data-tip="Kiểm tra cập nhật dữ liệu"
+              data-tip="Kiểm tra phiên bản modpack mới trên GitHub"
             >
               <ArrowClockwise size={26} weight="duotone" className={checkingUpdates ? 'animate-spin' : ''} />
             </button>
@@ -894,7 +767,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               {currentProgress?.percent != null ? `${currentProgress.percent}%` : '...'}
             </button>
           ) : (
-            <div className="glow-play" style={{ '--gc': isPaused ? '#f59e0b' : (dataUpdate ? '#e7bd62' : colors.primary) }}>
+            <div className="glow-play" style={{ '--gc': isPaused ? '#f59e0b' : colors.primary }}>
               <span className="glow-edge" />
               <div className="glow-inner">
 <button
@@ -922,16 +795,11 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
                           </span>
                         </div>
                         <span className="text-left leading-tight">
-                          <span className="block text-xs font-bold text-white">Đang đồng bộ...</span>
+                          <span className="block text-xs font-bold text-white">Đang kiểm tra/cập nhật modpack...</span>
                           {overallEta && <span className="block text-[10px] text-white/60">còn {overallEta}</span>}
                         </span>
                       </>
                     )
-                  ) : dataUpdate ? (
-                    <>
-                      <ArrowClockwise size={26} weight="duotone" className="text-amber-400 spin-pulse" />
-                      <span className="text-amber-200">Cập nhật {dataUpdateVer}</span>
-                    </>
                   ) : (
                     <>
                       <PlayCircle size={26} weight="fill" className="text-amber-400" />
@@ -1021,66 +889,57 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
         </div>
       )}
 
-      {dSync?.active && !(preDl?.active && !preDl.closing) && (
-        <div className={`hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${dSync.closing ? 'preDl-down' : 'preDl-modal'}`}>
+      {modpackUpdate?.active && !(preDl?.active && !preDl.closing) && (
+        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[420px] max-w-[80vw] ${modpackUpdate.closing ? 'preDl-down' : 'preDl-modal'}`}>
           <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
             {}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <svg className={`animate-spin w-3.5 h-3.5 ${dSync.phase === 'done' ? 'text-green-400' : 'text-amber-400'}`} viewBox="0 0 24 24" fill="none">
+                <svg className={`animate-spin w-3.5 h-3.5 ${modpackUpdate.phase === 'done' ? 'text-green-400' : 'text-amber-400'}`} viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
                 </svg>
                 <span className="text-xs font-bold text-white">
-                  {dSync.phase === 'done' ? 'Hoàn tất đồng bộ dữ liệu' : 'Đồng bộ dữ liệu server'}
+                  {modpackUpdate.phase === 'done' ? 'Kiểm tra modpack hoàn tất' : 'Kiểm tra/cập nhật modpack Cobblemon SMP'}
                 </span>
               </div>
-              <button
-                onClick={() => { window.electronAPI.dataControl?.({ op: 'dSync', action: 'cancel' }); setPausedOp(null); setDSync(prev => prev ? { ...prev, active: false } : prev) }}
-                className="w-6 h-6 rounded-md bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all"
-                data-tip="Đóng"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
-                  <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                </svg>
-              </button>
             </div>
 
             {}
-            <p className="text-[12px] font-semibold text-white mt-2 leading-relaxed break-words max-h-[60px] overflow-hidden">{dSync.log}</p>
+            <p className="text-[12px] font-semibold text-white mt-2 leading-relaxed break-words max-h-[60px] overflow-hidden">{modpackUpdate.log}</p>
 
             {}
             <div className="mt-3">
-              {dSync.phase === 'extract' ? (
+              {modpackUpdate.phase === 'extract' || modpackUpdate.phase === 'modpack-check' ? (
                 <div className="flex items-center gap-2 text-xs">
                   <svg className="animate-spin w-3.5 h-3.5 text-amber-400 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
                   </svg>
-                  <span className="font-bold text-white">{dSync.item || 'Giải nén'}</span>
+                  <span className="font-bold text-white">{modpackUpdate.item || 'Giải nén'}</span>
                   <span className="text-white/60">— Xin vui lòng chờ...</span>
                 </div>
               ) : (
               <>
               <div className="flex items-center justify-between text-xs">
-                <span className={`font-bold ${dSync.phase === 'done' ? 'text-emerald-300' : 'text-white'}`}>
-                  {dSync.item || '...'}
+                <span className={`font-bold ${modpackUpdate.phase === 'done' ? 'text-emerald-300' : 'text-white'}`}>
+                  {modpackUpdate.item || '...'}
                 </span>
-                <span className="text-white/80 font-mono font-semibold">{Math.round(dSync.percent || 0)}%</span>
+                <span className="text-white/80 font-mono font-semibold">{Math.round(modpackUpdate.percent || 0)}%</span>
               </div>
               <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
                 <div className="h-full rounded-full transition-all duration-300 relative overflow-hidden"
-                  style={{ width: `${Math.max(0, Math.min(100, dSync.percent || 0))}%`, background: dSync.phase === 'done' ? '#34d399' : '#e7bd62' }}>
-                  {dSync.phase !== 'done' && dSync.phase !== 'paused' && (
+                  style={{ width: `${Math.max(0, Math.min(100, modpackUpdate.percent || 0))}%`, background: modpackUpdate.phase === 'done' ? '#34d399' : '#e7bd62' }}>
+                  {modpackUpdate.phase !== 'done' && modpackUpdate.phase !== 'paused' && (
                     <span className="progress-shine absolute inset-0" />
                   )}
                 </div>
               </div>
-              {dSync.downloaded != null && (
+              {modpackUpdate.downloaded != null && (
                 <p className="text-[11px] font-medium text-white/80 mt-1.5 font-mono">
-                  Đã tải: {fmtBytes(dSync.downloaded)} / {fmtBytes(dSync.total)} {dSync.done != null && dSync.total != null && dSync.phase === 'sync' ? `(${dSync.done}/${dSync.total} files)` : ''}
-                  {dSync.speed != null && dSync.speed > 0 && dSync.phase === 'download' && (
-                    <span className="text-emerald-300"> · {fmtSpeed(dSync.speed)}/s</span>
+                  Đã tải: {fmtBytes(modpackUpdate.downloaded)} / {fmtBytes(modpackUpdate.total)} {modpackUpdate.done != null && modpackUpdate.total != null && modpackUpdate.phase === 'sync' ? `(${modpackUpdate.done}/${modpackUpdate.total} files)` : ''}
+                  {modpackUpdate.speed != null && modpackUpdate.speed > 0 && modpackUpdate.phase === 'download' && (
+                    <span className="text-emerald-300"> · {fmtSpeed(modpackUpdate.speed)}/s</span>
                   )}
                 </p>
               )}

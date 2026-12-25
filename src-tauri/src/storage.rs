@@ -48,7 +48,6 @@ fn default_settings() -> Value {
         "autoCheckUpdate": true,
         "hideLauncherOnLaunch": true,
         "showLogWindow": true,
-        "dataSyncEnabled": true,
         "discordRPC": true,
         "starTrail": true,
         "boostMode": true,
@@ -78,7 +77,6 @@ fn setting_allowed(key: &str) -> bool {
         "autoCheckUpdate"
             | "hideLauncherOnLaunch"
             | "showLogWindow"
-            | "dataSyncEnabled"
             | "discordRPC"
             | "starTrail"
             | "boostMode"

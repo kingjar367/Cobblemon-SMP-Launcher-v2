@@ -53,7 +53,6 @@ export const DEFAULT_SETTINGS = {
   autoCheckUpdate:      true,
   hideLauncherOnLaunch: true,
   showLogWindow:        true,
-  dataSyncEnabled:      true,
   discordRPC:           true,
   starTrail:            true,
   boostMode:            true,
@@ -122,7 +121,6 @@ async function migrateGameOptionsDefaults(settings) {
   const migrated = {
     ...settings,
     hideLauncherOnLaunch: true,
-    dataSyncEnabled: true,
     discordRPC: true,
     boostMode: true,
     bigCoreMode: true,

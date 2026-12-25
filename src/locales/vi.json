@@ -89,9 +89,7 @@
    "colorAccent": "Màu nhấn (Accent)",
    "colorHover": "Màu hover",
    "colorActive": "Màu active / click",
-   "animatedBg": "= có hiệu ứng động",
-   "dataSync": "Đồng bộ dữ liệu server",
-   "dataSyncDesc": "Tự động tải mods/config/data từ server khi mở launcher và trước khi chơi"
+   "animatedBg": "= có hiệu ứng động"
   },
   "privacy": {
    "tos": "Điều khoản sử dụng",

@@ -397,10 +397,6 @@ function AppInner() {
         if (profile.loader !== 'fabric' || profile.gameVersion !== '1.21.1' || profile.loaderVersion !== '0.20.1') {
           throw new Error('Tauri hiện chỉ hỗ trợ Cobblemon SMP: Minecraft 1.21.1 + Fabric 0.20.1')
         }
-        const verification = await tauriInvoke('verify_modpack_instance', { instancePath: profile.instancePath })
-        if (!verification?.installed) {
-          throw new Error(verification?.error || 'Modpack Cobblemon SMP chưa được cài đặt hoặc chưa xác minh')
-        }
         updateInstance(tempKey, {
           instancePath: profile.instancePath,
           gameVersion: profile.gameVersion,

@@ -1,6 +1,6 @@
 [package]
 name = "cobblemon-smp-launcher"
-version = "0.2.14"
+version = "0.2.15"
 description = "Cobblemon SMP Launcher desktop application"
 authors = ["Cobblemon SMP"]
 edition = "2021"

@@ -89,9 +89,7 @@
    "colorAccent": "Accent color",
    "colorHover": "Hover color",
    "colorActive": "Active / click color",
-   "animatedBg": "= animated effect",
-   "dataSync": "Server data sync",
-   "dataSyncDesc": "Auto download mods/config/data from server on launcher start and before playing"
+   "animatedBg": "= animated effect"
   },
   "privacy": {
    "tos": "Terms of Service",

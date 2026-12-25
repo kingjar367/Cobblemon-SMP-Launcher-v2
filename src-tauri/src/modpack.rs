@@ -6,22 +6,13 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::{HashSet, VecDeque},
     fs::{self, File},
-    io::{BufReader, Read, Seek, SeekFrom, Write},
+    io::{BufReader, Read, Write},
     path::{Path, PathBuf},
     sync::{mpsc, Arc, Mutex},
     thread,
     time::Duration,
 };
 use tauri::{AppHandle, Emitter};
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ModpackVerification {
-    pub installed: bool,
-    pub version: Option<String>,
-    pub verified_files: usize,
-    pub error: Option<String>,
-}
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -47,121 +38,6 @@ struct CfFile {
     file_name: String,
 }
 
-struct IncrementalUpdateRequest<'a> {
-    old_version: &'a str,
-    version: &'a str,
-    latest_url: &'a str,
-    latest_size: u64,
-    cache_dir: &'a Path,
-}
-
-// GitHub release assets support HTTP byte ranges. This lets updates inspect a
-// ZIP central directory and fetch only changed entries instead of downloading
-// the entire 192 MB archive on every release.
-struct HttpRangeReader {
-    client: Client,
-    url: String,
-    length: u64,
-    position: u64,
-    cached_start: u64,
-    cached: Vec<u8>,
-    downloaded: u64,
-}
-
-impl HttpRangeReader {
-    const BLOCK_SIZE: u64 = 256 * 1024;
-
-    fn new(client: &Client, url: &str, length: u64) -> Self {
-        Self {
-            client: client.clone(),
-            url: url.to_string(),
-            length,
-            position: 0,
-            cached_start: u64::MAX,
-            cached: Vec::new(),
-            downloaded: 0,
-        }
-    }
-
-    fn load_block(&mut self, start: u64) -> std::io::Result<()> {
-        let end = start.saturating_add(Self::BLOCK_SIZE).min(self.length) - 1;
-        let response = self
-            .client
-            .get(&self.url)
-            .header(reqwest::header::RANGE, format!("bytes={start}-{end}"))
-            .send()
-            .and_then(|response| response.error_for_status())
-            .map_err(std::io::Error::other)?;
-        if response.status() != reqwest::StatusCode::PARTIAL_CONTENT {
-            return Err(std::io::Error::other(
-                "GitHub không hỗ trợ tải từng phần ZIP (HTTP Range)",
-            ));
-        }
-        let expected_range = format!("bytes {start}-{end}/{}", self.length);
-        if response
-            .headers()
-            .get(reqwest::header::CONTENT_RANGE)
-            .and_then(|value| value.to_str().ok())
-            != Some(expected_range.as_str())
-        {
-            return Err(std::io::Error::other(
-                "GitHub trả về Content-Range không khớp; từ chối đọc ZIP",
-            ));
-        }
-        let bytes = response.bytes().map_err(std::io::Error::other)?;
-        if bytes.len() as u64 != end - start + 1 {
-            return Err(std::io::Error::other(
-                "Dữ liệu ZIP tải từng phần bị thiếu hoặc không đầy đủ",
-            ));
-        }
-        self.cached_start = start;
-        self.cached = bytes.to_vec();
-        self.downloaded = self.downloaded.saturating_add(bytes.len() as u64);
-        Ok(())
-    }
-}
-
-impl Read for HttpRangeReader {
-    fn read(&mut self, output: &mut [u8]) -> std::io::Result<usize> {
-        if output.is_empty() || self.position >= self.length {
-            return Ok(0);
-        }
-        let mut written = 0usize;
-        while written < output.len() && self.position < self.length {
-            let block_start = self.position / Self::BLOCK_SIZE * Self::BLOCK_SIZE;
-            if self.cached_start != block_start {
-                self.load_block(block_start)?;
-            }
-            let offset = (self.position - self.cached_start) as usize;
-            let count = (self.cached.len() - offset)
-                .min(output.len() - written)
-                .min((self.length - self.position) as usize);
-            output[written..written + count].copy_from_slice(&self.cached[offset..offset + count]);
-            self.position += count as u64;
-            written += count;
-        }
-        Ok(written)
-    }
-}
-
-impl Seek for HttpRangeReader {
-    fn seek(&mut self, position: SeekFrom) -> std::io::Result<u64> {
-        let next = match position {
-            SeekFrom::Start(value) => value as i128,
-            SeekFrom::Current(value) => self.position as i128 + value as i128,
-            SeekFrom::End(value) => self.length as i128 + value as i128,
-        };
-        if next < 0 || next > u64::MAX as i128 {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidInput,
-                "ZIP seek nằm ngoài phạm vi hợp lệ",
-            ));
-        }
-        self.position = next as u64;
-        Ok(self.position)
-    }
-}
-
 fn data_dir() -> Result<PathBuf, String> {
     let appdata = std::env::var_os("APPDATA")
         .map(PathBuf::from)
@@ -169,7 +45,14 @@ fn data_dir() -> Result<PathBuf, String> {
     Ok(appdata.join(".CobblemonSMPLauncher"))
 }
 
-// Iris persists per-user shader settings and must never be overwritten or removed by pack sync.
+fn installed_pack_version(instance: &Path) -> Option<String> {
+    fs::read_to_string(instance.join(".cobblemon-smp-pack-version"))
+        .ok()
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty())
+}
+
+// Iris settings are preserved during the post-install manifest verification.
 fn is_user_owned_config(relative: &str) -> bool {
     relative
         .replace('\\', "/")
@@ -1136,9 +1019,7 @@ fn collect_overrides(
         let mut output = File::create(&dest).map_err(|e| e.to_string())?;
         let entry_name = entry.name().to_string();
         std::io::copy(&mut entry, &mut output).map_err(|e| {
-            format!(
-                "Không giải nén/kiểm tra CRC entry {entry_name} trong ZIP modpack: {e}"
-            )
+            format!("Không giải nén/kiểm tra CRC entry {entry_name} trong ZIP modpack: {e}")
         })?;
         staged.push(safe.to_string_lossy().replace('\\', "/"));
         emit_pack_progress(
@@ -1373,457 +1254,8 @@ fn apply_managed_files(
     Ok(unique.len())
 }
 
-fn release_zip_asset(
-    client: &Client,
-    repository: &str,
-    tag: &str,
-) -> Result<(String, u64), String> {
-    let url = format!("https://api.github.com/repos/{repository}/releases/tags/{tag}");
-    let release: Value = client
-        .get(url)
-        .header("Accept", "application/vnd.github+json")
-        .header("X-GitHub-Api-Version", "2022-11-28")
-        .send()
-        .and_then(|response| response.error_for_status())
-        .map_err(|error| format!("Không đọc được release cũ {tag}: {error}"))?
-        .json()
-        .map_err(|error| format!("Release cũ {tag} trả JSON lỗi: {error}"))?;
-    let asset = release
-        .get("assets")
-        .and_then(Value::as_array)
-        .and_then(|assets| {
-            assets.iter().find(|asset| {
-                asset
-                    .get("name")
-                    .and_then(Value::as_str)
-                    .is_some_and(|name| {
-                        (name.starts_with("Cobblemon-SMP-") || name.starts_with("Cobblemon SMP-"))
-                            && name.to_ascii_lowercase().ends_with(".zip")
-                    })
-            })
-        })
-        .ok_or_else(|| format!("Release cũ {tag} không có ZIP modpack"))?;
-    let url = asset
-        .get("browser_download_url")
-        .and_then(Value::as_str)
-        .ok_or("Release cũ thiếu URL ZIP")?;
-    let size = asset
-        .get("size")
-        .and_then(Value::as_u64)
-        .filter(|size| *size > 0)
-        .ok_or("Release cũ thiếu kích thước ZIP")?;
-    Ok((url.to_string(), size))
-}
-
-fn zip_manifest(archive: &mut zip::ZipArchive<HttpRangeReader>) -> Result<Value, String> {
-    let manifest_path = if archive.file_names().any(|name| name == "manifest.json") {
-        "manifest.json"
-    } else if archive
-        .file_names()
-        .any(|name| name == ".minecraft/manifest.json")
-    {
-        ".minecraft/manifest.json"
-    } else {
-        return Err("ZIP modpack thiếu manifest.json".into());
-    };
-    let mut entry = archive
-        .by_name(manifest_path)
-        .map_err(|error| error.to_string())?;
-    if entry.size() > 10 * 1024 * 1024 {
-        return Err("manifest.json vượt giới hạn kích thước".into());
-    }
-    let mut text = String::new();
-    entry
-        .read_to_string(&mut text)
-        .map_err(|error| error.to_string())?;
-    serde_json::from_str(&text).map_err(|error| format!("manifest.json không hợp lệ: {error}"))
-}
-
-fn manifest_cf_files(manifest: &Value) -> Result<Vec<CfFile>, String> {
-    if manifest
-        .get("minecraft")
-        .and_then(|value| value.get("version"))
-        .and_then(Value::as_str)
-        != Some("1.21.1")
-    {
-        return Err("Modpack không khai báo Minecraft 1.21.1".into());
-    }
-    let loader_ok = manifest
-        .get("minecraft")
-        .and_then(|value| value.get("modLoaders"))
-        .and_then(Value::as_array)
-        .is_some_and(|loaders| {
-            loaders.iter().any(|loader| {
-                loader.get("primary").and_then(Value::as_bool) == Some(true)
-                    && loader
-                        .get("id")
-                        .and_then(Value::as_str)
-                        .is_some_and(|id| id.to_ascii_lowercase().starts_with("fabric-0.20.1"))
-            })
-        });
-    if !loader_ok {
-        return Err("Modpack không khai báo Fabric Loader 0.20.1 là loader chính".into());
-    }
-    let files = manifest
-        .get("files")
-        .and_then(Value::as_array)
-        .ok_or("Manifest thiếu danh sách files")?;
-    let mut result = Vec::new();
-    let mut names = HashSet::new();
-    for item in files
-        .iter()
-        .filter(|item| item.get("required").and_then(Value::as_bool) != Some(false))
-    {
-        let project_id = item
-            .get("projectID")
-            .and_then(Value::as_u64)
-            .filter(|id| *id > 0)
-            .ok_or("Manifest có projectID không hợp lệ")?;
-        let file_id = item
-            .get("fileID")
-            .and_then(Value::as_u64)
-            .filter(|id| *id > 0)
-            .ok_or("Manifest có fileID không hợp lệ")?;
-        let file_name = safe_mod_file_name(
-            item.get("fileName").and_then(Value::as_str).unwrap_or(""),
-            file_id,
-        )?;
-        if !names.insert(file_name.to_ascii_lowercase()) {
-            return Err(format!("Manifest có fileName trùng: {file_name}"));
-        }
-        result.push(CfFile {
-            index: result.len(),
-            project_id,
-            file_id,
-            file_name,
-        });
-    }
-    if result.is_empty() {
-        return Err("Modpack không có dependency bắt buộc trong manifest".into());
-    }
-    Ok(result)
-}
-
-fn overrides_prefix(
-    manifest: &Value,
-    archive: &zip::ZipArchive<HttpRangeReader>,
-) -> Result<String, String> {
-    let root = if manifest
-        .get("overrides")
-        .and_then(Value::as_str)
-        .is_some_and(|value| !value.is_empty())
-    {
-        manifest.get("overrides").and_then(Value::as_str).unwrap()
-    } else {
-        "overrides"
-    };
-    let path = Path::new(root);
-    if path.is_absolute()
-        || path
-            .components()
-            .any(|part| !matches!(part, std::path::Component::Normal(_)))
-    {
-        return Err("Tên thư mục overrides không an toàn".into());
-    }
-    let prefix = if archive
-        .file_names()
-        .any(|name| name == ".minecraft/manifest.json")
-    {
-        format!(".minecraft/{root}")
-    } else {
-        root.to_string()
-    };
-    Ok(prefix)
-}
-
-fn managed_hashes(instance: &Path) -> serde_json::Map<String, Value> {
-    fs::read(instance.join(".cobblemon-smp-managed-files.json"))
-        .ok()
-        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
-        .and_then(|value| value.get("files").and_then(Value::as_object).cloned())
-        .unwrap_or_default()
-}
-
-fn local_managed_file_is_valid(
-    instance: &Path,
-    relative: &str,
-    old_files: &serde_json::Map<String, Value>,
-) -> bool {
-    let Some(expected) = old_files.get(relative).and_then(Value::as_str) else {
-        return false;
-    };
-    let Ok(path) = safe_pack_path(relative) else {
-        return false;
-    };
-    let path = instance.join(path);
-    path.is_file() && sha256_file(&path).is_ok_and(|hash| hash.eq_ignore_ascii_case(expected))
-}
-
-fn stage_existing_file(instance: &Path, stage: &Path, relative: &str) -> Result<(), String> {
-    let safe = safe_pack_path(relative)?;
-    let source = instance.join(&safe);
-    let destination = stage.join(&safe);
-    if !source.is_file() {
-        return Err(format!("Không tìm thấy tệp cũ cần giữ lại: {relative}"));
-    }
-    if let Some(parent) = destination.parent() {
-        fs::create_dir_all(parent).map_err(|error| error.to_string())?;
-    }
-    fs::copy(source, destination).map_err(|error| error.to_string())?;
-    Ok(())
-}
-
-fn apply_incremental_update(
-    app: &AppHandle,
-    client: &Client,
-    instance: &Path,
-    request: IncrementalUpdateRequest<'_>,
-) -> Result<ModpackInstallResult, String> {
-    let IncrementalUpdateRequest {
-        old_version,
-        version,
-        latest_url,
-        latest_size,
-        cache_dir,
-    } = request;
-    emit_pack_progress(
-        app,
-        "modpack-delta-index",
-        0,
-        1,
-        "Đang đọc danh mục ZIP mới qua HTTP Range (không tải toàn bộ ZIP)...".into(),
-    );
-    let mut latest_zip =
-        zip::ZipArchive::new(HttpRangeReader::new(client, latest_url, latest_size))
-            .map_err(|error| format!("Không đọc được danh mục ZIP mới: {error}"))?;
-    let latest_manifest = zip_manifest(&mut latest_zip)?;
-    let new_cf_files = manifest_cf_files(&latest_manifest)?;
-    let new_prefix = overrides_prefix(&latest_manifest, &latest_zip)?;
-    emit_pack_progress(
-        app,
-        "modpack-delta-index",
-        1,
-        1,
-        "Đã đọc manifest và danh mục ZIP; chuẩn bị chỉ tải tệp thay đổi".into(),
-    );
-
-    let old_archive =
-        release_zip_asset(client, "kingjar367/Cobblemon-SMP-Launcher-v2", old_version).and_then(
-            |(url, size)| {
-                zip::ZipArchive::new(HttpRangeReader::new(client, &url, size))
-                    .map_err(|error| format!("Không đọc được ZIP modpack cũ: {error}"))
-            },
-        );
-    let (old_cf_files, old_override_meta, old_range_bytes) = if let Ok(mut archive) = old_archive {
-        let old_manifest = zip_manifest(&mut archive)?;
-        let old_cf = manifest_cf_files(&old_manifest)?;
-        let old_prefix = overrides_prefix(&old_manifest, &archive)?;
-        let mut overrides = std::collections::HashMap::new();
-        let names: Vec<String> = archive.file_names().map(str::to_string).collect();
-        for name in names {
-            let Some(relative) = name.strip_prefix(&format!("{old_prefix}/")) else {
-                continue;
-            };
-            if let Ok(safe) = safe_pack_path(relative) {
-                let entry = archive.by_name(&name).map_err(|error| error.to_string())?;
-                if entry.is_dir() {
-                    continue;
-                }
-                overrides.insert(
-                    safe.to_string_lossy().replace('\\', "/"),
-                    (entry.crc32(), entry.size()),
-                );
-            }
-        }
-        let bytes = archive.into_inner().downloaded;
-        (Some(old_cf), Some(overrides), bytes)
-    } else {
-        (None, None, 0)
-    };
-
-    let old_files = managed_hashes(instance);
-    let stage = cache_dir.join("delta-staging");
-    if stage.exists() {
-        fs::remove_dir_all(&stage).map_err(|error| error.to_string())?;
-    }
-    fs::create_dir_all(&stage).map_err(|error| error.to_string())?;
-
-    let old_cf_by_path: std::collections::HashMap<String, (u64, u64)> = old_cf_files
-        .unwrap_or_default()
-        .into_iter()
-        .map(|file| {
-            (
-                format!("mods/{}", file.file_name),
-                (file.project_id, file.file_id),
-            )
-        })
-        .collect();
-    let mut changed_cf = Vec::new();
-    let mut all_paths = Vec::new();
-    for file in &new_cf_files {
-        let relative = format!("mods/{}", file.file_name);
-        let source_unchanged =
-            old_cf_by_path.get(&relative) == Some(&(file.project_id, file.file_id));
-        if source_unchanged && local_managed_file_is_valid(instance, &relative, &old_files) {
-            stage_existing_file(instance, &stage, &relative)?;
-        } else {
-            changed_cf.push(CfFile {
-                index: changed_cf.len(),
-                project_id: file.project_id,
-                file_id: file.file_id,
-                file_name: file.file_name.clone(),
-            });
-        }
-        all_paths.push(relative);
-    }
-
-    let old_override_meta = old_override_meta.unwrap_or_default();
-    let names: Vec<String> = latest_zip.file_names().map(str::to_string).collect();
-    let mut override_entries = Vec::new();
-    for name in names {
-        let Some(relative) = name.strip_prefix(&format!("{new_prefix}/")) else {
-            continue;
-        };
-        if is_user_owned_config(relative) {
-            continue;
-        }
-        let safe = match safe_pack_path(relative) {
-            Ok(path) => path,
-            Err(_) => continue,
-        };
-        let entry = latest_zip
-            .by_name(&name)
-            .map_err(|error| error.to_string())?;
-        if entry.is_dir() {
-            continue;
-        }
-        if entry
-            .unix_mode()
-            .is_some_and(|mode| mode & 0o170000 == 0o120000)
-        {
-            return Err(format!("ZIP modpack chứa symbolic link: {relative}"));
-        }
-        let managed_path = safe.to_string_lossy().replace('\\', "/");
-        let unchanged_in_archive = old_override_meta
-            .get(&managed_path)
-            .is_some_and(|old| *old == (entry.crc32(), entry.size()));
-        if unchanged_in_archive && local_managed_file_is_valid(instance, &managed_path, &old_files)
-        {
-            stage_existing_file(instance, &stage, &managed_path)?;
-        } else {
-            override_entries.push((name, managed_path.clone()));
-        }
-        all_paths.push(managed_path);
-    }
-
-    let mut download_tasks = Vec::new();
-    if !changed_cf.is_empty() {
-        let resolved = resolve_mod_downloads(app, client, &changed_cf)?;
-        for task in resolved {
-            download_tasks.push(ModDownload {
-                url: task.url,
-                path: stage.join(task.path),
-            });
-        }
-    } else {
-        emit_pack_progress(
-            app,
-            "modpack-resolve",
-            0,
-            0,
-            "Không có dependency CurseForge nào thay đổi".into(),
-        );
-    }
-    let mod_bytes = download_mod_queue(app, client, &download_tasks)?;
-    if download_tasks.is_empty() {
-        emit_pack_progress(
-            app,
-            "modpack-download",
-            0,
-            0,
-            "Không cần tải lại mod nào".into(),
-        );
-    }
-
-    let mut extracted = 0usize;
-    let override_total = override_entries.len();
-    for (name, relative) in override_entries {
-        let mut entry = latest_zip
-            .by_name(&name)
-            .map_err(|error| error.to_string())?;
-        let destination = stage.join(safe_pack_path(&relative)?);
-        if let Some(parent) = destination.parent() {
-            fs::create_dir_all(parent).map_err(|error| error.to_string())?;
-        }
-        let mut output = File::create(&destination).map_err(|error| error.to_string())?;
-        std::io::copy(&mut entry, &mut output).map_err(|error| error.to_string())?;
-        output.flush().map_err(|error| error.to_string())?;
-        extracted += 1;
-        emit_pack_progress(
-            app,
-            "modpack-delta-download",
-            extracted,
-            override_total,
-            format!("Đã tải tệp thay đổi ({extracted}/{override_total}): {relative}"),
-        );
-    }
-    if override_total == 0 {
-        emit_pack_progress(
-            app,
-            "modpack-delta-download",
-            0,
-            0,
-            "Không có file override mới hoặc thay đổi".into(),
-        );
-    }
-
-    let mut unique = HashSet::new();
-    for path in &all_paths {
-        if !unique.insert(path.clone()) {
-            return Err(format!(
-                "Modpack có đường dẫn trùng giữa dependencies và overrides: {path}"
-            ));
-        }
-    }
-    emit_pack_progress(
-        app,
-        "modpack-apply",
-        0,
-        all_paths.len().max(1),
-        "Đang áp dụng phần thay đổi và đối chiếu tệp đã xóa...".into(),
-    );
-    let installed_files = apply_managed_files(app, instance, &stage, &all_paths, version)?;
-    remove_legacy_vinamc_artifacts(instance)?;
-    let (_, verified_files) = verify_with_progress(instance, Some(app), "modpack-final-verify")?;
-    if verified_files != installed_files {
-        return Err(format!(
-            "Số tệp xác minh không khớp: {verified_files}/{installed_files}"
-        ));
-    }
-    let resource_packs = ensure_all_resource_packs_enabled(instance)?;
-    let range_bytes = latest_zip
-        .into_inner()
-        .downloaded
-        .saturating_add(old_range_bytes);
-    let _ = fs::remove_dir_all(cache_dir);
-    emit_pack_progress(
-        app,
-        "modpack-done",
-        1,
-        1,
-        format!("Đã cập nhật {version}: {installed_files} tệp, {resource_packs} resource packs; tải gia tăng {} MB", (range_bytes + mod_bytes) as f64 / 1_048_576.0),
-    );
-    Ok(ModpackInstallResult {
-        version: version.to_string(),
-        file_name: "GitHub Release ZIP (HTTP Range)".into(),
-        installed_files,
-        mods_count: new_cf_files.len(),
-        downloaded_bytes: range_bytes.saturating_add(mod_bytes),
-    })
-}
-
 #[tauri::command]
-fn install_github_modpack_blocking(
+fn check_and_update_github_modpack_blocking(
     app: AppHandle,
     instance_path: String,
 ) -> Result<ModpackInstallResult, String> {
@@ -1953,25 +1385,22 @@ fn install_github_modpack_blocking(
         .filter(|size| *size > 0)
         .ok_or("GitHub Release asset thiáº¿u kĂch thÆ°á»›c há»£p lá»‡")?;
 
-    if let Ok((local_version, _)) = verify(&instance) {
-        if local_version == version {
-            let (_, verified_files) =
-                verify_with_progress(&instance, Some(&app), "modpack-verify")?;
-            emit_pack_progress(
-                &app,
-                "modpack-done",
-                1,
-                1,
-                format!("Modpack {version} Ä‘Ă£ má»›i nháº¥t ({verified_files} tá»‡p Ä‘Æ°á»£c xĂ¡c minh)"),
-            );
-            return Ok(ModpackInstallResult {
-                version,
-                file_name,
-                installed_files: verified_files,
-                mods_count: 0,
-                downloaded_bytes: 0,
-            });
-        }
+    let installed_version = installed_pack_version(&instance);
+    if installed_version.as_deref() == Some(version.as_str()) {
+        emit_pack_progress(
+            &app,
+            "modpack-done",
+            1,
+            1,
+            format!("Modpack {version} đã là phiên bản mới nhất trên GitHub; không cần tải lại."),
+        );
+        return Ok(ModpackInstallResult {
+            version,
+            file_name,
+            installed_files: 0,
+            mods_count: 0,
+            downloaded_bytes: 0,
+        });
     }
 
     // A different release (or an invalid local installation) requires a clean
@@ -1985,13 +1414,15 @@ fn install_github_modpack_blocking(
         1,
         format!("Phát hiện modpack cần cài lại ({version}); đang xóa toàn bộ instance cũ..."),
     );
-    fs::remove_dir_all(&instance)
-        .map_err(|error| format!("Không thể xóa instance modpack cũ: {error}"))?;
+    if instance.exists() {
+        fs::remove_dir_all(&instance)
+            .map_err(|error| format!("Không thể xóa instance modpack cũ: {error}"))?;
+    }
     fs::create_dir_all(&instance)
         .map_err(|error| format!("Không thể tạo lại thư mục instance: {error}"))?;
 
     let cache_dir = instance
-        .join(".cobblemon-smp-sync-cache")
+        .join(".cobblemon-smp-modpack-cache")
         .join(format!("cfpack-{asset_id}"));
     fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
     let zip_path = cache_dir.join("modpack.zip");
@@ -2241,12 +1672,6 @@ fn install_github_modpack_blocking(
     })
 }
 
-fn verify(instance: &Path) -> Result<(String, usize), String> {
-    let verified = verify_with_progress(instance, None, "modpack-verify")?;
-    ensure_all_resource_packs_enabled(instance)?;
-    Ok(verified)
-}
-
 fn verify_with_progress(
     instance: &Path,
     app: Option<&AppHandle>,
@@ -2343,37 +1768,13 @@ fn verify_with_progress(
     Ok((version, verified))
 }
 
-fn verify_modpack_instance_blocking(instance_path: String) -> ModpackVerification {
-    match verify(Path::new(&instance_path)) {
-        Ok((version, verified_files)) => ModpackVerification {
-            installed: true,
-            version: Some(version),
-            verified_files,
-            error: None,
-        },
-        Err(error) => ModpackVerification {
-            installed: false,
-            version: None,
-            verified_files: 0,
-            error: Some(error),
-        },
-    }
-}
-
 #[tauri::command]
-pub async fn verify_modpack_instance(instance_path: String) -> Result<ModpackVerification, String> {
-    tauri::async_runtime::spawn_blocking(move || verify_modpack_instance_blocking(instance_path))
-        .await
-        .map_err(|error| format!("Worker xác minh modpack bị lỗi: {error}"))
-}
-
-#[tauri::command]
-pub async fn install_github_modpack(
+pub async fn check_and_update_github_modpack(
     app: AppHandle,
     instance_path: String,
 ) -> Result<ModpackInstallResult, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        install_github_modpack_blocking(app, instance_path)
+        check_and_update_github_modpack_blocking(app, instance_path)
     })
     .await
     .map_err(|error| format!("Worker cài modpack bị lỗi: {error}"))?
@@ -2382,10 +1783,27 @@ pub async fn install_github_modpack(
 #[cfg(test)]
 mod tests {
     use super::{
-        nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root, nbt_server_entry,
-        nbt_server_ip, pack_progress_percent, remove_legacy_vinamc_artifacts, safe_pack_path,
-        set_all_resource_packs_enabled, NbtValue,
+        installed_pack_version, nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root,
+        nbt_server_entry, nbt_server_ip, pack_progress_percent, remove_legacy_vinamc_artifacts,
+        safe_pack_path, set_all_resource_packs_enabled, NbtValue,
     };
+
+    #[test]
+    fn modpack_update_check_reads_only_the_installed_version_marker() {
+        let dir =
+            std::env::temp_dir().join(format!("cobblemon-pack-version-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(installed_pack_version(&dir), None);
+        std::fs::write(dir.join(".cobblemon-smp-pack-version"), "modpack-v7.0.4\n").unwrap();
+        assert_eq!(
+            installed_pack_version(&dir).as_deref(),
+            Some("modpack-v7.0.4")
+        );
+        std::fs::write(dir.join(".cobblemon-smp-pack-version"), "  \n").unwrap();
+        assert_eq!(installed_pack_version(&dir), None);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 
     #[test]
     fn removes_old_coin_ui_and_disabled_cobbleauction_but_preserves_premium_key_assets() {

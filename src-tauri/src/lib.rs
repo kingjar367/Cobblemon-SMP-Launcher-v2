@@ -80,8 +80,7 @@ pub fn run() {
             resources::install_fabric_loader,
             resources::ensure_java_runtime,
             launch_args::build_minecraft_launch_arguments,
-            modpack::verify_modpack_instance,
-            modpack::install_github_modpack,
+            modpack::check_and_update_github_modpack,
             server_status::get_server_status
         ])
         .run(tauri::generate_context!())

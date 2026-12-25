@@ -148,15 +148,6 @@ export default function LauncherTab({ settings, onChange }) {
           />
         </SettingRow>
         <SettingRow
-          label={t('settings.launcher.dataSync')}
-          description={t('settings.launcher.dataSyncDesc')}
-        >
-          <Toggle
-            checked={settings.dataSyncEnabled !== false}
-            onChange={v => onChange({ dataSyncEnabled: v })}
-          />
-        </SettingRow>
-        <SettingRow
           label={t('settings.launcher.discordRPC')}
           description={t('settings.launcher.discordRPCDesc')}
         >

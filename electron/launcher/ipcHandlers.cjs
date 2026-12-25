@@ -56,7 +56,6 @@ const { downloadAssets }      = require('./vanilla/assetManager.cjs')
 const { setupForge }          = require('./forge/forgeLoader.cjs')
 const { setupFabric }         = require('./fabric/fabricLoader.cjs')
 const { updateOptionsBackup, optionsBackupInfo } = require('./dataSync.cjs')
-const { checkCfPack, runCfPackInstall } = require('./cfpack.cjs')
 const { launchGame }          = require('./vanilla/gameRunner.cjs')
 const { startPlaytimeTracker, getProfileStats, getProfileAnalytics } = require('./statsTracker.cjs')
 const { normalizeSingleFabricProfile, FIXED_LOADER } = require('../profileManager.cjs')
@@ -624,13 +623,6 @@ function registerLauncherHandlers(getTrustedWindow) {
     return { ready: fs.existsSync(marker) && fs.existsSync(clientJar) }
   })
 
-  ipcMain.handle('dataSync:check', async (e) => {
-    if (!getTrustedWindow(e)) return { error: 'Unauthorized' }
-    const profiles = readProfiles().profiles
-    if (!profiles[0]) return { ok: false, error: 'Không tìm thấy profile Cobblemon SMP.' }
-    return checkCfPack(profiles[0])
-  })
-
   ipcMain.handle('dataSync:optionsBackupInfo', async (e) => {
     if (!getTrustedWindow(e)) return { error: 'Unauthorized' }
     const profiles = readProfiles().profiles
@@ -655,31 +647,11 @@ function registerLauncherHandlers(getTrustedWindow) {
     return { ok: false, disabled: true, error: 'Tính năng sửa chữa dữ liệu cũ đã tắt để bảo vệ mod và dữ liệu người chơi.' }
   })
 
-ipcMain.handle('dataSync:run', async (e) => {
-    const win = getTrustedWindow(e)
-    if (!win) return { error: 'Unauthorized' }
-    const profiles = readProfiles().profiles
-    const profile = profiles[0]
-    if (!profile) return { error: 'Profile not found' }
-    if (Array.from(runningGames.keys()).some(key => key.startsWith(profile.id + '::'))) {
-      return { ok: false, error: 'Hãy thoát Minecraft trước khi cài đặt hoặc cập nhật modpack.' }
-    }
-    try {
-      return await runCfPackInstall(profile, (data) => {
-        if (!win.isDestroyed()) win.webContents.send('cobblemon-sync:progress', data)
-      })
-    } catch (err) {
-      console.error('[cobblemon-modpack] Lỗi cài đặt:', err)
-      return { ok: false, error: err.message, stack: err.stack || '' }
-    }
-  })
-
   ipcMain.handle('data:control', (e, { op, action }) => {
     if (!getTrustedWindow(e)) return { error: 'Unauthorized' }
     const { abortOp, setAction } = require('./abortControl.cjs')
-    const operation = op === 'dSync' ? 'cfpack' : op
-    setAction(operation, action || 'pause')
-    abortOp(operation)
+    setAction(op, action || 'pause')
+    abortOp(op)
     return { ok: true }
   })
 

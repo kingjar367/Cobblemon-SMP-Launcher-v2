@@ -115,17 +115,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
     return () => ipcRenderer.removeListener('launcher:predownload:progress', handler)
   },
   isGameRunning:   (opts)       => ipcRenderer.invoke('launcher:isRunning', opts),
-  checkDataSync:   ()           => ipcRenderer.invoke('dataSync:check'),
-  runDataSync:     ()           => ipcRenderer.invoke('dataSync:run'),
   runRepairDataSync: ()         => ipcRenderer.invoke('dataSync:repair'),
   optionsBackupInfo: ()         => ipcRenderer.invoke('dataSync:optionsBackupInfo'),
   optionsBackup:    ()          => ipcRenderer.invoke('dataSync:optionsBackup'),
   dataControl:     (opts)       => ipcRenderer.invoke('data:control', opts),
-  onDataSyncProgress: (cb) => {
-    const handler = (_e, data) => cb(data)
-    ipcRenderer.on('cobblemon-sync:progress', handler)
-    return () => ipcRenderer.removeListener('cobblemon-sync:progress', handler)
-  },
   onRepairProgress: (cb) => {
     const handler = (_e, data) => cb(data)
     ipcRenderer.on('repair:progress', handler)
