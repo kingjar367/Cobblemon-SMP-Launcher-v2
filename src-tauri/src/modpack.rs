@@ -418,12 +418,34 @@ fn extract_full_instance_zip(
 }
 
 fn install_staged_instance(staging: &Path, instance: &Path) -> Result<(), String> {
-    if instance.exists() {
-        fs::remove_dir_all(instance)
-            .map_err(|error| format!("Không thể xóa instance cũ trước khi cài đặt: {error}"))?;
+    let backup = instance.with_file_name("cobblemon-smp.previous");
+    if backup.exists() {
+        fs::remove_dir_all(&backup)
+            .map_err(|error| format!("Không thể dọn instance dự phòng cũ: {error}"))?;
     }
-    fs::rename(staging, instance)
-        .map_err(|error| format!("Không thể đưa instance mới vào vị trí cài đặt: {error}"))
+
+    let had_instance = instance.exists();
+    if had_instance {
+        fs::rename(instance, &backup)
+            .map_err(|error| format!("Không thể chuyển instance hiện tại sang dự phòng: {error}"))?;
+    }
+
+    if let Err(error) = fs::rename(staging, instance) {
+        if had_instance {
+            if let Err(restore_error) = fs::rename(&backup, instance) {
+                return Err(format!(
+                    "Không thể cài instance mới: {error}; đồng thời không thể khôi phục instance cũ: {restore_error}"
+                ));
+            }
+        }
+        return Err(format!("Không thể đưa instance mới vào vị trí cài đặt: {error}"));
+    }
+
+    if had_instance {
+        fs::remove_dir_all(&backup)
+            .map_err(|error| format!("Đã cài instance mới nhưng không thể xóa bản dự phòng: {error}"))?;
+    }
+    Ok(())
 }
 
 fn check_and_update_github_modpack_blocking(
@@ -576,14 +598,9 @@ fn check_and_update_github_modpack_blocking(
         });
     }
 
-    // User policy: every newer pack starts from a completely empty instance.
-    // Do not retain old mods, configs, options, servers, saves or player files.
-    if instance.exists() {
-        fs::remove_dir_all(&instance)
-            .map_err(|error| format!("Không thể xóa toàn bộ instance modpack cũ: {error}"))?;
-    }
-    fs::create_dir_all(&instance)
-        .map_err(|error| format!("Không thể tạo lại thư mục instance trống: {error}"))?;
+    // Keep the current instance intact while downloading, verifying the digest,
+    // and extracting the complete replacement into staging. The old instance
+    // is removed only by install_staged_instance after the new archive is valid.
 
     let download_dir = data.join("modpack-downloads");
     fs::create_dir_all(&download_dir).map_err(|error| error.to_string())?;

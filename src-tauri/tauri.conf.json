@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Cobblemon SMP Launcher",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "identifier": "com.kingjar.cobblemonsmp.launcher",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -41,7 +41,7 @@
     ],
     "category": "Game",
     "shortDescription": "Launcher tiáº¿ng Viá»‡t dĂ nh riĂªng cho mĂ¡y chá»§ Cobblemon SMP",
-    "copyright": "Copyright Â© 2026 Cobblemon SMP Launcher contributors; portions Â© FoxStudio",
+    "copyright": "Copyright 2026 Cobblemon SMP Launcher contributors",
     "windows": {
       "nsis": {
         "installMode": "currentUser"

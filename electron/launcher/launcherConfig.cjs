@@ -12,5 +12,5 @@ module.exports = Object.freeze({
   SERVER_ADDRESS: 'play.mineclubvn.com',
   // Public GitHub Releases repository used as the authoritative modpack feed.
   PACK_GITHUB_REPOSITORY: 'kingjar367/Cobblemon-SMP-Launcher-v2',
-  PACK_GITHUB_ASSET_PREFIX: 'Cobblemon-SMP-',
+  PACK_GITHUB_ASSET_PREFIX: 'CobblemonSMP-Full-',
 })
