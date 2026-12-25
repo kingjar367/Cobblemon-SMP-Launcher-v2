@@ -1,9 +1,9 @@
 param(
-    [string]$ZipPath = 'C:\Users\admin\AppData\Local\Temp\cobblemon-prepared\Cobblemon-SMP-7.0.4.zip',
+    [string]$ZipPath = 'C:\Users\admin\AppData\Local\Temp\cobblemon-full\CobblemonSMP-Full-7.0.6.zip',
     [string]$Owner = 'kingjar367',
     [string]$Repository = 'Cobblemon-SMP-Launcher-v2',
-    [string]$Tag = 'modpack-v7.0.4',
-    [string]$ReleaseName = 'Cobblemon SMP Modpack 7.0.4'
+    [string]$Tag = 'modpack-v7.0.6',
+    [string]$ReleaseName = 'Cobblemon SMP Full Minecraft Instance 7.0.6'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,7 +19,7 @@ if ($file.Length -lt 1MB) {
 }
 
 $assetName = [IO.Path]::GetFileName($ZipPath)
-if ($assetName -notmatch '^Cobblemon-SMP-\d+\.\d+\.\d+\.zip$') {
+if ($assetName -notmatch '^CobblemonSMP-Full-\d+\.\d+\.\d+\.zip$') {
     throw "Unexpected modpack asset name: $assetName"
 }
 $sha256 = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -61,11 +61,12 @@ try {
         target_commitish = 'main'
         name = $ReleaseName
         body = [string]::Join("`n", @(
-            'Official Cobblemon SMP client modpack.'
+            'Complete Cobblemon SMP Minecraft client instance. This is a full instance archive, not a CurseForge manifest/overrides import.'
             ''
             '- Minecraft: 1.21.1'
             '- Fabric Loader: 0.20.1'
             '- Distributed by Cobblemon SMP Launcher.'
+            '- Every Minecraft instance file in the ZIP is extracted directly; no CurseForge dependency resolution or overrides filtering.'
             '- GitHub SHA-256 digest is verified by the launcher before installation.'
         ))
         draft = $true
@@ -77,7 +78,7 @@ try {
     $release = Invoke-RestMethod -Method Post -Uri "$api/releases" -Headers $headers -ContentType 'application/json' -Body $releaseBody
 
     $uploadUri = "https://uploads.github.com/repos/$Owner/$Repository/releases/$($release.id)/assets?name=$([Uri]::EscapeDataString($assetName))"
-    Write-Host 'Uploading ZIP to GitHub (about 192 MB)...'
+    Write-Host "Uploading full Minecraft instance ZIP ($([math]::Round($file.Length / 1MB, 1)) MB)..."
     $uploaded = Invoke-RestMethod -Method Post -Uri $uploadUri -Headers $headers -ContentType 'application/zip' -InFile $ZipPath
 
     $verified = Invoke-RestMethod -Method Get -Uri "$api/releases/$($release.id)" -Headers $headers

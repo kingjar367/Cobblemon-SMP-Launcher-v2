@@ -48,11 +48,11 @@ npm run electron:build
 
 ## Cấu trúc phân phối modpack
 
-Launcher sẽ nhận một manifest có phiên bản, danh sách đường dẫn được quản lý, kích thước, URL tải và SHA-256 của từng tệp. Tệp tải về được kiểm tra trong thư mục tạm trước khi áp dụng. Các tệp cá nhân và thư mục không nằm trong danh sách quản lý không bị sửa hoặc xóa.
+Launcher kiểm tra GitHub Releases khi mở trang chính. Khi có bản mới, launcher tải một ZIP chứa toàn bộ Minecraft instance, xác minh kích thước và SHA-256, giải nén mọi tệp vào thư mục staging rồi thay thế nguyên instance. Không còn import CurseForge manifest, `overrides`, tải dependency riêng, lọc thư mục cho phép, đồng bộ delta hay bảo toàn tệp cũ. `options.txt`, `servers.dat`, cấu hình Iris, resource pack, shader pack và các thư mục khác được chép nguyên trạng từ ZIP.
 
-Phiên bản modpack được công bố qua [GitHub Releases](https://github.com/kingjar367/Cobblemon-SMP-Launcher-v2/releases). Release mới dùng ZIP mang tên `Cobblemon-SMP-X.Y.Z.zip`; launcher vẫn nhận các asset cũ để bảo đảm tương thích nâng cấp và xác minh SHA-256 trước khi cài đặt. Các dependency được khai báo trong `manifest.json` vẫn được tải từ CurseForge.
+Release ZIP đầy đủ phải có tên `CobblemonSMP-Full-X.Y.Z.zip` và được đính kèm trong GitHub Release đã publish. Dùng `scripts/package-full-instance.ps1` để đóng gói nội dung của `C:\Users\admin\AppData\Roaming\.CobblemonSMPLauncher\instances\cobblemon-smp`, sau đó dùng `scripts/publish-modpack-release.ps1` để tải lên GitHub. Script đóng gói bỏ cache nội bộ và marker của launcher, kiểm tra `mods/*.jar`, `options.txt`, `servers.dat`, đọc lại mọi entry để xác minh CRC và từ chối các tệp có khả năng chứa thông tin đăng nhập.
 
-Không đưa dữ liệu tài khoản, token, khóa API, `.env`, `node_modules`, `saves`, `servers.dat`, `options.txt` cá nhân hoặc thư mục cache vào gói phát hành.
+Không đưa token, khóa API, dữ liệu tài khoản hoặc tệp `_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE` vào ZIP công khai. GitHub Release asset có giới hạn 2 GiB; script đóng gói sẽ từ chối gói vượt giới hạn này.
 
 ## Bảng tin Discord
 

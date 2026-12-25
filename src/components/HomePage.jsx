@@ -123,13 +123,10 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     tauriListen('launcher:progress', data => {
       if (!String(data?.phase || '').startsWith('modpack-')) return
       const phaseLabels = {
-        'modpack-check': 'Kiểm tra bản modpack mới trên GitHub',
-        'modpack-zip-download': 'Tải gói modpack',
-        'modpack-download': 'Tải modpack và mods',
-        'modpack-resolve': 'Lấy link dependency',
-        'modpack-extract': 'Giải nén dữ liệu',
-        'modpack-apply': 'Áp dụng modpack an toàn',
-        'modpack-final-verify': 'Kiểm tra tệp sau khi cài đặt',
+        'modpack-check': 'Kiểm tra bản Minecraft đầy đủ mới nhất trên GitHub',
+        'modpack-zip-download': 'Tải nguyên gói Minecraft',
+        'modpack-extract': 'Giải nén toàn bộ thư mục Minecraft',
+        'modpack-apply': 'Thay thế instance bằng bản mới',
         'modpack-done': 'Hoàn tất',
       }
       setModpackUpdate(prev => ({

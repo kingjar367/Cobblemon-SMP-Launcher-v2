@@ -102,3 +102,14 @@ Do not remove Electron dependencies, electron/, or the Electron build pipeline u
 - Incremental modpack update has not yet been tested end-to-end with a newer GitHub Release against an installed v7.0.0 instance. The HTTP Range mechanism itself was verified against the public v7.0.0 asset, but delta selection, file replacement/deletion, and rollback still require a real v7.0.1 test release.
 - The debug bundle/installer and app-start smoke test are not evidence of a successful Minecraft launch. Keep Electron and its dependencies as the fallback until the release gate passes.
 - C: had only about 0.14 GB free at the latest check. Rust tests/checks were moved to D: with debug info and incremental compilation disabled. Use the same `CARGO_TARGET_DIR=D:\CobblemonSMP-CargoTarget` approach for future builds; do not delete user data, modpack files, or existing installers to work around disk pressure.
+# Current modpack distribution (0.2.16)
+
+The CurseForge manifest/overrides importer and incremental managed-file updater
+described in the historical migration notes below have been retired. The
+current implementation selects a `CobblemonSMP-Full-X.Y.Z.zip` GitHub Release,
+verifies its published size and SHA-256, extracts every regular instance file
+to staging, and replaces the whole `instances/cobblemon-smp` directory. It no
+longer resolves CurseForge dependencies, filters override roots, merges
+`servers.dat`, preserves an old `options.txt`, or checks per-file managed
+hashes. See [GITHUB_MODPACK_RELEASES.md](GITHUB_MODPACK_RELEASES.md) for the
+current archive contract.

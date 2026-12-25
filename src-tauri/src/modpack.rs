@@ -1,18 +1,22 @@
-use flate2::{read::GzDecoder, write::GzEncoder, Compression};
 use reqwest::blocking::Client;
 use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{
-    collections::{HashSet, VecDeque},
+    collections::HashSet,
     fs::{self, File},
     io::{BufReader, Read, Write},
     path::{Path, PathBuf},
-    sync::{mpsc, Arc, Mutex},
-    thread,
     time::Duration,
 };
 use tauri::{AppHandle, Emitter};
+
+const REPOSITORY: &str = "kingjar367/Cobblemon-SMP-Launcher-v2";
+const ASSET_PREFIX: &str = "CobblemonSMP-Full-";
+const MAX_RELEASE_ASSET_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+const MAX_ARCHIVE_UNPACKED_BYTES: u64 = 20 * 1024 * 1024 * 1024;
+const MAX_ENTRY_UNPACKED_BYTES: u64 = 8 * 1024 * 1024 * 1024;
+const MAX_ARCHIVE_ENTRIES: usize = 100_000;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -24,24 +28,10 @@ pub struct ModpackInstallResult {
     pub downloaded_bytes: u64,
 }
 
-#[derive(Clone)]
-struct ModDownload {
-    url: String,
-    path: PathBuf,
-}
-
-#[derive(Clone)]
-struct CfFile {
-    index: usize,
-    project_id: u64,
-    file_id: u64,
-    file_name: String,
-}
-
 fn data_dir() -> Result<PathBuf, String> {
     let appdata = std::env::var_os("APPDATA")
         .map(PathBuf::from)
-        .ok_or_else(|| "KhĂ´ng tĂ¬m tháº¥y thÆ° má»¥c APPDATA".to_string())?;
+        .ok_or_else(|| "Không tìm thấy thư mục APPDATA".to_string())?;
     Ok(appdata.join(".CobblemonSMPLauncher"))
 }
 
@@ -52,537 +42,17 @@ fn installed_pack_version(instance: &Path) -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
-// Iris settings are preserved during the post-install manifest verification.
-fn is_user_owned_config(relative: &str) -> bool {
-    relative
-        .replace('\\', "/")
-        .eq_ignore_ascii_case("config/iris.properties")
+fn github_client() -> Result<Client, String> {
+    Client::builder()
+        .connect_timeout(Duration::from_secs(20))
+        .timeout(Duration::from_secs(600))
+        .user_agent("Cobblemon-SMP-Launcher")
+        .build()
+        .map_err(|error| error.to_string())
 }
 
-fn safe_pack_path(input: &str) -> Result<PathBuf, String> {
-    let normalized = input.replace('\\', "/");
-    let parts: Vec<&str> = normalized.split('/').collect();
-    if normalized.eq_ignore_ascii_case("options.txt")
-        || normalized.eq_ignore_ascii_case("servers.dat")
-    {
-        return Ok(PathBuf::from(normalized));
-    }
-    if normalized.is_empty()
-        || normalized.starts_with('/')
-        || normalized.contains('\0')
-        || parts
-            .iter()
-            .any(|part| part.is_empty() || *part == "." || *part == "..")
-        || !matches!(
-            parts.first().copied(),
-            Some(
-                "mods"
-                    | "config"
-                    | "kubejs"
-                    | "resourcepacks"
-                    | "shaderpacks"
-                    | "defaultconfigs"
-                    | "global_packs"
-            )
-        )
-        || normalized.eq_ignore_ascii_case("options.txt")
-        || normalized.eq_ignore_ascii_case("servers.dat")
-        || normalized.contains("_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE")
-    {
-        return Err(format!("ÄÆ°á»ng dáº«n modpack khĂ´ng an toĂ n: {input}"));
-    }
-    Ok(parts.iter().collect())
-}
-
-#[derive(Clone, Debug)]
-enum NbtValue {
-    Byte(i8),
-    Short(i16),
-    Int(i32),
-    Long(i64),
-    Float(f32),
-    Double(f64),
-    ByteArray(Vec<i8>),
-    String(String),
-    List(u8, Vec<NbtValue>),
-    Compound(Vec<(String, NbtValue)>),
-    IntArray(Vec<i32>),
-    LongArray(Vec<i64>),
-}
-fn nbt_take<'a>(bytes: &'a [u8], pos: &mut usize, len: usize) -> Result<&'a [u8], String> {
-    let end = (*pos).checked_add(len).ok_or("NBT length overflow")?;
-    let value = bytes.get(*pos..end).ok_or("NBT data truncated")?;
-    *pos = end;
-    Ok(value)
-}
-fn nbt_u8(b: &[u8], p: &mut usize) -> Result<u8, String> {
-    Ok(nbt_take(b, p, 1)?[0])
-}
-fn nbt_i16(b: &[u8], p: &mut usize) -> Result<i16, String> {
-    Ok(i16::from_be_bytes(nbt_take(b, p, 2)?.try_into().unwrap()))
-}
-fn nbt_i32(b: &[u8], p: &mut usize) -> Result<i32, String> {
-    Ok(i32::from_be_bytes(nbt_take(b, p, 4)?.try_into().unwrap()))
-}
-fn nbt_i64(b: &[u8], p: &mut usize) -> Result<i64, String> {
-    Ok(i64::from_be_bytes(nbt_take(b, p, 8)?.try_into().unwrap()))
-}
-fn nbt_string(b: &[u8], p: &mut usize) -> Result<String, String> {
-    let len = nbt_i16(b, p)? as u16 as usize;
-    String::from_utf8(nbt_take(b, p, len)?.to_vec())
-        .map_err(|e| format!("NBT string UTF-8 invalid: {e}"))
-}
-fn nbt_len(b: &[u8], p: &mut usize) -> Result<usize, String> {
-    let len = nbt_i32(b, p)?;
-    if !(0..=1_000_000).contains(&len) {
-        return Err("NBT collection length outside safe limits".into());
-    }
-    Ok(len as usize)
-}
-fn nbt_read_payload(kind: u8, b: &[u8], p: &mut usize, depth: usize) -> Result<NbtValue, String> {
-    if depth > 64 {
-        return Err("NBT nesting too deep".into());
-    }
-    Ok(match kind {
-        1 => NbtValue::Byte(nbt_u8(b, p)? as i8),
-        2 => NbtValue::Short(nbt_i16(b, p)?),
-        3 => NbtValue::Int(nbt_i32(b, p)?),
-        4 => NbtValue::Long(nbt_i64(b, p)?),
-        5 => NbtValue::Float(f32::from_bits(u32::from_be_bytes(
-            nbt_take(b, p, 4)?.try_into().unwrap(),
-        ))),
-        6 => NbtValue::Double(f64::from_bits(u64::from_be_bytes(
-            nbt_take(b, p, 8)?.try_into().unwrap(),
-        ))),
-        7 => {
-            let n = nbt_len(b, p)?;
-            NbtValue::ByteArray(nbt_take(b, p, n)?.iter().map(|v| *v as i8).collect())
-        }
-        8 => NbtValue::String(nbt_string(b, p)?),
-        9 => {
-            let child = nbt_u8(b, p)?;
-            let n = nbt_len(b, p)?;
-            if child == 0 && n > 0 {
-                return Err("Invalid NBT end-tag list".into());
-            }
-            let mut v = Vec::with_capacity(n);
-            for _ in 0..n {
-                v.push(nbt_read_payload(child, b, p, depth + 1)?)
-            }
-            NbtValue::List(child, v)
-        }
-        10 => {
-            let mut v = Vec::new();
-            loop {
-                let child = nbt_u8(b, p)?;
-                if child == 0 {
-                    break;
-                }
-                let name = nbt_string(b, p)?;
-                v.push((name, nbt_read_payload(child, b, p, depth + 1)?))
-            }
-            NbtValue::Compound(v)
-        }
-        11 => {
-            let n = nbt_len(b, p)?;
-            let mut v = Vec::with_capacity(n);
-            for _ in 0..n {
-                v.push(nbt_i32(b, p)?)
-            }
-            NbtValue::IntArray(v)
-        }
-        12 => {
-            let n = nbt_len(b, p)?;
-            let mut v = Vec::with_capacity(n);
-            for _ in 0..n {
-                v.push(nbt_i64(b, p)?)
-            }
-            NbtValue::LongArray(v)
-        }
-        _ => return Err(format!("Unsupported NBT tag type: {kind}")),
-    })
-}
-fn nbt_put_string(out: &mut Vec<u8>, v: &str) -> Result<(), String> {
-    let n = u16::try_from(v.len()).map_err(|_| "NBT string too long")?;
-    out.extend_from_slice(&n.to_be_bytes());
-    out.extend_from_slice(v.as_bytes());
-    Ok(())
-}
-fn nbt_put_len(out: &mut Vec<u8>, n: usize) -> Result<(), String> {
-    out.extend_from_slice(
-        &i32::try_from(n)
-            .map_err(|_| "NBT collection too large")?
-            .to_be_bytes(),
-    );
-    Ok(())
-}
-fn nbt_kind(v: &NbtValue) -> u8 {
-    match v {
-        NbtValue::Byte(_) => 1,
-        NbtValue::Short(_) => 2,
-        NbtValue::Int(_) => 3,
-        NbtValue::Long(_) => 4,
-        NbtValue::Float(_) => 5,
-        NbtValue::Double(_) => 6,
-        NbtValue::ByteArray(_) => 7,
-        NbtValue::String(_) => 8,
-        NbtValue::List(_, _) => 9,
-        NbtValue::Compound(_) => 10,
-        NbtValue::IntArray(_) => 11,
-        NbtValue::LongArray(_) => 12,
-    }
-}
-fn nbt_write_payload(
-    kind: u8,
-    v: &NbtValue,
-    out: &mut Vec<u8>,
-    depth: usize,
-) -> Result<(), String> {
-    if depth > 64 {
-        return Err("NBT nesting too deep".into());
-    }
-    match (kind, v) {
-        (1, NbtValue::Byte(x)) => out.push(*x as u8),
-        (2, NbtValue::Short(x)) => out.extend_from_slice(&x.to_be_bytes()),
-        (3, NbtValue::Int(x)) => out.extend_from_slice(&x.to_be_bytes()),
-        (4, NbtValue::Long(x)) => out.extend_from_slice(&x.to_be_bytes()),
-        (5, NbtValue::Float(x)) => out.extend_from_slice(&x.to_bits().to_be_bytes()),
-        (6, NbtValue::Double(x)) => out.extend_from_slice(&x.to_bits().to_be_bytes()),
-        (7, NbtValue::ByteArray(x)) => {
-            nbt_put_len(out, x.len())?;
-            out.extend(x.iter().map(|b| *b as u8))
-        }
-        (8, NbtValue::String(x)) => nbt_put_string(out, x)?,
-        (9, NbtValue::List(child, x)) => {
-            out.push(*child);
-            nbt_put_len(out, x.len())?;
-            for item in x {
-                nbt_write_payload(*child, item, out, depth + 1)?
-            }
-        }
-        (10, NbtValue::Compound(x)) => {
-            for (name, item) in x {
-                let id = nbt_kind(item);
-                out.push(id);
-                nbt_put_string(out, name)?;
-                nbt_write_payload(id, item, out, depth + 1)?
-            }
-            out.push(0)
-        }
-        (11, NbtValue::IntArray(x)) => {
-            nbt_put_len(out, x.len())?;
-            for n in x {
-                out.extend_from_slice(&n.to_be_bytes())
-            }
-        }
-        (12, NbtValue::LongArray(x)) => {
-            nbt_put_len(out, x.len())?;
-            for n in x {
-                out.extend_from_slice(&n.to_be_bytes())
-            }
-        }
-        _ => return Err("NBT tag/value mismatch".into()),
-    }
-    Ok(())
-}
-fn nbt_parse_root(raw: &[u8]) -> Result<(String, NbtValue), String> {
-    let mut p = 0;
-    if nbt_u8(raw, &mut p)? != 10 {
-        return Err("servers.dat root is not an NBT compound".into());
-    }
-    let name = nbt_string(raw, &mut p)?;
-    let root = nbt_read_payload(10, raw, &mut p, 0)?;
-    if p != raw.len() {
-        return Err("Unexpected trailing bytes in NBT".into());
-    }
-    Ok((name, root))
-}
-fn nbt_serialize_root(name: &str, root: &NbtValue) -> Result<Vec<u8>, String> {
-    let mut out = vec![10];
-    nbt_put_string(&mut out, name)?;
-    nbt_write_payload(10, root, &mut out, 0)?;
-    Ok(out)
-}
-fn nbt_read_servers(path: &Path) -> Result<(String, NbtValue), String> {
-    let bytes = fs::read(path).map_err(|e| format!("Cannot read {}: {e}", path.display()))?;
-    let raw = if bytes.starts_with(&[0x1f, 0x8b]) {
-        let mut d = GzDecoder::new(bytes.as_slice());
-        let mut out = Vec::new();
-        d.read_to_end(&mut out)
-            .map_err(|e| format!("Invalid gzip servers.dat: {e}"))?;
-        out
-    } else {
-        bytes
-    };
-    nbt_parse_root(&raw)
-}
-fn nbt_server_ip(v: &NbtValue) -> Option<&str> {
-    if let NbtValue::Compound(fields) = v {
-        fields.iter().find_map(|(k, v)| {
-            if k == "ip" {
-                if let NbtValue::String(s) = v {
-                    Some(s.as_str())
-                } else {
-                    None
-                }
-            } else {
-                None
-            }
-        })
-    } else {
-        None
-    }
-}
-fn nbt_server_entry(name: &str, ip: &str) -> NbtValue {
-    NbtValue::Compound(vec![
-        ("name".into(), NbtValue::String(name.into())),
-        ("ip".into(), NbtValue::String(ip.into())),
-        ("acceptTextures".into(), NbtValue::Byte(1)),
-    ])
-}
-fn nbt_merge_server_lists(target: &mut NbtValue, source: Option<NbtValue>) -> Result<(), String> {
-    let fields = match target {
-        NbtValue::Compound(v) => v,
-        _ => return Err("Invalid servers.dat root".into()),
-    };
-    let mut incoming = Vec::new();
-    if let Some(NbtValue::Compound(src)) = source {
-        if let Some((_, NbtValue::List(10, items))) = src.iter().find(|(k, _)| k == "servers") {
-            incoming.extend(items.clone())
-        }
-    }
-    let idx = match fields.iter().position(|(k, _)| k == "servers") {
-        Some(i) => i,
-        None => {
-            fields.push(("servers".into(), NbtValue::List(10, Vec::new())));
-            fields.len() - 1
-        }
-    };
-    let items = match &mut fields[idx].1 {
-        NbtValue::List(10, v) => v,
-        _ => return Err("servers.dat has an invalid servers list".into()),
-    };
-    // Remove the retired public hostname and the temporary fallback from both
-    // the existing profile and the incoming pack list. The new official entry
-    // is then added exactly once, while unrelated user servers are preserved.
-    items.retain(|entry| {
-        !matches!(
-            nbt_server_ip(entry),
-            Some("mineclubvn.com" | "r9-2.ivnbyte.com:23043" | "play.mineclubvn.com")
-        )
-    });
-    incoming.retain(|entry| {
-        !matches!(
-            nbt_server_ip(entry),
-            Some("mineclubvn.com" | "r9-2.ivnbyte.com:23043" | "play.mineclubvn.com")
-        )
-    });
-    incoming.push(nbt_server_entry("Cobblemon SMP", "play.mineclubvn.com"));
-    for entry in incoming {
-        let Some(ip) = nbt_server_ip(&entry) else {
-            continue;
-        };
-        if !items
-            .iter()
-            .any(|old| nbt_server_ip(old).is_some_and(|v| v.eq_ignore_ascii_case(ip)))
-        {
-            items.push(entry)
-        }
-    }
-    Ok(())
-}
-fn merge_cobblemon_servers_dat(pack_file: Option<&Path>, destination: &Path) -> Result<(), String> {
-    let (name, mut target) = if destination.is_file() {
-        nbt_read_servers(destination)?
-    } else {
-        ("".into(), NbtValue::Compound(Vec::new()))
-    };
-    let source = if let Some(path) = pack_file.filter(|p| p.is_file()) {
-        Some(nbt_read_servers(path)?.1)
-    } else {
-        None
-    };
-    nbt_merge_server_lists(&mut target, source)?;
-    let raw = nbt_serialize_root(&name, &target)?;
-    let temp = destination.with_extension("dat.cobblemon-tmp");
-    let file = File::create(&temp).map_err(|e| e.to_string())?;
-    let mut encoder = GzEncoder::new(file, Compression::default());
-    encoder.write_all(&raw).map_err(|e| e.to_string())?;
-    encoder.finish().map_err(|e| e.to_string())?;
-    if destination.exists() {
-        fs::remove_file(destination).map_err(|e| e.to_string())?
-    }
-    fs::rename(&temp, destination).map_err(|e| e.to_string())
-}
-
-fn resource_pack_ids(resourcepacks_dir: &Path) -> Result<Vec<String>, String> {
-    let mut ids = vec!["vanilla".to_string()];
-    if !resourcepacks_dir.exists() {
-        return Ok(ids);
-    }
-    for entry in fs::read_dir(resourcepacks_dir).map_err(|e| e.to_string())? {
-        let entry = entry.map_err(|e| e.to_string())?;
-        let path = entry.path();
-        let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
-        if metadata.file_type().is_symlink() {
-            continue;
-        }
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let is_zip = metadata.is_file()
-            && Path::new(&name)
-                .extension()
-                .and_then(|value| value.to_str())
-                .is_some_and(|extension| extension.eq_ignore_ascii_case("zip"));
-        let is_pack_folder = metadata.is_dir() && path.join("pack.mcmeta").is_file();
-        if (is_zip || is_pack_folder) && !name.is_empty() {
-            ids.push(format!("file/{name}"));
-        }
-    }
-    ids[1..].sort_by_key(|value| value.to_lowercase());
-    ids.dedup();
-    Ok(ids)
-}
-
-fn set_all_resource_packs_enabled(options: &str, pack_ids: &[String]) -> Result<String, String> {
-    let mut lines = Vec::new();
-    let mut found_resource_packs = false;
-    let mut found_incompatible = false;
-    let resource_json = serde_json::to_string(pack_ids).map_err(|e| e.to_string())?;
-    for line in options.lines() {
-        if line.starts_with("resourcePacks:") {
-            if !found_resource_packs {
-                lines.push(format!("resourcePacks:{resource_json}"));
-                found_resource_packs = true;
-            }
-        } else if line.starts_with("incompatibleResourcePacks:") {
-            if !found_incompatible {
-                lines.push("incompatibleResourcePacks:[]".to_string());
-                found_incompatible = true;
-            }
-        } else {
-            lines.push(line.to_string());
-        }
-    }
-    if !found_resource_packs {
-        lines.push(format!("resourcePacks:{resource_json}"));
-    }
-    if !found_incompatible {
-        lines.push("incompatibleResourcePacks:[]".to_string());
-    }
-    Ok(format!("{}\n", lines.join("\n")))
-}
-
-fn ensure_all_resource_packs_enabled(instance: &Path) -> Result<usize, String> {
-    let packs = resource_pack_ids(&instance.join("resourcepacks"))?;
-    let options_path = instance.join("options.txt");
-    let current = fs::read_to_string(&options_path).unwrap_or_default();
-    let updated = set_all_resource_packs_enabled(&current, &packs)?;
-    if updated != current {
-        let temp = instance.join("options.txt.cobblemon.tmp");
-        fs::write(&temp, updated)
-            .map_err(|e| format!("Không thể ghi cấu hình resource pack: {e}"))?;
-        if options_path.exists() {
-            fs::remove_file(&options_path)
-                .map_err(|e| format!("Không thể cập nhật options.txt: {e}"))?;
-        }
-        fs::rename(&temp, &options_path)
-            .map_err(|e| format!("Không thể áp dụng options.txt: {e}"))?;
-    }
-    Ok(packs.len().saturating_sub(1))
-}
-
-fn remove_legacy_vinamc_artifacts(profile: &Path) -> Result<Vec<String>, String> {
-    let legacy_files = [
-        "mods/vinamc-coin-gui-1.0.0.jar",
-        "mods/vinamc-coin-ui-1.0.0.jar",
-        "mods/cobbleauction-1.0.0.jar",
-    ];
-    let mut removed = Vec::new();
-    for relative in legacy_files {
-        let path = profile.join(relative);
-        let metadata = match fs::symlink_metadata(&path) {
-            Ok(metadata) => metadata,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(error) => return Err(format!("Không thể kiểm tra tệp cũ {relative}: {error}")),
-        };
-        if !metadata.file_type().is_file() {
-            return Err(format!(
-                "Từ chối xóa {relative}: đây không phải tệp thông thường."
-            ));
-        }
-        fs::remove_file(&path)
-            .map_err(|error| format!("Không thể xóa thành phần VinaMC {relative}: {error}"))?;
-        removed.push(relative.to_string());
-    }
-
-    // The key texture pack is still required for the five crate-key items.
-    // Keep it installed and migrate its display filename instead of deleting it.
-    let options_path = profile.join("options.txt");
-    if options_path.is_file() {
-        let original = fs::read_to_string(&options_path)
-            .map_err(|error| format!("Không thể đọc options.txt: {error}"))?;
-        let updated = original.replace(
-            "file/VinaMC-Premium-Keys-1.21.1.zip",
-            "file/Cobblemon-SMP-Premium-Keys-1.21.1.zip",
-        );
-        if updated != original {
-            fs::write(&options_path, updated)
-                .map_err(|error| format!("Không thể cập nhật tên resource pack: {error}"))?;
-        }
-    }
-
-    let favorites_path = profile.join("config/roughlyenoughitems/favorites.json5");
-    if favorites_path.is_file() {
-        let original = fs::read_to_string(&favorites_path)
-            .map_err(|error| format!("Không thể đọc REI favorites: {error}"))?;
-        let mut lines = original
-            .lines()
-            .filter(|line| !line.to_ascii_lowercase().contains("vinamc:"))
-            .map(str::to_string)
-            .collect::<Vec<_>>();
-        for index in 0..lines.len() {
-            if lines[index].trim() == "]" {
-                if let Some(previous) = lines[..index]
-                    .iter_mut()
-                    .rev()
-                    .find(|line| !line.trim().is_empty())
-                {
-                    if let Some(comma) = previous.rfind(',') {
-                        if previous[comma + 1..].trim().is_empty() {
-                            previous.remove(comma);
-                        }
-                    }
-                }
-            }
-        }
-        let updated = lines.join("\n");
-        if updated != original.trim_end_matches(['\r', '\n']) {
-            fs::write(&favorites_path, format!("{updated}\n"))
-                .map_err(|error| format!("Không thể xóa mục VinaMC khỏi REI favorites: {error}"))?;
-        }
-    }
-
-    Ok(removed)
-}
-
-fn sha256_file(path: &Path) -> Result<String, String> {
-    let file =
-        File::open(path).map_err(|e| format!("KhĂ´ng Ä‘á»c Ä‘Æ°á»£c {}: {e}", path.display()))?;
-    let mut reader = BufReader::new(file);
-    let mut hasher = Sha256::new();
-    let mut buffer = [0u8; 64 * 1024];
-    loop {
-        let count = reader.read(&mut buffer).map_err(|e| e.to_string())?;
-        if count == 0 {
-            break;
-        }
-        hasher.update(&buffer[..count]);
-    }
-    Ok(format!("{:x}", hasher.finalize()))
-}
-
-fn pack_progress_percent(phase: &str, done: usize, total: usize) -> u64 {
-    let phase_percent = if total == 0 {
+fn progress_percent(phase: &str, done: u64, total: u64) -> u64 {
+    let ratio = if total == 0 {
         100
     } else {
         done.saturating_mul(100)
@@ -591,28 +61,18 @@ fn pack_progress_percent(phase: &str, done: usize, total: usize) -> u64 {
             .min(100)
     };
     let (start, end) = match phase {
-        "modpack-check" => (0u64, 1u64),
-        "modpack-verify" => (1, 99),
-        "modpack-delta-index" => (1, 5),
-        "modpack-zip-download" => (10, 20),
-        "modpack-resolve" => (20, 25),
-        "modpack-download" => (25, 80),
-        "modpack-delta-download" => (80, 85),
-        "modpack-extract" => (80, 85),
-        "modpack-apply" => (85, 95),
-        "modpack-final-verify" => (95, 99),
+        "modpack-check" => (0, 2),
+        "modpack-zip-download" => (2, 45),
+        "modpack-extract" => (45, 98),
+        "modpack-apply" => (98, 99),
         "modpack-done" => (100, 100),
         _ => (0, 100),
     };
-    if phase == "modpack-done" {
-        100
-    } else {
-        start + ((end - start) * phase_percent as u64 / 100)
-    }
+    start + (end - start) * ratio / 100
 }
 
-fn emit_pack_progress(app: &AppHandle, phase: &str, done: usize, total: usize, log: String) {
-    let percent = pack_progress_percent(phase, done, total);
+fn emit_pack_progress(app: Option<&AppHandle>, phase: &str, done: u64, total: u64, log: String) {
+    let Some(app) = app else { return };
     let phase_percent = if total == 0 {
         100
     } else {
@@ -624,19 +84,32 @@ fn emit_pack_progress(app: &AppHandle, phase: &str, done: usize, total: usize, l
     let _ = app.emit(
         "launcher:progress",
         serde_json::json!({
-            "phase": phase, "percent": percent, "phasePercent": phase_percent,
-            "doneFiles": done, "totalFiles": total, "log": log
+            "phase": phase,
+            "percent": progress_percent(phase, done, total),
+            "phasePercent": phase_percent,
+            "doneFiles": done,
+            "totalFiles": total,
+            "log": log
         }),
     );
 }
 
-fn github_client() -> Result<Client, String> {
-    Client::builder()
-        .connect_timeout(Duration::from_secs(20))
-        .timeout(Duration::from_secs(180))
-        .user_agent("Cobblemon-SMP-Launcher")
-        .build()
-        .map_err(|e| e.to_string())
+fn sha256_file(path: &Path) -> Result<String, String> {
+    let file =
+        File::open(path).map_err(|error| format!("Không mở được {}: {error}", path.display()))?;
+    let mut reader = BufReader::new(file);
+    let mut hasher = Sha256::new();
+    let mut buffer = [0u8; 256 * 1024];
+    loop {
+        let count = reader
+            .read(&mut buffer)
+            .map_err(|error| error.to_string())?;
+        if count == 0 {
+            break;
+        }
+        hasher.update(&buffer[..count]);
+    }
+    Ok(format!("{:x}", hasher.finalize()))
 }
 
 fn download_release_zip(
@@ -651,679 +124,379 @@ fn download_release_zip(
         .get(url)
         .header("Accept", "application/octet-stream")
         .send()
-        .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("KhĂ´ng táº£i Ä‘Æ°á»£c ZIP modpack tá»« GitHub: {e}"))?;
+        .and_then(|response| response.error_for_status())
+        .map_err(|error| format!("Không tải được ZIP modpack từ GitHub: {error}"))?;
+    if response.url().scheme() != "https" {
+        return Err("GitHub chuyển hướng ZIP sang kết nối không an toàn".into());
+    }
     let parent = destination
         .parent()
-        .ok_or("ÄÆ°á»ng dáº«n cache modpack khĂ´ng há»£p lá»‡")?;
-    fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        .ok_or("Đường dẫn lưu ZIP không hợp lệ")?;
+    fs::create_dir_all(parent).map_err(|error| error.to_string())?;
     let temp = destination.with_extension("zip.download");
-    let mut file = File::create(&temp).map_err(|e| e.to_string())?;
+    let mut file = File::create(&temp).map_err(|error| error.to_string())?;
     let mut response = response;
     let mut downloaded = 0u64;
     let mut buffer = [0u8; 256 * 1024];
     loop {
         let count = response
             .read(&mut buffer)
-            .map_err(|e| format!("Táº£i ZIP modpack bá»‹ giĂ¡n Ä‘oáº¡n: {e}"))?;
+            .map_err(|error| format!("Tải ZIP bị gián đoạn: {error}"))?;
         if count == 0 {
             break;
         }
         file.write_all(&buffer[..count])
-            .map_err(|e| e.to_string())?;
+            .map_err(|error| error.to_string())?;
         downloaded = downloaded.saturating_add(count as u64);
         emit_pack_progress(
-            app,
+            Some(app),
             "modpack-zip-download",
-            downloaded.min(expected_size) as usize,
-            expected_size.min(usize::MAX as u64) as usize,
+            downloaded,
+            expected_size,
             format!(
-                "Äang táº£i ZIP modpack ({:.1}/{:.1} MB)",
+                "Đang tải gói Minecraft đầy đủ ({:.1}/{:.1} MB)",
                 downloaded as f64 / 1_048_576.0,
                 expected_size as f64 / 1_048_576.0
             ),
         );
     }
-    file.flush().map_err(|e| e.to_string())?;
-    file.sync_all().map_err(|e| e.to_string())?;
-    let size = fs::metadata(&temp).map_err(|e| e.to_string())?.len();
-    if size != expected_size {
+    file.flush().map_err(|error| error.to_string())?;
+    file.sync_all().map_err(|error| error.to_string())?;
+    let actual_size = fs::metadata(&temp)
+        .map_err(|error| error.to_string())?
+        .len();
+    if actual_size != expected_size {
         let _ = fs::remove_file(&temp);
         return Err(format!(
-            "KĂch thÆ°á»›c ZIP khĂ´ng khá»›p GitHub Release: {size}/{expected_size} bytes"
+            "Kích thước ZIP không khớp GitHub: {actual_size}/{expected_size} bytes"
         ));
     }
-    let hash = sha256_file(&temp)?;
-    if !hash.eq_ignore_ascii_case(expected_sha256) {
+    let actual_sha256 = sha256_file(&temp)?;
+    if !actual_sha256.eq_ignore_ascii_case(expected_sha256) {
         let _ = fs::remove_file(&temp);
-        return Err(
-            "SHA-256 ZIP khĂ´ng khá»›p GitHub Release; Ä‘Ă£ tá»« chá»‘i cĂ i Ä‘áº·t".into(),
-        );
+        return Err("SHA-256 ZIP không khớp GitHub; đã từ chối cài đặt".into());
     }
     if destination.exists() {
-        fs::remove_file(destination).map_err(|e| e.to_string())?;
+        fs::remove_file(destination).map_err(|error| error.to_string())?;
     }
-    fs::rename(&temp, destination).map_err(|e| e.to_string())?;
-    Ok(size)
+    fs::rename(&temp, destination).map_err(|error| error.to_string())?;
+    Ok(actual_size)
 }
 
-fn safe_mod_file_name(input: &str, file_id: u64) -> Result<String, String> {
-    let name = if input.trim().is_empty() {
-        format!("mod-{file_id}.jar")
-    } else {
-        input.to_string()
-    };
-    let path = Path::new(&name);
-    let mut components = path.components();
-    if !matches!(components.next(), Some(std::path::Component::Normal(_)))
-        || components.next().is_some()
-        || name.contains(['/', '\\', '\0'])
-        || name == "."
-        || name == ".."
+fn safe_archive_path(raw: &str) -> Result<PathBuf, String> {
+    let normalized = raw.replace('\\', "/");
+    let normalized = normalized.trim_end_matches('/');
+    if normalized.is_empty()
+        || normalized.starts_with('/')
+        || normalized.contains(':')
+        || normalized.contains('\0')
     {
-        return Err(format!("TĂªn tá»‡p mod khĂ´ng an toĂ n: {name}"));
+        return Err(format!("Đường dẫn trong ZIP không an toàn: {raw}"));
     }
-    Ok(name)
+    let mut path = PathBuf::new();
+    for part in normalized.split('/') {
+        let upper = part.split('.').next().unwrap_or("").to_ascii_uppercase();
+        let reserved = matches!(upper.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+            || (upper.len() == 4
+                && (upper.starts_with("COM") || upper.starts_with("LPT"))
+                && upper.as_bytes()[3].is_ascii_digit()
+                && upper.as_bytes()[3] != b'0');
+        if part.is_empty()
+            || part == "."
+            || part == ".."
+            || part.ends_with('.')
+            || part.ends_with(' ')
+            || part
+                .chars()
+                .any(|ch| matches!(ch, '<' | '>' | '"' | '|' | '?' | '*'))
+            || reserved
+        {
+            return Err(format!(
+                "Đường dẫn trong ZIP không hợp lệ trên Windows: {raw}"
+            ));
+        }
+        path.push(part);
+    }
+    Ok(path)
 }
 
-fn resolve_cf_file(client: &Client, file: &CfFile) -> Result<String, String> {
-    let url = format!(
-        "https://api.curse.tools/v1/cf/mods/{}/files/{}/download-url",
-        file.project_id, file.file_id
-    );
-    let proxy_result = client
-        .get(url)
-        .timeout(Duration::from_secs(12))
-        .send()
-        .and_then(|r| r.error_for_status())
-        .and_then(|response| response.json::<Value>());
-    if let Ok(response) = proxy_result {
-        if let Some(download) = response.get("data").and_then(Value::as_str) {
-            if let Ok(parsed) = reqwest::Url::parse(download) {
-                if parsed.scheme() == "https" {
-                    return Ok(download.to_string());
-                }
-            }
+fn detect_common_root(names: &[String]) -> Option<String> {
+    let mut common: Option<&str> = None;
+    let mut has_nested_instance_content = false;
+    for name in names {
+        let parts: Vec<&str> = name.split('/').filter(|part| !part.is_empty()).collect();
+        if parts.len() < 2 {
+            return None;
+        }
+        match common {
+            Some(root) if root != parts[0] => return None,
+            None => common = Some(parts[0]),
+            _ => {}
+        }
+        let child = parts[1].to_ascii_lowercase();
+        if matches!(
+            child.as_str(),
+            "mods" | "config" | "resourcepacks" | "shaderpacks" | "options.txt" | "servers.dat"
+        ) {
+            has_nested_instance_content = true;
         }
     }
-
-    // The third-party curse.tools resolver is occasionally unavailable. Use
-    // CurseForge's public website download endpoint as a fallback; it responds
-    // with a 307 redirect to the official ForgeCDN URL and needs no API key.
-    let direct_url = format!(
-        "https://www.curseforge.com/api/v1/mods/{}/files/{}/download",
-        file.project_id, file.file_id
-    );
-    let direct_client = Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .connect_timeout(Duration::from_secs(12))
-        .timeout(Duration::from_secs(20))
-        .build()
-        .map_err(|e| format!("KhĂ´ng khá»Ÿi táº¡o CurseForge fallback: {e}"))?;
-    let response = direct_client
-        .get(&direct_url)
-        .header(reqwest::header::USER_AGENT, "CobblemonSMP-Launcher/0.2")
-        .send()
-        .map_err(|e| {
-            format!(
-                "CurseForge resolver vĂ  fallback Ä‘á»u tháº¥t báº¡i cho {} / {}: {e}",
-                file.project_id, file.file_id
-            )
-        })?;
-    if !response.status().is_redirection() {
-        return Err(format!(
-            "CurseForge fallback tráº£ HTTP {} cho file {}",
-            response.status(),
-            file.file_id
-        ));
+    if !has_nested_instance_content {
+        return None;
     }
-    let location = response
-        .headers()
-        .get(reqwest::header::LOCATION)
-        .and_then(|value| value.to_str().ok())
-        .ok_or("CurseForge fallback khĂ´ng tráº£ URL chuyá»ƒn hÆ°á»›ng")?;
-    let parsed = response
-        .url()
-        .join(location)
-        .map_err(|e| format!("CurseForge tráº£ redirect URL khĂ´ng há»£p lá»‡: {e}"))?;
-    let host = parsed.host_str().unwrap_or_default();
-    if parsed.scheme() != "https"
-        || !(host == "forgecdn.net" || host.ends_with(".forgecdn.net"))
-        || !parsed.username().is_empty()
-        || parsed.password().is_some()
-    {
-        return Err("CurseForge fallback tráº£ CDN URL khĂ´ng an toĂ n".into());
-    }
-    Ok(parsed.to_string())
+    common.map(str::to_string)
 }
 
-fn download_mod(client: &Client, task: &ModDownload) -> Result<u64, String> {
-    let response = client
-        .get(&task.url)
-        .send()
-        .and_then(|r| r.error_for_status())
-        .map_err(|e| {
-            format!(
-                "Táº£i mod tháº¥t báº¡i {}: {e}",
-                task.path.file_name().unwrap_or_default().to_string_lossy()
-            )
-        })?;
-    if response.url().scheme() != "https" {
-        return Err("CurseForge CDN chuyá»ƒn hÆ°á»›ng sang URL khĂ´ng an toĂ n".into());
-    }
-    let expected_size = response.content_length();
-    if expected_size.is_some_and(|size| size == 0 || size > 512 * 1024 * 1024) {
-        return Err(
-            "KĂch thÆ°á»›c dependency CurseForge khĂ´ng há»£p lá»‡ hoáº·c vÆ°á»£t 512 MB".into(),
-        );
-    }
-    let parent = task
-        .path
-        .parent()
-        .ok_or("ÄÆ°á»ng dáº«n mod khĂ´ng há»£p lá»‡")?;
-    fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-    let temp = task.path.with_extension("jar.download");
-    let mut file = File::create(&temp).map_err(|e| e.to_string())?;
-    let mut response = response;
-    std::io::copy(&mut response, &mut file).map_err(|e| format!("Ghi mod bá»‹ lá»—i: {e}"))?;
-    file.flush().map_err(|e| e.to_string())?;
-    file.sync_all().map_err(|e| e.to_string())?;
-    let size = fs::metadata(&temp).map_err(|e| e.to_string())?.len();
-    if size == 0 {
-        let _ = fs::remove_file(&temp);
-        return Err("Mod táº£i vá» rá»—ng".into());
-    }
-    if expected_size.is_some_and(|expected| expected != size) {
-        let _ = fs::remove_file(&temp);
-        return Err(format!(
-            "KĂch thÆ°á»›c dependency khĂ´ng khá»›p: {size}/{} bytes",
-            expected_size.unwrap_or_default()
-        ));
-    }
-    if task.path.exists() {
-        fs::remove_file(&task.path).map_err(|e| e.to_string())?;
-    }
-    fs::rename(&temp, &task.path).map_err(|e| e.to_string())?;
-    Ok(size)
-}
-
-fn download_mod_queue(
-    app: &AppHandle,
-    client: &Client,
-    tasks: &[ModDownload],
-) -> Result<u64, String> {
-    if tasks.is_empty() {
-        return Ok(0);
-    }
-    let queue = Arc::new(Mutex::new(VecDeque::from(
-        tasks.iter().cloned().enumerate().collect::<Vec<_>>(),
-    )));
-    let (tx, rx) = mpsc::channel();
-    let workers = 8.min(tasks.len());
-    let mut received = 0usize;
-    let mut total_bytes = 0u64;
-    let mut first_error = None;
-    thread::scope(|scope| {
-        for _ in 0..workers {
-            let queue = Arc::clone(&queue);
-            let tx = tx.clone();
-            let client = client.clone();
-            scope.spawn(move || loop {
-                let item = queue.lock().ok().and_then(|mut q| q.pop_front());
-                let Some((index, task)) = item else { break };
-                let result = download_mod(&client, &task);
-                if tx.send((index, result)).is_err() {
-                    break;
-                }
-            });
-        }
-        drop(tx);
-        for (index, result) in rx {
-            received += 1;
-            match result {
-                Ok(size) => total_bytes = total_bytes.saturating_add(size),
-                Err(error) if first_error.is_none() => first_error = Some(error),
-                Err(_) => {}
-            }
-            emit_pack_progress(
-                app,
-                "modpack-download",
-                received,
-                tasks.len(),
-                format!("Äang táº£i mod ({received}/{})", tasks.len()),
-            );
-            let _ = index;
-        }
-        Ok::<(), String>(())
-    })?;
-    if let Some(error) = first_error {
-        return Err(error);
-    }
-    if received != tasks.len() {
-        return Err("KhĂ´ng táº£i Ä‘á»§ cĂ¡c mod báº¯t buá»™c".into());
-    }
-    Ok(total_bytes)
-}
-
-fn resolve_mod_downloads(
-    app: &AppHandle,
-    client: &Client,
-    files: &[CfFile],
-) -> Result<Vec<ModDownload>, String> {
-    if files.is_empty() {
-        return Ok(Vec::new());
-    }
-    let queue = Arc::new(Mutex::new(VecDeque::from(files.to_vec())));
-    let (tx, rx) = mpsc::channel();
-    let workers = 6.min(files.len());
-    let mut resolved = vec![String::new(); files.len()];
-    thread::scope(|scope| {
-        for _ in 0..workers {
-            let queue = Arc::clone(&queue);
-            let tx = tx.clone();
-            let client = client.clone();
-            scope.spawn(move || loop {
-                let item = queue.lock().ok().and_then(|mut q| q.pop_front());
-                let Some(item) = item else { break };
-                let result = resolve_cf_file(&client, &item);
-                if tx.send((item.index, result)).is_err() {
-                    break;
-                }
-            });
-        }
-        drop(tx);
-        let mut received = 0;
-        for (index, result) in rx {
-            match result {
-                Ok(url) if index < resolved.len() => {
-                    resolved[index] = url;
-                    received += 1;
-                    emit_pack_progress(
-                        app,
-                        "modpack-resolve",
-                        received,
-                        files.len(),
-                        format!("ÄĂ£ láº¥y link dependency ({received}/{})", files.len()),
-                    );
-                }
-                Ok(_) => return Err("Chá»‰ sá»‘ mod khĂ´ng há»£p lá»‡".to_string()),
-                Err(error) => return Err(error),
-            }
-        }
-        if received != files.len() {
-            return Err("KhĂ´ng resolve Ä‘á»§ link táº£i mod CurseForge".into());
-        }
-        Ok(())
-    })?;
-    Ok(files
-        .iter()
-        .enumerate()
-        .map(|(index, file)| ModDownload {
-            url: resolved[index].clone(),
-            path: PathBuf::from("mods").join(&file.file_name),
-        })
-        .collect())
-}
-
-fn collect_overrides(
-    app: &AppHandle,
+fn extract_full_instance_zip(
     zip_path: &Path,
-    overrides_prefix: &str,
-    stage: &Path,
-) -> Result<Vec<String>, String> {
-    let file = File::open(zip_path).map_err(|e| e.to_string())?;
+    staging: &Path,
+    version: &str,
+    app: Option<&AppHandle>,
+) -> Result<(usize, usize), String> {
+    if staging.exists() {
+        fs::remove_dir_all(staging).map_err(|error| error.to_string())?;
+    }
+    fs::create_dir_all(staging).map_err(|error| error.to_string())?;
+    let file = File::open(zip_path).map_err(|error| error.to_string())?;
     let mut archive =
-        zip::ZipArchive::new(file).map_err(|e| format!("ZIP modpack khĂ´ng há»£p lá»‡: {e}"))?;
-    let archive_len = archive.len();
-    let mut staged = Vec::new();
-    let mut total_uncompressed = 0u64;
+        zip::ZipArchive::new(file).map_err(|error| format!("ZIP modpack không hợp lệ: {error}"))?;
+    if archive.is_empty() || archive.len() > MAX_ARCHIVE_ENTRIES {
+        return Err(format!(
+            "Số lượng entry trong ZIP không hợp lệ: {}",
+            archive.len()
+        ));
+    }
+
+    let mut names = Vec::new();
+    let mut total_unpacked = 0u64;
+    let mut seen = HashSet::new();
+    let mut mods_count = 0usize;
     for index in 0..archive.len() {
-        let mut entry = archive.by_index(index).map_err(|e| e.to_string())?;
-        if entry.is_dir() || !entry.name().starts_with(&format!("{overrides_prefix}/")) {
-            if index % 25 == 0 {
-                emit_pack_progress(
-                    app,
-                    "modpack-extract",
-                    index + 1,
-                    archive_len,
-                    format!("Äang quĂ©t overrides ({}/{archive_len})", index + 1),
-                );
-            }
+        let entry = archive
+            .by_index(index)
+            .map_err(|error| format!("Không đọc được entry ZIP #{index}: {error}"))?;
+        if entry.is_dir() {
             continue;
         }
-        total_uncompressed = total_uncompressed.saturating_add(entry.size());
-        if entry.size() > 1024 * 1024 * 1024 || total_uncompressed > 5 * 1024 * 1024 * 1024 {
-            return Err("ZIP modpack vÆ°á»£t giá»›i háº¡n giáº£i nĂ©n an toĂ n".into());
+        let raw_name = entry.name().to_string();
+        let path = safe_archive_path(&raw_name)?;
+        let normalized = path.to_string_lossy().replace('\\', "/");
+        if !seen.insert(normalized.to_ascii_lowercase()) {
+            return Err(format!(
+                "ZIP có hai tệp trùng đường dẫn trên Windows: {normalized}"
+            ));
         }
         if entry
             .unix_mode()
             .is_some_and(|mode| mode & 0o170000 == 0o120000)
         {
-            return Err("ZIP modpack chá»©a symbolic link; tá»« chá»‘i cĂ i Ä‘áº·t".into());
+            return Err(format!(
+                "ZIP chứa symbolic link không được hỗ trợ: {raw_name}"
+            ));
         }
-        let relative = entry
-            .name()
-            .strip_prefix(&format!("{overrides_prefix}/"))
-            .unwrap_or("");
-        if is_user_owned_config(relative) {
+        if entry.size() > MAX_ENTRY_UNPACKED_BYTES {
+            return Err(format!("Tệp trong ZIP vượt giới hạn 8 GiB: {raw_name}"));
+        }
+        total_unpacked = total_unpacked.saturating_add(entry.size());
+        if total_unpacked > MAX_ARCHIVE_UNPACKED_BYTES {
+            return Err("Tổng dung lượng giải nén vượt giới hạn 20 GiB".into());
+        }
+        names.push(raw_name);
+    }
+    let strip_root = detect_common_root(&names);
+
+    // Preflight all final paths and confirm this is a real modded Minecraft instance.
+    let mut final_paths = Vec::with_capacity(names.len());
+    for raw_name in &names {
+        let normalized = raw_name.replace('\\', "/");
+        let relative = if let Some(root) = &strip_root {
+            normalized
+                .strip_prefix(&format!("{root}/"))
+                .ok_or_else(|| format!("ZIP có cấu trúc thư mục gốc không đồng nhất: {raw_name}"))?
+        } else {
+            normalized.as_str()
+        };
+        let path = safe_archive_path(relative)?;
+        let text = path.to_string_lossy().replace('\\', "/");
+        if text
+            .to_ascii_lowercase()
+            .starts_with(".cobblemon-smp-modpack-cache/")
+        {
+            return Err("ZIP không được chứa cache nội bộ của launcher; hãy đóng gói thư mục instance, không đóng gói cache.".into());
+        }
+        if text.to_ascii_lowercase().starts_with("mods/")
+            && text.to_ascii_lowercase().ends_with(".jar")
+        {
+            mods_count += 1;
+        }
+        final_paths.push(path);
+    }
+    if mods_count == 0 {
+        return Err("ZIP không có mods/*.jar ở thư mục gốc. Hãy nén nội dung thư mục Minecraft/instance, không nén nhầm thư mục cha.".into());
+    }
+
+    let mut installed = 0usize;
+    for index in 0..archive.len() {
+        let mut entry = archive
+            .by_index(index)
+            .map_err(|error| format!("Không đọc được entry ZIP #{index}: {error}"))?;
+        if entry.is_dir() {
             continue;
         }
-        let safe = match safe_pack_path(relative) {
-            Ok(path) => path,
-            Err(_) => continue,
-        };
-        let dest = stage.join(&safe);
-        if let Some(parent) = dest.parent() {
-            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        let destination = staging.join(&final_paths[installed]);
+        if let Some(parent) = destination.parent() {
+            fs::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
-        let mut output = File::create(&dest).map_err(|e| e.to_string())?;
-        let entry_name = entry.name().to_string();
-        std::io::copy(&mut entry, &mut output).map_err(|e| {
-            format!("Không giải nén/kiểm tra CRC entry {entry_name} trong ZIP modpack: {e}")
-        })?;
-        staged.push(safe.to_string_lossy().replace('\\', "/"));
-        emit_pack_progress(
-            app,
-            "modpack-extract",
-            index + 1,
-            archive_len,
-            format!("Äang giáº£i nĂ©n overrides ({}/{archive_len})", index + 1),
-        );
+        let mut output = File::create(&destination)
+            .map_err(|error| format!("Không tạo được {}: {error}", destination.display()))?;
+        let mut copied = 0u64;
+        let mut buffer = [0u8; 256 * 1024];
+        loop {
+            let count = entry
+                .read(&mut buffer)
+                .map_err(|error| format!("Lỗi giải nén/CRC {}: {error}", entry.name()))?;
+            if count == 0 {
+                break;
+            }
+            output
+                .write_all(&buffer[..count])
+                .map_err(|error| error.to_string())?;
+            copied = copied.saturating_add(count as u64);
+        }
+        if copied != entry.size() {
+            return Err(format!(
+                "Kích thước sau giải nén không khớp: {} ({copied}/{})",
+                entry.name(),
+                entry.size()
+            ));
+        }
+        output.flush().map_err(|error| error.to_string())?;
+        installed += 1;
+        if installed % 20 == 0 || installed == names.len() {
+            emit_pack_progress(
+                app,
+                "modpack-extract",
+                installed as u64,
+                names.len() as u64,
+                format!(
+                    "Đang giải nén toàn bộ instance ({installed}/{})",
+                    names.len()
+                ),
+            );
+        }
     }
-    Ok(staged)
+
+    // These are launcher bookkeeping, not Minecraft files. All game files and
+    // user-facing configuration from the archive are otherwise kept verbatim.
+    let _ = fs::remove_file(staging.join(".cobblemon-smp-managed-files.json"));
+    let _ = fs::remove_dir_all(staging.join(".cobblemon-smp-modpack-cache"));
+    fs::write(staging.join(".cobblemon-smp-pack-version"), version)
+        .map_err(|error| format!("Không ghi được marker phiên bản modpack: {error}"))?;
+    Ok((installed, mods_count))
 }
 
-fn assert_no_symlink_path(base: &Path, relative: &Path) -> Result<(), String> {
-    let mut current = base.to_path_buf();
-    for component in relative.components() {
-        current.push(component);
-        if let Ok(metadata) = fs::symlink_metadata(&current) {
-            if metadata.file_type().is_symlink() {
-                return Err(format!(
-                    "Tá»« chá»‘i Ä‘Æ°á»ng dáº«n cĂ³ symbolic link: {}",
-                    relative.display()
-                ));
-            }
+fn install_staged_instance(staging: &Path, instance: &Path, asset_id: u64) -> Result<(), String> {
+    let old_instance = instance.with_file_name(format!("cobblemon-smp-old-{asset_id}"));
+    if old_instance.exists() {
+        fs::remove_dir_all(&old_instance)
+            .map_err(|error| format!("Không dọn được instance tạm cũ: {error}"))?;
+    }
+    let had_instance = instance.exists();
+    if had_instance {
+        fs::rename(instance, &old_instance)
+            .map_err(|error| format!("Không thể thay thế instance cũ: {error}"))?;
+    }
+    if let Err(error) = fs::rename(staging, instance) {
+        if had_instance {
+            let _ = fs::rename(&old_instance, instance);
         }
+        return Err(format!(
+            "Không thể đưa instance mới vào vị trí cài đặt: {error}"
+        ));
+    }
+    if had_instance {
+        fs::remove_dir_all(old_instance).map_err(|error| {
+            format!("Đã cài instance mới nhưng không dọn được thư mục instance cũ: {error}")
+        })?;
     }
     Ok(())
 }
 
-fn apply_managed_files(
-    app: &AppHandle,
-    instance: &Path,
-    stage: &Path,
-    paths: &[String],
-    version: &str,
-) -> Result<usize, String> {
-    let meta_path = instance.join(".cobblemon-smp-managed-files.json");
-    let old: Value = fs::read(&meta_path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_else(|| serde_json::json!({"files":{}}));
-    let old_files = old
-        .get("files")
-        .and_then(Value::as_object)
-        .cloned()
-        .unwrap_or_default();
-    let mut next_files = serde_json::Map::new();
-    let mut unique = HashSet::new();
-    let rollback = stage.join(".rollback");
-    fs::create_dir_all(&rollback).map_err(|e| e.to_string())?;
-    let mut changed: Vec<(PathBuf, PathBuf)> = Vec::new();
-    let mut created: Vec<PathBuf> = Vec::new();
-    let total_steps = paths.len().saturating_add(old_files.len()).max(1);
-    let mut completed_steps = 0usize;
-    let operation = (|| -> Result<(), String> {
-        for relative in paths {
-            if is_user_owned_config(relative) {
-                completed_steps += 1;
-                emit_pack_progress(
-                    app,
-                    "modpack-apply",
-                    completed_steps,
-                    total_steps,
-                    format!("Giữ cấu hình cá nhân ({completed_steps}/{total_steps})"),
-                );
-                continue;
-            }
-            let safe = safe_pack_path(relative)?;
-            let normalized = safe.to_string_lossy().replace('\\', "/");
-            if !unique.insert(normalized.clone()) {
-                return Err(format!(
-                    "Modpack cĂ³ tá»‡p trĂ¹ng Ä‘Æ°á»ng dáº«n: {normalized}"
-                ));
-            }
-            let source = stage.join(&safe);
-            let destination = instance.join(&safe);
-            assert_no_symlink_path(instance, &safe)?;
-
-            // Keep personal options when upgrading; seed the original pack options on first install.
-            if normalized.eq_ignore_ascii_case("options.txt") {
-                if !destination.exists() {
-                    fs::copy(&source, &destination).map_err(|e| e.to_string())?;
-                    created.push(destination.clone());
-                }
-                completed_steps += 1;
-                emit_pack_progress(
-                    app,
-                    "modpack-apply",
-                    completed_steps,
-                    total_steps,
-                    format!("Giữ hoặc khởi tạo options.txt ({completed_steps}/{total_steps})"),
-                );
-                continue;
-            }
-            // The server list is merged after managed files to preserve entries added by players.
-            if normalized.eq_ignore_ascii_case("servers.dat") {
-                completed_steps += 1;
-                emit_pack_progress(
-                    app,
-                    "modpack-apply",
-                    completed_steps,
-                    total_steps,
-                    format!("Chuẩn bị danh sách máy chủ ({completed_steps}/{total_steps})"),
-                );
-                continue;
-            }
-
-            let next_hash = sha256_file(&source)?;
-            if let Some(parent) = destination.parent() {
-                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
-            if destination.exists() {
-                let current_hash = sha256_file(&destination)?;
-                if current_hash != next_hash {
-                    // Official config overrides are pack-owned; apply corrected pack defaults.
-                    // Iris preferences are excluded earlier and remain user-owned.
-                    if old_files.get(&normalized).and_then(Value::as_str)
-                        != Some(current_hash.as_str())
-                        && !normalized.starts_with("config/")
-                    {
-                        return Err(format!("File người chơi đã tồn tại hoặc bị chỉnh sửa: {normalized}. Không ghi đè."));
-                    }
-                    let backup = rollback.join(&safe);
-                    if let Some(parent) = backup.parent() {
-                        fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-                    }
-                    fs::copy(&destination, &backup).map_err(|e| e.to_string())?;
-                    changed.push((destination.clone(), backup));
-                }
-            } else {
-                created.push(destination.clone());
-            }
-            if !destination.exists() || sha256_file(&destination)? != next_hash {
-                let temp = destination.with_extension("cobblemon-tmp");
-                fs::copy(&source, &temp).map_err(|e| e.to_string())?;
-                if destination.exists() {
-                    fs::remove_file(&destination).map_err(|e| e.to_string())?;
-                }
-                fs::rename(&temp, &destination).map_err(|e| e.to_string())?;
-            }
-            next_files.insert(normalized, Value::String(next_hash));
-            completed_steps += 1;
-            emit_pack_progress(
-                app,
-                "modpack-apply",
-                completed_steps,
-                total_steps,
-                format!("Áp dụng và xác minh tệp modpack ({completed_steps}/{total_steps})"),
-            );
-        }
-        // Merge the official pack server list, replace retired server addresses,
-        // and preserve unrelated servers the player has already saved.
-        let servers_source = stage.join("servers.dat");
-        let servers_destination = instance.join("servers.dat");
-        assert_no_symlink_path(instance, Path::new("servers.dat"))?;
-        if servers_destination.exists() {
-            let backup = rollback.join("servers.dat");
-            fs::copy(&servers_destination, &backup).map_err(|e| e.to_string())?;
-            changed.push((servers_destination.clone(), backup));
-        } else {
-            created.push(servers_destination.clone());
-        }
-        merge_cobblemon_servers_dat(
-            servers_source.is_file().then_some(servers_source.as_path()),
-            &servers_destination,
-        )?;
-
-        for (relative, old_hash) in &old_files {
-            if is_user_owned_config(relative) {
-                continue;
-            }
-            if next_files.contains_key(relative) {
-                completed_steps += 1;
-                emit_pack_progress(
-                    app,
-                    "modpack-apply",
-                    completed_steps,
-                    total_steps,
-                    format!("Đối chiếu tệp cũ ({completed_steps}/{total_steps})"),
-                );
-                continue;
-            }
-            let safe = match safe_pack_path(relative) {
-                Ok(path) => path,
-                Err(_) => continue,
-            };
-            let destination = instance.join(&safe);
-            assert_no_symlink_path(instance, &safe)?;
-            if destination.is_file()
-                && sha256_file(&destination)? == old_hash.as_str().unwrap_or("")
-            {
-                let backup = rollback.join(&safe);
-                if let Some(parent) = backup.parent() {
-                    fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-                }
-                fs::copy(&destination, &backup).map_err(|e| e.to_string())?;
-                changed.push((destination.clone(), backup));
-                fs::remove_file(&destination).map_err(|e| e.to_string())?;
-            }
-            completed_steps += 1;
-            emit_pack_progress(
-                app,
-                "modpack-apply",
-                completed_steps,
-                total_steps,
-                format!("Đối chiếu tệp cũ ({completed_steps}/{total_steps})"),
-            );
-        }
-        let metadata = serde_json::json!({"packVersion":version,"files":next_files});
-        let temp = meta_path.with_extension("json.tmp");
-        fs::write(
-            &temp,
-            serde_json::to_vec_pretty(&metadata).map_err(|e| e.to_string())?,
-        )
-        .map_err(|e| e.to_string())?;
-        if meta_path.exists() {
-            fs::remove_file(&meta_path).map_err(|e| e.to_string())?;
-        }
-        fs::rename(temp, &meta_path).map_err(|e| e.to_string())?;
-        Ok(())
-    })();
-    if let Err(error) = operation {
-        for path in created.iter().rev() {
-            let _ = fs::remove_file(path);
-        }
-        for (destination, backup) in changed.iter().rev() {
-            let _ = fs::copy(backup, destination);
-        }
-        return Err(error);
-    }
-    fs::write(instance.join(".cobblemon-smp-pack-version"), version).map_err(|e| e.to_string())?;
-    Ok(unique.len())
-}
-
-#[tauri::command]
 fn check_and_update_github_modpack_blocking(
     app: AppHandle,
     instance_path: String,
 ) -> Result<ModpackInstallResult, String> {
-    const REPOSITORY: &str = "kingjar367/Cobblemon-SMP-Launcher-v2";
-    const ASSET_PREFIXES: [&str; 2] = ["Cobblemon-SMP-", "Cobblemon SMP-"];
-    let instances_root = data_dir()?
-        .join("instances")
+    let data = data_dir()?;
+    let instances_root = data.join("instances");
+    fs::create_dir_all(&instances_root).map_err(|error| error.to_string())?;
+    let instances_root = instances_root
         .canonicalize()
-        .map_err(|e| format!("KhĂ´ng tĂ¬m tháº¥y thÆ° má»¥c instances: {e}"))?;
-    let instance = PathBuf::from(&instance_path)
+        .map_err(|error| error.to_string())?;
+    let requested = PathBuf::from(&instance_path);
+    if requested.file_name().and_then(|name| name.to_str()) != Some("cobblemon-smp") {
+        return Err("Chỉ cho phép cài đặt đúng instance instances/cobblemon-smp".into());
+    }
+    let parent = requested
+        .parent()
+        .ok_or("Đường dẫn instance không hợp lệ")?
         .canonicalize()
-        .map_err(|e| format!("Instance khĂ´ng tá»“n táº¡i: {e}"))?;
-    if instance.parent() != Some(instances_root.as_path())
-        || instance.file_name().and_then(|name| name.to_str()) != Some("cobblemon-smp")
-    {
-        return Err(
-            "Chỉ cho phép cài đặt lại đúng instance instances/cobblemon-smp của launcher".into(),
-        );
+        .map_err(|error| format!("Không tìm thấy thư mục instances: {error}"))?;
+    if parent != instances_root {
+        return Err("Instance nằm ngoài thư mục quản lý của launcher".into());
+    }
+    let instance = instances_root.join("cobblemon-smp");
+    if let Ok(metadata) = fs::symlink_metadata(&instance) {
+        if metadata.file_type().is_symlink() || !metadata.is_dir() {
+            return Err("Instance hiện tại không phải thư mục thông thường".into());
+        }
     }
 
     emit_pack_progress(
-        &app,
+        Some(&app),
         "modpack-check",
         0,
         1,
-        "Äang kiá»ƒm tra GitHub Releases...".into(),
+        "Đang kiểm tra bản Minecraft đầy đủ mới nhất trên GitHub...".into(),
     );
     let client = github_client()?;
     let release_url = format!("https://api.github.com/repos/{REPOSITORY}/releases?per_page=100");
-    let release_response = client
+    let response = client
         .get(&release_url)
         .header("Accept", "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2022-11-28")
         .send()
-        .map_err(|e| format!("KhĂ´ng káº¿t ná»‘i Ä‘Æ°á»£c GitHub Releases: {e}"))?;
-    if release_response.status() == reqwest::StatusCode::NOT_FOUND {
-        return Err("Repository GitHub chưa có Release công khai. Hãy publish một Release kèm ZIP modpack Cobblemon-SMP-*.zip trước.".into());
+        .map_err(|error| format!("Không kết nối được GitHub Releases: {error}"))?;
+    if response.status() == reqwest::StatusCode::NOT_FOUND {
+        return Err("Repository chưa có Release ZIP Minecraft đầy đủ. Cần asset CobblemonSMP-Full-x.y.z.zip.".into());
     }
-    let releases: Value = release_response
+    let releases: Value = response
         .error_for_status()
-        .map_err(|e| format!("GitHub Release API lá»—i: {e}"))?
+        .map_err(|error| format!("GitHub Release API lỗi: {error}"))?
         .json()
-        .map_err(|e| format!("GitHub Release JSON lá»—i: {e}"))?;
+        .map_err(|error| format!("GitHub Release JSON lỗi: {error}"))?;
     let release = releases
         .as_array()
         .and_then(|items| {
             items.iter().find(|item| {
-                if item.get("draft").and_then(Value::as_bool) == Some(true)
-                    || item.get("prerelease").and_then(Value::as_bool) == Some(true)
-                {
-                    return false;
-                }
-                item.get("assets")
-                    .and_then(Value::as_array)
-                    .is_some_and(|assets| {
-                        assets.iter().any(|asset| {
-                            asset
-                                .get("name")
-                                .and_then(Value::as_str)
-                                .is_some_and(|name| {
-                                    ASSET_PREFIXES.iter().any(|prefix| name.starts_with(prefix))
-                                        && name.to_ascii_lowercase().ends_with(".zip")
-                                })
+                item.get("draft").and_then(Value::as_bool) != Some(true)
+                    && item.get("prerelease").and_then(Value::as_bool) != Some(true)
+                    && item
+                        .get("assets")
+                        .and_then(Value::as_array)
+                        .is_some_and(|assets| {
+                            assets.iter().any(|asset| {
+                                asset
+                                    .get("name")
+                                    .and_then(Value::as_str)
+                                    .is_some_and(|name| {
+                                        name.starts_with(ASSET_PREFIX)
+                                            && name.to_ascii_lowercase().ends_with(".zip")
+                                    })
+                            })
                         })
-                    })
             })
         })
-        .ok_or("GitHub chưa có stable Release chứa ZIP modpack Cobblemon SMP")?;
+        .ok_or("GitHub chưa có stable Release chứa ZIP Minecraft đầy đủ Cobblemon SMP")?;
     let version = release
         .get("tag_name")
         .and_then(Value::as_str)
@@ -1332,9 +505,9 @@ fn check_and_update_github_modpack_blocking(
                 && tag.len() <= 80
                 && tag
                     .bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || b"._-+".contains(&b))
+                    .all(|byte| byte.is_ascii_alphanumeric() || b"._-+".contains(&byte))
         })
-        .ok_or("GitHub Release thiáº¿u tag há»£p lá»‡")?
+        .ok_or("GitHub Release thiếu tag hợp lệ")?
         .to_string();
     let asset = release
         .get("assets")
@@ -1345,54 +518,50 @@ fn check_and_update_github_modpack_blocking(
                     .get("name")
                     .and_then(Value::as_str)
                     .is_some_and(|name| {
-                        ASSET_PREFIXES.iter().any(|prefix| name.starts_with(prefix))
+                        name.starts_with(ASSET_PREFIX)
                             && name.to_ascii_lowercase().ends_with(".zip")
                     })
             })
         })
-        .ok_or_else(|| {
-            format!(
-                "Release {version} thiáº¿u ZIP modpack Cobblemon SMP Ä‘Ăºng Ä‘á»‹nh dáº¡ng tĂªn"
-            )
-        })?;
+        .ok_or("Release thiếu ZIP Minecraft đầy đủ")?;
     let file_name = asset
         .get("name")
         .and_then(Value::as_str)
-        .ok_or("Asset thiáº¿u tĂªn")?
+        .ok_or("Asset thiếu tên")?
         .to_string();
     let asset_id = asset
         .get("id")
         .and_then(Value::as_u64)
-        .ok_or("Asset thiáº¿u ID")?;
+        .ok_or("Asset thiếu ID")?;
     let download_url = asset
         .get("browser_download_url")
         .and_then(Value::as_str)
-        .ok_or("Asset thiáº¿u download URL")?;
-    let parsed_url = reqwest::Url::parse(download_url).map_err(|e| e.to_string())?;
+        .ok_or("Asset thiếu URL tải")?;
+    let parsed_url = reqwest::Url::parse(download_url).map_err(|error| error.to_string())?;
     if parsed_url.scheme() != "https" || parsed_url.host_str() != Some("github.com") {
-        return Err("GitHub Release asset URL khĂ´ng há»£p lá»‡".into());
+        return Err("GitHub Release asset URL không hợp lệ".into());
     }
     let digest = asset.get("digest").and_then(Value::as_str).unwrap_or("");
-    let expected_sha256 = digest.strip_prefix("sha256:").ok_or(
-        "GitHub Release asset thiáº¿u SHA-256 digest; tá»« chá»‘i cĂ i Ä‘áº·t ZIP khĂ´ng cĂ³ checksum",
-    )?;
-    if expected_sha256.len() != 64 || !expected_sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err("GitHub Release asset cĂ³ SHA-256 khĂ´ng há»£p lá»‡".into());
+    let expected_sha256 = digest
+        .strip_prefix("sha256:")
+        .ok_or("GitHub asset thiếu SHA-256 digest; từ chối cài đặt")?;
+    if expected_sha256.len() != 64 || !expected_sha256.bytes().all(|byte| byte.is_ascii_hexdigit())
+    {
+        return Err("SHA-256 của GitHub asset không hợp lệ".into());
     }
     let expected_size = asset
         .get("size")
         .and_then(Value::as_u64)
-        .filter(|size| *size > 0)
-        .ok_or("GitHub Release asset thiáº¿u kĂch thÆ°á»›c há»£p lá»‡")?;
+        .filter(|size| *size > 0 && *size <= MAX_RELEASE_ASSET_BYTES)
+        .ok_or("ZIP phải có kích thước từ 1 byte đến 2 GiB để tương thích GitHub Releases")?;
 
-    let installed_version = installed_pack_version(&instance);
-    if installed_version.as_deref() == Some(version.as_str()) {
+    if installed_pack_version(&instance).as_deref() == Some(version.as_str()) {
         emit_pack_progress(
-            &app,
+            Some(&app),
             "modpack-done",
             1,
             1,
-            format!("Modpack {version} đã là phiên bản mới nhất trên GitHub; không cần tải lại."),
+            format!("Đang dùng bản Minecraft đầy đủ mới nhất {version}; không cần tải lại."),
         );
         return Ok(ModpackInstallResult {
             version,
@@ -1403,37 +572,10 @@ fn check_and_update_github_modpack_blocking(
         });
     }
 
-    // A different release (or an invalid local installation) requires a clean
-    // instance. The launcher intentionally removes every file in this profile,
-    // including player-added files and personal settings, before downloading
-    // the replacement pack. Do not attempt a delta update or preserve old data.
-    emit_pack_progress(
-        &app,
-        "modpack-apply",
-        0,
-        1,
-        format!("Phát hiện modpack cần cài lại ({version}); đang xóa toàn bộ instance cũ..."),
-    );
-    if instance.exists() {
-        fs::remove_dir_all(&instance)
-            .map_err(|error| format!("Không thể xóa instance modpack cũ: {error}"))?;
-    }
-    fs::create_dir_all(&instance)
-        .map_err(|error| format!("Không thể tạo lại thư mục instance: {error}"))?;
-
-    let cache_dir = instance
-        .join(".cobblemon-smp-modpack-cache")
-        .join(format!("cfpack-{asset_id}"));
-    fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
-    let zip_path = cache_dir.join("modpack.zip");
-    emit_pack_progress(
-        &app,
-        "modpack-zip-download",
-        0,
-        1,
-        format!("Äang táº£i {file_name} tá»« GitHub Releases..."),
-    );
-    let zip_bytes = download_release_zip(
+    let download_dir = data.join("modpack-downloads");
+    fs::create_dir_all(&download_dir).map_err(|error| error.to_string())?;
+    let zip_path = download_dir.join(format!("{asset_id}.zip"));
+    let downloaded_bytes = download_release_zip(
         &app,
         &client,
         download_url,
@@ -1441,331 +583,33 @@ fn check_and_update_github_modpack_blocking(
         expected_size,
         expected_sha256,
     )?;
-    emit_pack_progress(
-        &app,
-        "modpack-zip-download",
-        1,
-        1,
-        "ÄĂ£ táº£i vĂ  xĂ¡c minh SHA-256 ZIP modpack".into(),
-    );
 
-    let zip_file = File::open(&zip_path).map_err(|e| e.to_string())?;
-    let mut archive = zip::ZipArchive::new(zip_file)
-        .map_err(|e| format!("ZIP modpack khĂ´ng há»£p lá»‡: {e}"))?;
-    let manifest_path = if archive.file_names().any(|name| name == "manifest.json") {
-        "manifest.json"
-    } else if archive
-        .file_names()
-        .any(|name| name == ".minecraft/manifest.json")
-    {
-        ".minecraft/manifest.json"
-    } else {
-        return Err("ZIP modpack thiáº¿u manifest.json".into());
-    };
-    let mut manifest_entry = archive.by_name(manifest_path).map_err(|e| e.to_string())?;
-    if manifest_entry.size() > 10 * 1024 * 1024 {
-        return Err("manifest.json vÆ°á»£t giá»›i háº¡n kĂch thÆ°á»›c".into());
-    }
-    let mut manifest_text = String::new();
-    manifest_entry
-        .read_to_string(&mut manifest_text)
-        .map_err(|e| {
-            format!("Không đọc/kiểm tra CRC entry {manifest_path} trong ZIP modpack: {e}")
-        })?;
-    drop(manifest_entry);
-    let manifest: Value = serde_json::from_str(&manifest_text)
-        .map_err(|e| format!("manifest.json khĂ´ng há»£p lá»‡: {e}"))?;
-    if manifest
-        .get("minecraft")
-        .and_then(|v| v.get("version"))
-        .and_then(Value::as_str)
-        != Some("1.21.1")
-    {
-        return Err("Modpack khĂ´ng khai bĂ¡o Minecraft 1.21.1".into());
-    }
-    let loader_ok = manifest
-        .get("minecraft")
-        .and_then(|v| v.get("modLoaders"))
-        .and_then(Value::as_array)
-        .is_some_and(|loaders| {
-            loaders.iter().any(|loader| {
-                loader.get("primary").and_then(Value::as_bool) == Some(true)
-                    && loader
-                        .get("id")
-                        .and_then(Value::as_str)
-                        .is_some_and(|id| id.to_ascii_lowercase().starts_with("fabric-0.20.1"))
-            })
-        });
-    if !loader_ok {
-        return Err("Modpack khĂ´ng khai bĂ¡o Fabric Loader 0.20.1 lĂ  loader chĂnh".into());
-    }
-
-    let manifest_files = manifest
-        .get("files")
-        .and_then(Value::as_array)
-        .ok_or("Manifest thiáº¿u danh sĂ¡ch files")?;
-    let mut cf_files = Vec::new();
-    for item in manifest_files
-        .iter()
-        .filter(|item| item.get("required").and_then(Value::as_bool) != Some(false))
-    {
-        let project_id = item
-            .get("projectID")
-            .and_then(Value::as_u64)
-            .filter(|id| *id > 0)
-            .ok_or("Manifest cĂ³ projectID khĂ´ng há»£p lá»‡")?;
-        let file_id = item
-            .get("fileID")
-            .and_then(Value::as_u64)
-            .filter(|id| *id > 0)
-            .ok_or("Manifest cĂ³ fileID khĂ´ng há»£p lá»‡")?;
-        let raw_name = item.get("fileName").and_then(Value::as_str).unwrap_or("");
-        cf_files.push(CfFile {
-            index: cf_files.len(),
-            project_id,
-            file_id,
-            file_name: safe_mod_file_name(raw_name, file_id)?,
-        });
-    }
-    if cf_files.is_empty() {
-        return Err("Modpack khĂ´ng cĂ³ dependency báº¯t buá»™c trong manifest".into());
-    }
-
-    let root_entry = if manifest_path.starts_with(".minecraft/") {
-        ".minecraft"
-    } else {
-        ""
-    };
-    let overrides = manifest
-        .get("overrides")
-        .and_then(Value::as_str)
-        .unwrap_or("overrides");
-    let overrides_path = Path::new(overrides);
-    if overrides.is_empty()
-        || overrides_path.is_absolute()
-        || overrides_path
-            .components()
-            .any(|part| !matches!(part, std::path::Component::Normal(_)))
-    {
-        return Err("TĂªn thÆ° má»¥c overrides khĂ´ng an toĂ n".into());
-    }
-    let overrides_prefix = if root_entry.is_empty() {
-        overrides.to_string()
-    } else {
-        format!("{root_entry}/{overrides}")
-    };
-
-    let stage_dir = cache_dir.join("staging");
-    if stage_dir.exists() {
-        fs::remove_dir_all(&stage_dir).map_err(|e| e.to_string())?;
-    }
-    fs::create_dir_all(&stage_dir).map_err(|e| e.to_string())?;
+    let staging = data.join("modpack-staging").join(asset_id.to_string());
+    let (installed_files, mods_count) =
+        extract_full_instance_zip(&zip_path, &staging, &version, Some(&app))?;
     emit_pack_progress(
-        &app,
-        "modpack-resolve",
-        0,
-        cf_files.len(),
-        format!(
-            "Äang láº¥y link táº£i {} dependency CurseForge...",
-            cf_files.len()
-        ),
-    );
-    let resolved = resolve_mod_downloads(&app, &client, &cf_files)?;
-    emit_pack_progress(
-        &app,
-        "modpack-resolve",
-        cf_files.len(),
-        cf_files.len(),
-        "ÄĂ£ láº¥y Ä‘á»§ link táº£i dependency".into(),
-    );
-    let mut download_tasks = Vec::with_capacity(resolved.len());
-    let mut staged_paths = Vec::new();
-    let mut unique_paths = HashSet::new();
-    for task in resolved {
-        let relative = task.path.to_string_lossy().replace('\\', "/");
-        if !unique_paths.insert(relative.clone()) {
-            return Err(format!("Manifest cĂ³ fileName trĂ¹ng: {relative}"));
-        }
-        staged_paths.push(relative);
-        download_tasks.push(ModDownload {
-            url: task.url,
-            path: stage_dir.join(task.path),
-        });
-    }
-    emit_pack_progress(
-        &app,
-        "modpack-download",
-        0,
-        download_tasks.len(),
-        format!("Äang táº£i {} mod...", download_tasks.len()),
-    );
-    let mod_bytes = download_mod_queue(&app, &client, &download_tasks)?;
-
-    emit_pack_progress(
-        &app,
-        "modpack-extract",
-        0,
-        1,
-        "Äang trĂch xuáº¥t overrides an toĂ n...".into(),
-    );
-    let mut override_paths = collect_overrides(&app, &zip_path, &overrides_prefix, &stage_dir)?;
-    let removed_legacy = remove_legacy_vinamc_artifacts(&stage_dir)?;
-    override_paths.retain(|path| !removed_legacy.contains(path));
-    for path in override_paths {
-        if !unique_paths.insert(path.clone()) {
-            return Err(format!(
-                "Modpack cĂ³ Ä‘Æ°á»ng dáº«n trĂ¹ng giá»¯a mods vĂ  overrides: {path}"
-            ));
-        }
-        staged_paths.push(path);
-    }
-    emit_pack_progress(
-        &app,
-        "modpack-extract",
-        1,
-        1,
-        "ÄĂ£ trĂch xuáº¥t overrides".into(),
-    );
-
-    emit_pack_progress(
-        &app,
+        Some(&app),
         "modpack-apply",
-        0,
-        staged_paths.len(),
-        "Äang xĂ¡c minh vĂ  Ă¡p dá»¥ng modpack; tá»‡p cĂ¡ nhĂ¢n sáº½ khĂ´ng bá»‹ ghi Ä‘Ă¨..."
-            .into(),
+        1,
+        1,
+        "ZIP đã được giải nén và kiểm tra; đang thay thế toàn bộ instance...".into(),
     );
-    let installed_files =
-        apply_managed_files(&app, &instance, &stage_dir, &staged_paths, &version)?;
-    remove_legacy_vinamc_artifacts(&instance)?;
+    install_staged_instance(&staging, &instance, asset_id)?;
+    let _ = fs::remove_file(&zip_path);
     emit_pack_progress(
-        &app,
-        "modpack-apply",
-        installed_files,
-        installed_files,
-        "ÄĂ£ Ă¡p dá»¥ng cĂ¡c tá»‡p modpack an toĂ n".into(),
-    );
-    let (_, verified_files) = verify_with_progress(&instance, Some(&app), "modpack-final-verify")?;
-    if verified_files != installed_files {
-        return Err(format!(
-            "Số tệp xác minh không khớp sau cài đặt: {verified_files}/{installed_files}"
-        ));
-    }
-    let enabled_resource_packs = ensure_all_resource_packs_enabled(&instance)?;
-    let _ = fs::remove_dir_all(&cache_dir);
-    emit_pack_progress(
-        &app,
+        Some(&app),
         "modpack-done",
         1,
         1,
-        format!(
-            "Đã cài modpack {version}: {installed_files} tệp, {} mods, {enabled_resource_packs} resource packs được bật",
-            cf_files.len()
-        ),
+        format!("Đã cài nguyên gói Minecraft {version}: {installed_files} tệp, {mods_count} mod."),
     );
     Ok(ModpackInstallResult {
         version,
         file_name,
         installed_files,
-        mods_count: cf_files.len(),
-        downloaded_bytes: zip_bytes.saturating_add(mod_bytes),
+        mods_count,
+        downloaded_bytes,
     })
-}
-
-fn verify_with_progress(
-    instance: &Path,
-    app: Option<&AppHandle>,
-    phase: &str,
-) -> Result<(String, usize), String> {
-    let root = data_dir()?
-        .join("instances")
-        .canonicalize()
-        .map_err(|e| format!("KhĂ´ng tĂ¬m tháº¥y thÆ° má»¥c instances: {e}"))?;
-    let instance = instance
-        .canonicalize()
-        .map_err(|e| format!("Instance khĂ´ng tá»“n táº¡i: {e}"))?;
-    if !instance.starts_with(&root) {
-        return Err("Instance náº±m ngoĂ i thÆ° má»¥c quáº£n lĂ½ cá»§a launcher".into());
-    }
-    let version_path = instance.join(".cobblemon-smp-pack-version");
-    let version = fs::read_to_string(&version_path)
-        .map_err(|_| {
-            "ChÆ°a cĂ i modpack Cobblemon SMP (thiáº¿u file phiĂªn báº£n Ä‘Ă£ xĂ¡c minh)."
-                .to_string()
-        })?
-        .trim()
-        .to_string();
-    if version.is_empty() {
-        return Err("File phiĂªn báº£n modpack rá»—ng".into());
-    }
-    let manifest_path = instance.join(".cobblemon-smp-managed-files.json");
-    let manifest: Value = serde_json::from_slice(&fs::read(&manifest_path).map_err(|_| {
-        "Thiáº¿u danh sĂ¡ch tá»‡p modpack Ä‘Ă£ xĂ¡c minh; cáº§n cĂ i Ä‘áº·t láº¡i modpack."
-            .to_string()
-    })?)
-    .map_err(|e| format!("Danh sĂ¡ch tá»‡p modpack lá»—i: {e}"))?;
-    let files = manifest
-        .get("files")
-        .and_then(Value::as_object)
-        .ok_or("Danh sĂ¡ch tá»‡p modpack khĂ´ng há»£p lá»‡")?;
-    if files.is_empty() {
-        return Err("Danh sĂ¡ch tá»‡p modpack trá»‘ng; khĂ´ng thá»ƒ xĂ¡c minh bá»™ cĂ i".into());
-    }
-    let total = files
-        .keys()
-        .filter(|path| !is_user_owned_config(path))
-        .count();
-    if let Some(app) = app {
-        emit_pack_progress(
-            app,
-            phase,
-            0,
-            total,
-            format!("Đang xác minh SHA-256 (0/{total})"),
-        );
-    }
-    let mut verified = 0usize;
-    for (relative, expected) in files {
-        if is_user_owned_config(relative) {
-            continue;
-        }
-        verified += 1;
-        let relative_path = safe_pack_path(relative)?;
-        let expected = expected
-            .as_str()
-            .ok_or("SHA-256 trong manifest khĂ´ng há»£p lá»‡")?;
-        if expected.len() != 64 || !expected.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return Err(format!("SHA-256 khĂ´ng há»£p lá»‡: {relative}"));
-        }
-        let mut current = instance.clone();
-        for part in relative_path.components() {
-            current.push(part);
-            if let Ok(meta) = fs::symlink_metadata(&current) {
-                if meta.file_type().is_symlink() {
-                    return Err(format!(
-                        "Tá»« chá»‘i symbolic link trong modpack: {relative}"
-                    ));
-                }
-            }
-        }
-        if !current.is_file() {
-            return Err(format!("Thiáº¿u tá»‡p modpack: {relative}"));
-        }
-        let actual = sha256_file(&current)?;
-        if !actual.eq_ignore_ascii_case(expected) {
-            return Err(format!("Tá»‡p modpack Ä‘Ă£ bá»‹ thay Ä‘á»•i: {relative}"));
-        }
-        if let Some(app) = app {
-            emit_pack_progress(
-                app,
-                phase,
-                verified,
-                total,
-                format!("Đang xác minh SHA-256 ({verified}/{total})"),
-            );
-        }
-    }
-    Ok((version, verified))
 }
 
 #[tauri::command]
@@ -1783,236 +627,176 @@ pub async fn check_and_update_github_modpack(
 #[cfg(test)]
 mod tests {
     use super::{
-        installed_pack_version, nbt_merge_server_lists, nbt_parse_root, nbt_serialize_root,
-        nbt_server_entry, nbt_server_ip, pack_progress_percent, remove_legacy_vinamc_artifacts,
-        safe_pack_path, set_all_resource_packs_enabled, NbtValue,
+        detect_common_root, extract_full_instance_zip, installed_pack_version, progress_percent,
+        safe_archive_path,
     };
+    use std::io::Write;
 
     #[test]
-    fn modpack_update_check_reads_only_the_installed_version_marker() {
-        let dir =
-            std::env::temp_dir().join(format!("cobblemon-pack-version-{}", std::process::id()));
+    fn full_instance_accepts_all_normal_minecraft_paths() {
+        for path in [
+            "mods/example.jar",
+            "config/example.json",
+            "config/iris.properties",
+            "resourcepacks/custom.zip",
+            "shaderpacks/custom.zip",
+            "options.txt",
+            "servers.dat",
+            "saves/world/level.dat",
+            "defaultconfigs/example.json",
+            "kubejs/server_scripts/main.js",
+            "logs/latest.log",
+        ] {
+            assert!(safe_archive_path(path).is_ok(), "path was filtered: {path}");
+        }
+    }
+
+    #[test]
+    fn rejects_zip_slip_and_windows_special_paths() {
+        for path in [
+            "../outside.txt",
+            "mods/../../outside.jar",
+            "/absolute/file",
+            "C:/Windows/file",
+            "mods/CON.jar",
+            "mods/bad?.jar",
+        ] {
+            assert!(
+                safe_archive_path(path).is_err(),
+                "unsafe path accepted: {path}"
+            );
+        }
+    }
+
+    #[test]
+    fn strips_only_a_single_wrapper_directory() {
+        let names = vec![
+            "minecraft/mods/a.jar".into(),
+            "minecraft/config/a.json".into(),
+            "minecraft/options.txt".into(),
+        ];
+        assert_eq!(detect_common_root(&names).as_deref(), Some("minecraft"));
+        let root_names = vec![
+            "mods/a.jar".into(),
+            "config/a.json".into(),
+            "options.txt".into(),
+        ];
+        assert_eq!(detect_common_root(&root_names), None);
+        let unrelated = vec!["mods/a.jar".into(), "mods/b.jar".into()];
+        assert_eq!(detect_common_root(&unrelated), None);
+    }
+
+    #[test]
+    fn reads_installed_version_marker() {
+        let dir = std::env::temp_dir().join(format!(
+            "cobblemon-full-pack-version-{}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(installed_pack_version(&dir), None);
-        std::fs::write(dir.join(".cobblemon-smp-pack-version"), "modpack-v7.0.4\n").unwrap();
+        std::fs::write(dir.join(".cobblemon-smp-pack-version"), "modpack-v7.0.6\n").unwrap();
         assert_eq!(
             installed_pack_version(&dir).as_deref(),
-            Some("modpack-v7.0.4")
+            Some("modpack-v7.0.6")
         );
-        std::fs::write(dir.join(".cobblemon-smp-pack-version"), "  \n").unwrap();
-        assert_eq!(installed_pack_version(&dir), None);
         std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
-    fn removes_old_coin_ui_and_disabled_cobbleauction_but_preserves_premium_key_assets() {
-        let dir =
-            std::env::temp_dir().join(format!("cobblemon-legacy-cleanup-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let mods = dir.join("mods");
-        let packs = dir.join("resourcepacks");
-        let favorites = dir.join("config/roughlyenoughitems/favorites.json5");
-        std::fs::create_dir_all(&mods).unwrap();
-        std::fs::create_dir_all(&packs).unwrap();
-        std::fs::create_dir_all(favorites.parent().unwrap()).unwrap();
-        for name in [
-            "vinamc-coin-gui-1.0.0.jar",
-            "vinamc-coin-ui-1.0.0.jar",
-            "cobbleauction-1.0.0.jar",
+    fn extracts_every_minecraft_file_without_overrides_or_path_allowlists() {
+        let root =
+            std::env::temp_dir().join(format!("cobblemon-full-zip-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let zip_path = root.join("full.zip");
+        let staging = root.join("staging");
+        std::fs::create_dir_all(&root).unwrap();
+        let file = std::fs::File::create(&zip_path).unwrap();
+        let mut zip = zip::ZipWriter::new(file);
+        let options = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Stored);
+        for (name, bytes) in [
+            ("minecraft/mods/example.jar", b"mod bytes".as_slice()),
+            (
+                "minecraft/config/iris.properties",
+                b"iris custom settings".as_slice(),
+            ),
+            (
+                "minecraft/options.txt",
+                b"resourcePacks:[\\\"file/custom.zip\\\"]".as_slice(),
+            ),
+            ("minecraft/servers.dat", b"server list bytes".as_slice()),
+            (
+                "minecraft/resourcepacks/custom.zip",
+                b"resource pack bytes".as_slice(),
+            ),
+            (
+                "minecraft/shaderpacks/custom.zip",
+                b"shader pack bytes".as_slice(),
+            ),
+            ("minecraft/saves/world/level.dat", b"world bytes".as_slice()),
+            (
+                "minecraft/extra-folder/custom.bin",
+                b"unlisted folder bytes".as_slice(),
+            ),
         ] {
-            std::fs::write(mods.join(name), b"legacy mod").unwrap();
+            zip.start_file(name, options).unwrap();
+            zip.write_all(bytes).unwrap();
         }
-        std::fs::write(
-            mods.join("vinamc-premium-keys-client-0.1.0.jar"),
-            b"required premium key assets",
-        )
-        .unwrap();
-        std::fs::write(packs.join("VinaMC-Premium-Keys-1.21.1.zip"), b"legacy pack").unwrap();
-        std::fs::write(
-            dir.join("options.txt"),
-            "resourcePacks:[\"vanilla\",\"file/VinaMC-Premium-Keys-1.21.1.zip\",\"file/keep.zip\"]\n",
-        ).unwrap();
-        std::fs::write(
-            &favorites,
-            "{\n  \"favorites\": [\n    \"minecraft:iron_ore\",\n    \"vinamc:basic_crate_key\"\n  ]\n}\n",
-        ).unwrap();
+        zip.finish().unwrap();
 
-        let removed = remove_legacy_vinamc_artifacts(&dir).unwrap();
-        assert_eq!(removed.len(), 3);
-        assert!(!mods.join("vinamc-coin-gui-1.0.0.jar").exists());
-        assert!(!mods.join("vinamc-coin-ui-1.0.0.jar").exists());
-        assert!(!mods.join("cobbleauction-1.0.0.jar").exists());
-        assert!(mods.join("vinamc-premium-keys-client-0.1.0.jar").exists());
-        assert!(packs.join("VinaMC-Premium-Keys-1.21.1.zip").exists());
-        let options = std::fs::read_to_string(dir.join("options.txt")).unwrap();
-        assert!(options.contains("file/Cobblemon-SMP-Premium-Keys-1.21.1.zip"));
-        assert!(!options.contains("file/VinaMC-Premium-Keys-1.21.1.zip"));
-        assert!(options.contains("file/keep.zip"));
-        let favorites_text = std::fs::read_to_string(&favorites).unwrap();
-        assert!(!favorites_text.contains("vinamc:"));
-        assert!(favorites_text.contains("minecraft:iron_ore"));
-        serde_json::from_str::<serde_json::Value>(&favorites_text).unwrap();
-        std::fs::remove_dir_all(dir).unwrap();
-    }
-
-    #[test]
-    fn preserves_user_owned_iris_configuration() {
-        assert!(super::is_user_owned_config("config/iris.properties"));
-        assert!(super::is_user_owned_config("CONFIG/IRIS.PROPERTIES"));
-        assert!(!super::is_user_owned_config("config/sodium-options.json"));
-        assert!(!super::is_user_owned_config("config/iris.properties.bak"));
-    }
-
-    #[test]
-    fn allows_managed_modpack_roots() {
-        assert!(safe_pack_path("mods/example.jar").is_ok());
-        assert!(safe_pack_path("config/example.json").is_ok());
-    }
-
-    #[test]
-    fn rejects_paths_outside_managed_roots() {
-        assert!(safe_pack_path("options.txt").is_ok());
-        assert!(safe_pack_path("servers.dat").is_ok());
-        assert!(safe_pack_path("saves/world/level.dat").is_err());
-        assert!(safe_pack_path("mods/../../outside.jar").is_err());
-    }
-
-    #[test]
-    fn replaces_old_cobblemon_ips_and_preserves_personal_servers() {
-        let mut root = NbtValue::Compound(vec![(
-            "servers".into(),
-            NbtValue::List(
-                10,
-                vec![
-                    nbt_server_entry("Personal", "play.example.org"),
-                    nbt_server_entry("Old primary", "mineclubvn.com"),
-                    nbt_server_entry("Fallback", "r9-2.ivnbyte.com:23043"),
-                ],
+        let (installed, mods) =
+            extract_full_instance_zip(&zip_path, &staging, "modpack-v7.0.6", None).unwrap();
+        assert_eq!(installed, 8);
+        assert_eq!(mods, 1);
+        for (relative, expected) in [
+            ("mods/example.jar", b"mod bytes".as_slice()),
+            ("config/iris.properties", b"iris custom settings".as_slice()),
+            (
+                "options.txt",
+                b"resourcePacks:[\\\"file/custom.zip\\\"]".as_slice(),
             ),
-        )]);
-        nbt_merge_server_lists(&mut root, None).unwrap();
-        let NbtValue::Compound(fields) = &root else {
-            panic!("root compound")
-        };
-        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers")
-        else {
-            panic!("servers list")
-        };
-        assert_eq!(servers.len(), 2);
-        assert!(servers
-            .iter()
-            .any(|v| nbt_server_ip(v) == Some("play.example.org")));
-        assert!(servers
-            .iter()
-            .any(|v| nbt_server_ip(v) == Some("play.mineclubvn.com")));
-        assert!(!servers
-            .iter()
-            .any(|v| nbt_server_ip(v) == Some("mineclubvn.com")));
-        assert!(!servers
-            .iter()
-            .any(|v| nbt_server_ip(v) == Some("r9-2.ivnbyte.com:23043")));
-    }
-
-    #[test]
-    fn nbt_servers_list_round_trips() {
-        let root = NbtValue::Compound(vec![(
-            "servers".into(),
-            NbtValue::List(
-                10,
-                vec![nbt_server_entry("Cobblemon SMP", "play.mineclubvn.com")],
+            ("servers.dat", b"server list bytes".as_slice()),
+            (
+                "resourcepacks/custom.zip",
+                b"resource pack bytes".as_slice(),
             ),
-        )]);
-        let bytes = nbt_serialize_root("", &root).unwrap();
-        let (_, parsed) = nbt_parse_root(&bytes).unwrap();
-        let NbtValue::Compound(fields) = parsed else {
-            panic!("root compound")
-        };
-        let Some((_, NbtValue::List(10, servers))) = fields.iter().find(|(k, _)| k == "servers")
-        else {
-            panic!("servers list")
-        };
-        assert_eq!(servers.len(), 1);
-        assert_eq!(nbt_server_ip(&servers[0]), Some("play.mineclubvn.com"));
+            ("shaderpacks/custom.zip", b"shader pack bytes".as_slice()),
+            ("saves/world/level.dat", b"world bytes".as_slice()),
+            (
+                "extra-folder/custom.bin",
+                b"unlisted folder bytes".as_slice(),
+            ),
+        ] {
+            assert_eq!(
+                std::fs::read(staging.join(relative)).unwrap(),
+                expected,
+                "lost {relative}"
+            );
+        }
+        assert_eq!(
+            installed_pack_version(&staging).as_deref(),
+            Some("modpack-v7.0.6")
+        );
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
-    fn enables_all_resource_packs_and_preserves_other_options() {
-        let options = "sound:1.0\nresourcePacks:[\"vanilla\",\"file/old.zip\"]\nincompatibleResourcePacks:[\"file/new.zip\"]\ngamma:1.0\n";
-        let packs = vec![
-            "vanilla".to_string(),
-            "file/new.zip".to_string(),
-            "file/old.zip".to_string(),
-        ];
-        let updated = set_all_resource_packs_enabled(options, &packs).unwrap();
-        assert!(updated.contains("resourcePacks:[\"vanilla\",\"file/new.zip\",\"file/old.zip\"]"));
-        assert!(updated.contains("incompatibleResourcePacks:[]"));
-        assert!(updated.contains("sound:1.0"));
-        assert!(updated.contains("gamma:1.0"));
-    }
-
-    #[test]
-    fn adds_resource_pack_options_when_missing() {
-        let updated =
-            set_all_resource_packs_enabled("sound:1.0", &["vanilla".to_string()]).unwrap();
-        assert!(updated.contains("resourcePacks:[\"vanilla\"]"));
-        assert!(updated.contains("incompatibleResourcePacks:[]"));
-    }
-
-    #[test]
-    fn modpack_progress_is_continuous_across_stage_boundaries() {
-        let existing_pack = [
-            ("modpack-check", 0, 1),
-            ("modpack-verify", 0, 100),
-            ("modpack-verify", 100, 100),
-            ("modpack-done", 1, 1),
-        ];
-        let fresh_install = [
+    fn full_zip_progress_is_monotonic() {
+        let points = [
             ("modpack-check", 0, 1),
             ("modpack-zip-download", 0, 100),
             ("modpack-zip-download", 100, 100),
-            ("modpack-resolve", 0, 100),
-            ("modpack-resolve", 100, 100),
-            ("modpack-download", 0, 100),
-            ("modpack-download", 100, 100),
             ("modpack-extract", 0, 100),
             ("modpack-extract", 100, 100),
-            ("modpack-apply", 0, 100),
-            ("modpack-apply", 100, 100),
-            ("modpack-final-verify", 0, 100),
-            ("modpack-final-verify", 100, 100),
+            ("modpack-apply", 1, 1),
             ("modpack-done", 1, 1),
         ];
-        let incremental_update = [
-            ("modpack-check", 0, 1),
-            ("modpack-delta-index", 0, 1),
-            ("modpack-delta-index", 1, 1),
-            ("modpack-resolve", 0, 100),
-            ("modpack-resolve", 100, 100),
-            ("modpack-download", 0, 100),
-            ("modpack-download", 100, 100),
-            ("modpack-delta-download", 0, 100),
-            ("modpack-delta-download", 100, 100),
-            ("modpack-apply", 0, 100),
-            ("modpack-apply", 100, 100),
-            ("modpack-final-verify", 0, 100),
-            ("modpack-final-verify", 100, 100),
-            ("modpack-done", 1, 1),
-        ];
-        for checkpoints in [
-            &existing_pack[..],
-            &fresh_install[..],
-            &incremental_update[..],
-        ] {
-            let values: Vec<u64> = checkpoints
-                .iter()
-                .map(|(phase, done, total)| pack_progress_percent(phase, *done, *total))
-                .collect();
-            assert!(
-                values.windows(2).all(|pair| pair[0] <= pair[1]),
-                "progress moved backwards: {values:?}"
-            );
-            assert_eq!(values.last(), Some(&100));
-        }
+        let values: Vec<u64> = points
+            .iter()
+            .map(|(phase, done, total)| progress_percent(phase, *done, *total))
+            .collect();
+        assert!(values.windows(2).all(|pair| pair[0] <= pair[1]));
+        assert_eq!(values.last(), Some(&100));
     }
 }
