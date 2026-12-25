@@ -107,8 +107,9 @@ Do not remove Electron dependencies, electron/, or the Electron build pipeline u
 The CurseForge manifest/overrides importer and incremental managed-file updater
 described in the historical migration notes below have been retired. The
 current implementation selects a `CobblemonSMP-Full-X.Y.Z.zip` GitHub Release,
-verifies its published size and SHA-256, extracts every regular instance file
-to staging, and replaces the whole `instances/cobblemon-smp` directory. It no
+deletes the old `instances/cobblemon-smp` directory when a newer release is
+detected, verifies the downloaded ZIP's published size and SHA-256, extracts
+every regular instance file to staging, and installs the complete instance. It no
 longer resolves CurseForge dependencies, filters override roots, merges
 `servers.dat`, preserves an old `options.txt`, or checks per-file managed
 hashes. See [GITHUB_MODPACK_RELEASES.md](GITHUB_MODPACK_RELEASES.md) for the

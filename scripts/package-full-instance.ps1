@@ -1,6 +1,6 @@
 param(
     [string]$InstancePath = (Join-Path $env:APPDATA '.CobblemonSMPLauncher\instances\cobblemon-smp'),
-    [string]$OutputZipPath = (Join-Path $env:LOCALAPPDATA 'Temp\cobblemon-full\CobblemonSMP-Full-7.0.6.zip'),
+    [string]$OutputZipPath = '',
     [string]$Version = '7.0.6'
 )
 
@@ -14,9 +14,15 @@ if (-not (Test-Path -LiteralPath $InstancePath -PathType Container)) {
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Version must be numeric SemVer.' }
 
 $root = (Resolve-Path -LiteralPath $InstancePath).Path.TrimEnd('\')
+if ([string]::IsNullOrWhiteSpace($OutputZipPath)) {
+    $OutputZipPath = Join-Path $env:LOCALAPPDATA "Temp\cobblemon-full\CobblemonSMP-Full-$Version.zip"
+}
 $output = [IO.Path]::GetFullPath($OutputZipPath)
 if ($output.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) {
     throw 'Output ZIP must be outside the source instance folder.'
+}
+if ([IO.Path]::GetFileName($output) -ne "CobblemonSMP-Full-$Version.zip") {
+    throw "Output ZIP filename must be CobblemonSMP-Full-$Version.zip."
 }
 
 $files = @(Get-ChildItem -LiteralPath $root -File -Recurse -Force -ErrorAction Stop | Where-Object {

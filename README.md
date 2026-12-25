@@ -48,7 +48,7 @@ npm run electron:build
 
 ## Cấu trúc phân phối modpack
 
-Launcher kiểm tra GitHub Releases khi mở trang chính. Khi có bản mới, launcher tải một ZIP chứa toàn bộ Minecraft instance, xác minh kích thước và SHA-256, giải nén mọi tệp vào thư mục staging rồi thay thế nguyên instance. Không còn import CurseForge manifest, `overrides`, tải dependency riêng, lọc thư mục cho phép, đồng bộ delta hay bảo toàn tệp cũ. `options.txt`, `servers.dat`, cấu hình Iris, resource pack, shader pack và các thư mục khác được chép nguyên trạng từ ZIP.
+Launcher kiểm tra GitHub Releases khi mở trang chính. Khi có bản mới, launcher xóa toàn bộ Minecraft instance cũ trước, tải một ZIP chứa toàn bộ instance, xác minh kích thước và SHA-256, rồi giải nén mọi tệp vào thư mục staging để cài đặt. Không còn import CurseForge manifest, `overrides`, tải dependency riêng, lọc thư mục cho phép, đồng bộ delta hay bảo toàn tệp cũ. `options.txt`, `servers.dat`, cấu hình Iris, resource pack, shader pack và các thư mục khác được chép nguyên trạng từ ZIP.
 
 Release ZIP đầy đủ phải có tên `CobblemonSMP-Full-X.Y.Z.zip` và được đính kèm trong GitHub Release đã publish. Dùng `scripts/package-full-instance.ps1` để đóng gói nội dung của `C:\Users\admin\AppData\Roaming\.CobblemonSMPLauncher\instances\cobblemon-smp`, sau đó dùng `scripts/publish-modpack-release.ps1` để tải lên GitHub. Script đóng gói bỏ cache nội bộ và marker của launcher, kiểm tra `mods/*.jar`, `options.txt`, `servers.dat`, đọc lại mọi entry để xác minh CRC và từ chối các tệp có khả năng chứa thông tin đăng nhập.
 

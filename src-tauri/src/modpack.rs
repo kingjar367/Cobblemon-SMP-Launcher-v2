@@ -45,7 +45,7 @@ fn installed_pack_version(instance: &Path) -> Option<String> {
 fn github_client() -> Result<Client, String> {
     Client::builder()
         .connect_timeout(Duration::from_secs(20))
-        .timeout(Duration::from_secs(600))
+        .timeout(Duration::from_secs(60 * 60))
         .user_agent("Cobblemon-SMP-Launcher")
         .build()
         .map_err(|error| error.to_string())
@@ -281,7 +281,7 @@ fn extract_full_instance_zip(
         let raw_name = entry.name().to_string();
         let path = safe_archive_path(&raw_name)?;
         let normalized = path.to_string_lossy().replace('\\', "/");
-        if !seen.insert(normalized.to_ascii_lowercase()) {
+        if !seen.insert(normalized.to_lowercase()) {
             return Err(format!(
                 "ZIP có hai tệp trùng đường dẫn trên Windows: {normalized}"
             ));
@@ -319,14 +319,12 @@ fn extract_full_instance_zip(
         let path = safe_archive_path(relative)?;
         let text = path.to_string_lossy().replace('\\', "/");
         if text
-            .to_ascii_lowercase()
+            .to_lowercase()
             .starts_with(".cobblemon-smp-modpack-cache/")
         {
             return Err("ZIP không được chứa cache nội bộ của launcher; hãy đóng gói thư mục instance, không đóng gói cache.".into());
         }
-        if text.to_ascii_lowercase().starts_with("mods/")
-            && text.to_ascii_lowercase().ends_with(".jar")
-        {
+        if text.to_lowercase().starts_with("mods/") && text.to_lowercase().ends_with(".jar") {
             mods_count += 1;
         }
         final_paths.push(path);
@@ -395,31 +393,13 @@ fn extract_full_instance_zip(
     Ok((installed, mods_count))
 }
 
-fn install_staged_instance(staging: &Path, instance: &Path, asset_id: u64) -> Result<(), String> {
-    let old_instance = instance.with_file_name(format!("cobblemon-smp-old-{asset_id}"));
-    if old_instance.exists() {
-        fs::remove_dir_all(&old_instance)
-            .map_err(|error| format!("Không dọn được instance tạm cũ: {error}"))?;
+fn install_staged_instance(staging: &Path, instance: &Path) -> Result<(), String> {
+    if instance.exists() {
+        fs::remove_dir_all(instance)
+            .map_err(|error| format!("Không thể xóa instance cũ trước khi cài đặt: {error}"))?;
     }
-    let had_instance = instance.exists();
-    if had_instance {
-        fs::rename(instance, &old_instance)
-            .map_err(|error| format!("Không thể thay thế instance cũ: {error}"))?;
-    }
-    if let Err(error) = fs::rename(staging, instance) {
-        if had_instance {
-            let _ = fs::rename(&old_instance, instance);
-        }
-        return Err(format!(
-            "Không thể đưa instance mới vào vị trí cài đặt: {error}"
-        ));
-    }
-    if had_instance {
-        fs::remove_dir_all(old_instance).map_err(|error| {
-            format!("Đã cài instance mới nhưng không dọn được thư mục instance cũ: {error}")
-        })?;
-    }
-    Ok(())
+    fs::rename(staging, instance)
+        .map_err(|error| format!("Không thể đưa instance mới vào vị trí cài đặt: {error}"))
 }
 
 fn check_and_update_github_modpack_blocking(
@@ -572,6 +552,15 @@ fn check_and_update_github_modpack_blocking(
         });
     }
 
+    // User policy: every newer pack starts from a completely empty instance.
+    // Do not retain old mods, configs, options, servers, saves or player files.
+    if instance.exists() {
+        fs::remove_dir_all(&instance)
+            .map_err(|error| format!("Không thể xóa toàn bộ instance modpack cũ: {error}"))?;
+    }
+    fs::create_dir_all(&instance)
+        .map_err(|error| format!("Không thể tạo lại thư mục instance trống: {error}"))?;
+
     let download_dir = data.join("modpack-downloads");
     fs::create_dir_all(&download_dir).map_err(|error| error.to_string())?;
     let zip_path = download_dir.join(format!("{asset_id}.zip"));
@@ -594,7 +583,7 @@ fn check_and_update_github_modpack_blocking(
         1,
         "ZIP đã được giải nén và kiểm tra; đang thay thế toàn bộ instance...".into(),
     );
-    install_staged_instance(&staging, &instance, asset_id)?;
+    install_staged_instance(&staging, &instance)?;
     let _ = fs::remove_file(&zip_path);
     emit_pack_progress(
         Some(&app),
@@ -627,8 +616,8 @@ pub async fn check_and_update_github_modpack(
 #[cfg(test)]
 mod tests {
     use super::{
-        detect_common_root, extract_full_instance_zip, installed_pack_version, progress_percent,
-        safe_archive_path,
+        detect_common_root, extract_full_instance_zip, install_staged_instance,
+        installed_pack_version, progress_percent, safe_archive_path,
     };
     use std::io::Write;
 
@@ -777,6 +766,28 @@ mod tests {
         assert_eq!(
             installed_pack_version(&staging).as_deref(),
             Some("modpack-v7.0.6")
+        );
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn replacing_an_instance_removes_all_old_files() {
+        let root =
+            std::env::temp_dir().join(format!("cobblemon-instance-replace-{}", std::process::id()));
+        let instance = root.join("instances/cobblemon-smp");
+        let staging = root.join("staging/new-instance");
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&instance).unwrap();
+        std::fs::create_dir_all(&staging).unwrap();
+        std::fs::write(instance.join("old-player-file.txt"), b"must be deleted").unwrap();
+        std::fs::write(staging.join("new-modpack-file.txt"), b"new archive payload").unwrap();
+
+        install_staged_instance(&staging, &instance).unwrap();
+
+        assert!(!instance.join("old-player-file.txt").exists());
+        assert_eq!(
+            std::fs::read(instance.join("new-modpack-file.txt")).unwrap(),
+            b"new archive payload"
         );
         std::fs::remove_dir_all(root).unwrap();
     }

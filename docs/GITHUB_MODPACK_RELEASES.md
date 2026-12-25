@@ -38,9 +38,11 @@ CurseForge export.
 - The launcher compares only the installed release tag marker with the newest
   eligible GitHub release. If the tag is unchanged, it does not scan or sync
   individual files.
-- On a new tag, it downloads and verifies the entire ZIP first, extracts all
-  files into a staging directory, then replaces the complete
-  `instances/cobblemon-smp` directory.
+- On a new tag, it deletes the complete `instances/cobblemon-smp` directory
+  first, then downloads and verifies the entire ZIP and extracts all files
+  through a staging directory. If download or extraction fails, the old
+  instance is not restored; the missing version marker makes the launcher
+  retry on the next startup.
 - Existing `options.txt`, `servers.dat`, mods, configs and user-added files are
   not merged or preserved across an update; the published ZIP is authoritative.
 - ZIP paths are checked against traversal, Windows-invalid names and symlinks.
