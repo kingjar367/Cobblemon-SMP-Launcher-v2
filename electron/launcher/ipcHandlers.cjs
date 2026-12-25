@@ -55,7 +55,7 @@ const { ensureJava }          = require('./java/javaManager.cjs')
 const { downloadAssets }      = require('./vanilla/assetManager.cjs')
 const { setupForge }          = require('./forge/forgeLoader.cjs')
 const { setupFabric }         = require('./fabric/fabricLoader.cjs')
-const { updateOptionsBackup, optionsBackupInfo } = require('./dataSync.cjs')
+const { updateOptionsBackup, optionsBackupInfo } = require('./optionsBackup.cjs')
 const { launchGame }          = require('./vanilla/gameRunner.cjs')
 const { startPlaytimeTracker, getProfileStats, getProfileAnalytics } = require('./statsTracker.cjs')
 const { normalizeSingleFabricProfile, FIXED_LOADER } = require('../profileManager.cjs')
@@ -623,7 +623,7 @@ function registerLauncherHandlers(getTrustedWindow) {
     return { ready: fs.existsSync(marker) && fs.existsSync(clientJar) }
   })
 
-  ipcMain.handle('dataSync:optionsBackupInfo', async (e) => {
+  ipcMain.handle('optionsBackup:info', async (e) => {
     if (!getTrustedWindow(e)) return { error: 'Unauthorized' }
     const profiles = readProfiles().profiles
     const profile = profiles[0]
@@ -631,7 +631,7 @@ function registerLauncherHandlers(getTrustedWindow) {
     return { ok: true, ...optionsBackupInfo(profile.instancePath) }
   })
 
-  ipcMain.handle('dataSync:optionsBackup', async (e) => {
+  ipcMain.handle('optionsBackup:save', async (e) => {
     if (!getTrustedWindow(e)) return { error: 'Unauthorized' }
     const profiles = readProfiles().profiles
     const profile = profiles[0]
@@ -639,12 +639,6 @@ function registerLauncherHandlers(getTrustedWindow) {
     const res = updateOptionsBackup(profile.instancePath)
     if (!res.ok) return res
     return { ok: true, message: 'Đã cập nhật bản sao lưu options.txt từ cài đặt hiện tại' }
-  })
-
-  ipcMain.handle('dataSync:repair', async (e) => {
-    const win = getTrustedWindow(e)
-    if (!win) return { error: 'Unauthorized' }
-    return { ok: false, disabled: true, error: 'Tính năng sửa chữa dữ liệu cũ đã tắt để bảo vệ mod và dữ liệu người chơi.' }
   })
 
   ipcMain.handle('data:control', (e, { op, action }) => {

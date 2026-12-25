@@ -102,7 +102,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
   const [predownload, setPredownload] = useState(null)
   const [preDl, setPreDl] = useState(null)
   const [modpackUpdate, setModpackUpdate] = useState(null)
-  const [repair, setRepair] = useState(null)
   const modpackCheckStarted = useRef(false)
   const [modpackCheckComplete, setModpackCheckComplete] = useState(!isTauri)
   const preDlStarted = useRef(false)
@@ -204,23 +203,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     })
   }, [])
 
-  useEffect(() => {
-    if (!isElectron || !window.electronAPI.onRepairProgress) return
-    return window.electronAPI.onRepairProgress(data => {
-      if (data.phase === 'paused') setPausedOp('repair')
-      else if (data.phase === 'cancelled') setPausedOp(null)
-      setRepair(prev => ({ ...(prev || {}), active: true, closing: false, ...data }))
-      if (data.phase === 'done') {
-        setTimeout(() => {
-          setRepair(prev => prev ? { ...prev, closing: true } : prev)
-          setTimeout(() => setRepair(prev => prev ? { ...prev, active: false, closing: false } : prev), 450)
-        }, 2500)
-      }
-    })
-  }, [])
-
-  
-  
   const checkModpackUpdates = useCallback(async () => {
     if (!isTauri) return
     const instancePath = profiles[0]?.instancePath
@@ -395,7 +377,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     handleLaunch(undefined, undefined, undefined, name, serverStatus?.server?.ip || 'play.mineclubvn.com', accId)
   }
 
-  const busyDownloading = (preDl?.active && !preDl.closing) || (modpackUpdate?.active && !modpackUpdate.closing) || (repair?.active && !repair.closing) || checkingUpdates
+  const busyDownloading = (preDl?.active && !preDl.closing) || (modpackUpdate?.active && !modpackUpdate.closing) || checkingUpdates
 
   
   const preDlPhases = preDl?.phases ? Object.values(preDl.phases) : []
@@ -404,9 +386,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     : (preDl?.percent || 0)
   const overallPct = modpackUpdate?.active && !modpackUpdate.closing
     ? (modpackUpdate.percent || 0)
-    : (repair?.active && !repair.closing
-        ? (repair.percent || 0)
-        : (preDl?.active && !preDl.closing ? preDlTotal : 0))
+    : (preDl?.active && !preDl.closing ? preDlTotal : 0)
   const busyStartRef = useRef(null)
   const [pausedOp, setPausedOp] = useState(null)
   const [dlError, setDlError] = useState(null)
@@ -423,7 +403,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
 
   const activeOp = pausedOp
     || (modpackUpdate?.active && !modpackUpdate.closing ? 'modpackUpdate' : null)
-    || (repair?.active && !repair.closing ? 'repair' : null)
     || (preDl?.active && !preDl.closing ? 'preDl' : null)
   const isPaused = pausedOp && busyDownloading
   const isPausedAny = pausedOp != null
@@ -432,20 +411,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     setSuccessToast(msg)
     clearTimeout(showSuccessToast._t)
     showSuccessToast._t = setTimeout(() => setSuccessToast(null), 3000)
-  }
-
-  async function startRepair() {
-    if (!isElectron || !window.electronAPI.runRepairDataSync) return
-    if (busyDownloading) return
-    setProfileSettingsOpen(false)
-    setRepair({ active: true, closing: false, phase: 'clean', item: 'Dọn dữ liệu cũ', percent: 0, log: 'Đang xóa dữ liệu cũ...' })
-    const res = await window.electronAPI.runRepairDataSync().catch(() => null)
-    if (res && res.ok === false) {
-      if (res.paused || res.cancelled) return
-      setDlError({ type: 'repair', message: res.error || 'Lỗi sửa chữa profile', stack: res.stack })
-      return
-    }
-    if (res?.ok) showSuccessToast('Đã sửa chữa profile thành công')
   }
 
   function togglePause() {
@@ -521,9 +486,7 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     ? { kind: 'preDl', title: preDl.phase === 'done' ? 'Hoàn tất tải tài nguyên' : 'Đang tải tài nguyên', log: preDl.log, item: preDl.item, percent: preDl.percent, eta: preDl.eta }
     : modpackUpdate?.active
       ? { kind: 'modpackUpdate', title: modpackUpdate.phase === 'done' ? 'Kiểm tra modpack hoàn tất' : 'Kiểm tra/cập nhật modpack Cobblemon SMP', log: modpackUpdate.log, detail: modpackUpdate.detail, item: modpackUpdate.item, percent: modpackUpdate.percent, downloaded: modpackUpdate.downloaded, total: modpackUpdate.total, speed: modpackUpdate.speed, phase: modpackUpdate.phase, doneFiles: modpackUpdate.doneFiles, totalFiles: modpackUpdate.totalFiles }
-      : repair?.active
-        ? { kind: 'repair', title: repair.phase === 'done' ? 'Sửa chữa hoàn tất' : 'Đang sửa chữa profile', log: repair.log, item: repair.item, percent: repair.percent, downloaded: repair.downloaded, total: repair.total, speed: repair.speed, phase: repair.phase }
-        : null
+      : null
 
   function cancelTaskStatus() {
     if (!taskStatus) return
@@ -531,7 +494,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
     setPausedOp(null)
     if (taskStatus.kind === 'preDl') setPreDl(prev => prev ? { ...prev, active: false } : prev)
     if (taskStatus.kind === 'modpackUpdate') setModpackUpdate(prev => prev ? { ...prev, active: false } : prev)
-    if (taskStatus.kind === 'repair') setRepair(prev => prev ? { ...prev, active: false } : prev)
   }
 
   return (
@@ -934,67 +896,13 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               </div>
               {modpackUpdate.downloaded != null && (
                 <p className="text-[11px] font-medium text-white/80 mt-1.5 font-mono">
-                  Đã tải: {fmtBytes(modpackUpdate.downloaded)} / {fmtBytes(modpackUpdate.total)} {modpackUpdate.done != null && modpackUpdate.total != null && modpackUpdate.phase === 'sync' ? `(${modpackUpdate.done}/${modpackUpdate.total} files)` : ''}
+                  Đã tải: {fmtBytes(modpackUpdate.downloaded)} / {fmtBytes(modpackUpdate.total)}
                   {modpackUpdate.speed != null && modpackUpdate.speed > 0 && modpackUpdate.phase === 'download' && (
                     <span className="text-emerald-300"> · {fmtSpeed(modpackUpdate.speed)}/s</span>
                   )}
                 </p>
               )}
               </>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {repair?.active && (
-        <div className={`hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] w-[380px] max-w-[80vw] ${repair.closing ? 'preDl-down' : 'preDl-modal'}`}>
-          <div className="rounded-2xl bg-[#111a18] border border-white/10 p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <svg className={`animate-spin w-3.5 h-3.5 ${repair.phase === 'done' ? 'text-green-400' : 'text-red-400'}`} viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
-                </svg>
-                <span className="text-xs font-bold text-white">
-                  {repair.phase === 'done' ? 'Sửa chữa hoàn tất' : 'Đang sửa chữa profile'}
-                </span>
-              </div>
-              <button
-                onClick={() => { window.electronAPI.dataControl?.({ op: 'repair', action: 'cancel' }); setPausedOp(null); setRepair(prev => prev ? { ...prev, active: false } : prev) }}
-                className="w-6 h-6 rounded-md bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all"
-                data-tip="Đóng"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
-                  <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                </svg>
-              </button>
-            </div>
-
-            <p className="text-[12px] font-semibold text-white mt-2 leading-relaxed break-words max-h-[60px] overflow-hidden">{repair.log}</p>
-
-            <div className="mt-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className={`font-bold ${repair.phase === 'done' ? 'text-emerald-300' : 'text-white'}`}>
-                  {repair.item || '...'}
-                </span>
-                <span className="text-white/80 font-mono font-semibold">{Math.round(repair.percent || 0)}%</span>
-              </div>
-              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
-                <div className="h-full rounded-full transition-all duration-300 relative overflow-hidden"
-                  style={{ width: `${Math.max(0, Math.min(100, repair.percent || 0))}%`, background: repair.phase === 'done' ? '#34d399' : '#f87171' }}>
-                  {repair.phase !== 'done' && repair.phase !== 'paused' && (
-                    <span className="progress-shine absolute inset-0" />
-                  )}
-                </div>
-              </div>
-              {repair.downloaded != null && (
-                <p className="text-[11px] font-medium text-white/80 mt-1.5 font-mono">
-                  Đã tải: {fmtBytes(repair.downloaded)} / {fmtBytes(repair.total)}
-                  {repair.speed != null && repair.speed > 0 && repair.phase === 'download' && (
-                    <span className="text-emerald-300"> · {fmtSpeed(repair.speed)}/s</span>
-                  )}
-                </p>
               )}
             </div>
           </div>
@@ -1016,8 +924,6 @@ export default function HomePage({ launchState, launchError, onLaunch, instances
               accountId={accountId}
               onClose={() => setProfileSettingsOpen(false)}
               onProfileUpdated={handleProfileUpdated}
-              onRepair={startRepair}
-              repairing={repair?.active && !repair.closing}
             />
           </GamingModalWrapper>
         </div>

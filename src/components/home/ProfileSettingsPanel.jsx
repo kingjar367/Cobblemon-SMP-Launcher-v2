@@ -49,7 +49,7 @@ import GeneralTab from './tab/GeneralTab'
 import { useLang } from '../../i18n/LangProvider'
 import { useModalClose } from '../ui/GamingModalWrapper'
 
-export default function ProfileSettingsPanel({ profile, onClose: onCloseProp, onProfileUpdated, accountId, onRepair, repairing }) {
+export default function ProfileSettingsPanel({ profile, onClose: onCloseProp, onProfileUpdated, accountId }) {
   const { t } = useLang()
   const onClose = useModalClose(onCloseProp)
 
@@ -118,8 +118,6 @@ export default function ProfileSettingsPanel({ profile, onClose: onCloseProp, on
             profile={profile}
             onProfileUpdated={onProfileUpdated}
             accountId={accountId}
-            onRepair={onRepair}
-            repairing={repairing}
           />
         )}
       </div>

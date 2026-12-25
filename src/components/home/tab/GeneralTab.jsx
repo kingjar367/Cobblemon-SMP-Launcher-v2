@@ -20,7 +20,7 @@ import { isTauri, tauriInvoke } from '../../../utils/desktopBridge'
 
 
 
-export default function GeneralTab({ profile, onProfileUpdated, onRepair, repairing }) {
+export default function GeneralTab({ profile, onProfileUpdated }) {
   const { t } = useLang()
   const [name, setName] = useState(profile?.name || '')
   const [ram, setRam] = useState(String(profile?.ramGb || 6))
@@ -32,7 +32,6 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [showJavaModal, setShowJavaModal] = useState(false)
-  const [confirmRepair, setConfirmRepair] = useState(false)
   const [javaList, setJavaList] = useState([])
   const saveTimerRef = useRef(null)
 
@@ -240,42 +239,6 @@ export default function GeneralTab({ profile, onProfileUpdated, onRepair, repair
       </div>
       </section>
 
-      {}
-      {onRepair && (
-      <div className="flex flex-col gap-2 rounded-2xl border border-red-500/20 bg-red-500/5 p-5 lg:col-span-2">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-red-300">{t('profileSettings.general.repair')}</p>
-            <p className="text-[10px] text-white/35 mt-0.5 leading-relaxed">{t('profileSettings.general.repairDesc')}</p>
-          </div>
-          <button
-            onClick={() => setConfirmRepair(true)}
-            disabled
-            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/25 text-red-300 text-xs font-bold hover:bg-red-500/25 transition-all disabled:opacity-50"
-          >
-            {repairing ? Icons.spin : Icons.trash}
-            {repairing ? t('profileSettings.general.repairing') : t('profileSettings.general.repairBtn')}
-          </button>
-        </div>
-        {confirmRepair && (
-          <div className="flex items-center gap-2 bg-black/20 rounded-lg px-3 py-2">
-            <span className="text-[10px] text-red-200/80 flex-1">{t('profileSettings.general.repairConfirmMsg')}</span>
-            <button
-              onClick={() => { setConfirmRepair(false); onRepair?.() }}
-              className="flex-shrink-0 px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/30 text-red-200 text-[10px] font-bold hover:bg-red-500/30 transition-all"
-            >
-              {t('profileSettings.general.repairConfirm')}
-            </button>
-            <button
-              onClick={() => setConfirmRepair(false)}
-              className="flex-shrink-0 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/50 text-[10px] font-bold hover:bg-white/10 transition-all"
-            >
-              {t('profileSettings.general.repairCancel')}
-            </button>
-          </div>
-        )}
-      </div>
-      )}
 
       {}
       <button

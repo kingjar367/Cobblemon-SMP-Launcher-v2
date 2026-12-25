@@ -115,15 +115,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     return () => ipcRenderer.removeListener('launcher:predownload:progress', handler)
   },
   isGameRunning:   (opts)       => ipcRenderer.invoke('launcher:isRunning', opts),
-  runRepairDataSync: ()         => ipcRenderer.invoke('dataSync:repair'),
-  optionsBackupInfo: ()         => ipcRenderer.invoke('dataSync:optionsBackupInfo'),
-  optionsBackup:    ()          => ipcRenderer.invoke('dataSync:optionsBackup'),
+  optionsBackupInfo: ()         => ipcRenderer.invoke('optionsBackup:info'),
+  optionsBackup:    ()          => ipcRenderer.invoke('optionsBackup:save'),
   dataControl:     (opts)       => ipcRenderer.invoke('data:control', opts),
-  onRepairProgress: (cb) => {
-    const handler = (_e, data) => cb(data)
-    ipcRenderer.on('repair:progress', handler)
-    return () => ipcRenderer.removeListener('repair:progress', handler)
-  },
   checkUpdate:      ()       => ipcRenderer.invoke('update:check'),
   downloadUpdate:   ()       => ipcRenderer.invoke('update:download'),
   installUpdate:    (p)      => ipcRenderer.invoke('update:install', { installerPath: p }),
