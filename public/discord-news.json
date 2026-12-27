@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T07:49:10.374Z",
+  "generatedAt": "2026-12-27T14:53:19.409Z",
   "source": "Discord",
   "channels": [
     {
@@ -40,6 +40,34 @@
   ],
   "failedChannels": [],
   "posts": [
+    {
+      "id": "1586726632734064773",
+      "channelId": "1554114432701833246",
+      "category": "Cập nhật máy chủ",
+      "author": "KingJar",
+      "content": "@everyone \n**Đã bổ sung các warp mới**\n> /warp bangxephang\n> /warp crates\n> /warp khudaugia\n> /warp shop",
+      "timestamp": "2026-12-27T12:45:09.199000+00:00",
+      "editedTimestamp": null,
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1586672610618646608",
+      "channelId": "1537046771442786355",
+      "category": "Sự kiện",
+      "author": "KingJar",
+      "content": "# 🎉 SỰ KIỆN MỜI BẠN – NHẬN QUÀ KHỦNG!\n\n@everyone\n\n**Rủ bạn bè tham gia Cobblemon SMP và nhận hàng loạt phần thưởng hấp dẫn!**\n\n## 🏆 I. BẢNG PHẦN THƯỞNG\n\n### Thành viên mới| Phần thưởng\n**👤 1 người| 1 Basic + 1 Rare + 1 Epic Key**\n**👥 2 người| 2 Legendary Key**\n**👥 3 người| 3 Legendary Key**\n**👥 4 người| 2 Mythical Key**\n**👥 5 người| 5 Mythical Key**\n**🔟 10 người| JACKPOT: 1 POKEMON MEGA TỰ CHỌN!**\n\n## 🎁 PHẦN THƯỞNG CỘNG DỒN!\n**Đạt mốc mới sẽ nhận thêm thưởng của mốc đó. Ví dụ: Mời 5 người sẽ nhận toàn bộ thưởng từ mốc 1 đến 5. Mời 10 người nhận thêm Jackpot!**\n\n## 🎁 II. CÁC LOẠI CRATES\n\n### - 🟢 BASIC: Rương cơ bản, chứa vật phẩm hữu ích.\n### - 🔵 RARE: Cơ hội nhận vật phẩm hiếm.\n### - 🟣 EPIC: Rương cao cấp với phần thưởng giá trị.\n### - 🟡 LEGENDARY: Cơ hội săn những chiến lợi phẩm cực hiếm.\n### - 🔴 MYTHICAL: Rương đặc biệt với những phần thưởng cực kỳ hấp dẫn!\n\n**Mỗi loại Crate có bảng thưởng riêng. Hãy thử vận may và khám phá kho báu!**\n\n## 📜 III. CÁCH THAM GIA\n\n**1. Mời bạn bè hoặc tuyển thành viên mới vào Discord server.**\n**2. Người mới xác nhận với Admin ai đã giới thiệu mình.**\n**3. Admin kiểm tra và ghi nhận lượt mời hợp lệ.**\n**4. Admin trực tiếp trao thưởng khi bạn đạt mốc.**\n\n## ⚠️ IV. QUY ĐỊNH\n\n**- Chỉ tính thành viên mới thực sự.**\n**- Không tính tài khoản phụ, clone hoặc lượt mời gian lận.**\n**- Người được mời phải xác nhận đúng người giới thiệu.**\n**- Admin xác minh trước khi trao thưởng.**\n**- Mega Jackpot phải thuộc danh sách Pokemon hợp lệ của server.**\n\n### 🔥 10 NGƯỜI – 1 POKEMON MEGA TỰ CHỌN!\n\n**Đừng chơi một mình! Hãy rủ bạn bè và cùng xây dựng cộng đồng Cobblemon SMP!**",
+      "timestamp": "2026-12-27T09:10:29.323000+00:00",
+      "editedTimestamp": null,
+      "attachments": [
+        {
+          "name": "file_000000001974921197fe32ea4e3aa0ac.png",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1586672610354135181/file_000000001974921197fe32ea4e3aa0ac.png?ex=6b322785&is=6b30d605&hm=1ff73986f8480b6bb0d27d76464bfda65565eff65723140b014e3c009b653671&",
+          "contentType": "image/png"
+        }
+      ],
+      "embeds": []
+    },
     {
       "id": "1586255333024731139",
       "channelId": "1529468998482264115",
@@ -539,7 +567,7 @@
       "attachments": [
         {
           "name": "IMG_20261115_195518.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b31b3b6&is=6b306236&hm=cc664b72da398e9c923ce2ab48e0ed7b87f28a7880de9d29f2fc34c27962bfb1&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1571509168114897007/IMG_20261115_195518.png?ex=6b325c76&is=6b310af6&hm=b2795fb796a4b0e6d7a60a3dd539f421985cb7248685802c164eb5496ea1926f&",
           "contentType": "image/png"
         }
       ],
@@ -915,7 +943,7 @@
       "attachments": [
         {
           "name": "2026-11-04_20.59.23_3.png",
-          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b31c9c3&is=6b307843&hm=8e7a3078587551abebbaa2a99093ba9a22b9fce0db35161ae7939ade8ffa05c9&",
+          "url": "https://cdn.discordapp.com/attachments/1537046771442786355/1567546574815367299/2026-11-04_20.59.23_3.png?ex=6b327283&is=6b312103&hm=4689f45c42ff1a0da629640bcecbc0c71cd63b371ea95945e9f057ccdd57efaf&",
           "contentType": "image/png"
         }
       ],
@@ -1064,7 +1092,7 @@
       "attachments": [
         {
           "name": "image-29.webp",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b317b9d&is=6b302a1d&hm=ceca28755574d85c7e65b7fd05368036cf1d1435a616c36af548c580328fcb9a&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1566194309777334302/image-29.webp?ex=6b32245d&is=6b30d2dd&hm=d8bebf7bdf3c5a0b0ea231251c2705b7b2873894592383eefc73a54c7ef95e26&",
           "contentType": "image/png"
         }
       ],
@@ -1131,32 +1159,32 @@
       "attachments": [
         {
           "name": "74-png.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b3187e5&is=6b303665&hm=fa9a69489a7f8d54268c075b7e4061138057b672e7e910173619912d0453bcc3&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301526832877618/74-png.png?ex=6b3230a5&is=6b30df25&hm=fb0c05795f355ef7cf90a1e62c352d1a07dc203b1904d047f943ff9da604ff1f&",
           "contentType": "image/png"
         },
         {
           "name": "913ccbef79b3324016d8792cb5f04f9a9630fc15.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b3187e6&is=6b303666&hm=aed024ca3d9d20fab8f55aaf9bb107281774324364a342998e26d4a10a8f6314&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301527491387473/913ccbef79b3324016d8792cb5f04f9a9630fc15.png?ex=6b3230a6&is=6b30df26&hm=a7bd53ff5978735356935df9bb50d0858b60095db9d8828b3bdc0ffc6fbadfa5&",
           "contentType": "image/png"
         },
         {
           "name": "2028b2065a2eb902b4c573c3170f39f2fc6aea13.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b3187e6&is=6b303666&hm=1a9cfab683e880ca543a40aaf340401cb4c36c8cb56a43f13e2daccd0393b30d&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528191832115/2028b2065a2eb902b4c573c3170f39f2fc6aea13.png?ex=6b3230a6&is=6b30df26&hm=43bd042294de40193e343486c6138a25d5a52116f9428ba9622cb887cef45776&",
           "contentType": "image/png"
         },
         {
           "name": "d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b3187e6&is=6b303666&hm=6d95d12a06404ce2f0a9a88499ca73107c7b4a7e6a44c10bd8cb03baf5c239bf&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301528661590057/d0aa0db9f649ac3740d1734dc1a75aa5f547ef3c.png?ex=6b3230a6&is=6b30df26&hm=6a309c0891c62f5b7e7008de72bae3b2488972641d3489281067eb676dfdc40b&",
           "contentType": "image/png"
         },
         {
           "name": "5908a1734c84e74fddd14dd07755594d1f64ce9f.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b3187e6&is=6b303666&hm=fa20b7ace7047cb822d44bb018815e55aca4ade8ae9adc6b435f9dca4b8adf7e&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529186009208/5908a1734c84e74fddd14dd07755594d1f64ce9f.png?ex=6b3230a6&is=6b30df26&hm=9ccf0716d2e3ece682504ca2b08328dfe04c496ba55b848d730a19e5cb44059c&",
           "contentType": "image/png"
         },
         {
           "name": "53d1d01579fb272bd48d01e69720134786e42d59.png",
-          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b3187e6&is=6b303666&hm=477fef7c1db2009090310a9af7bcf16a4b4a3b650d3509c0881805251d121fdc&",
+          "url": "https://cdn.discordapp.com/attachments/1554114432701833246/1565301529731399740/53d1d01579fb272bd48d01e69720134786e42d59.png?ex=6b3230a6&is=6b30df26&hm=1d32ec516573ed44115998110d7e0548e01ecf3d213fbf43d28fed06bbe9d5d4&",
           "contentType": "image/png"
         }
       ],
